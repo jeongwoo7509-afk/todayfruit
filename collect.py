@@ -131,3 +131,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+    try:  # 영양성분 원본(한 달에 한 번) - 실패해도 시세 수집엔 영향 없음
+        import nutrition
+        nutrition.run(KQ)
+    except Exception as e:
+        print("영양성분 건너뜀", e)

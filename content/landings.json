@@ -1,0 +1,43 @@
+[
+ {
+  "slug": "gyul-10kg",
+  "fid": "gyul",
+  "type": "weight",
+  "w": "10kg",
+  "title": "귤 10kg 가격 최저가",
+  "h1": "귤 10kg 가격, 오늘 최저가는?"
+ },
+ {
+  "slug": "gyul-5kg",
+  "fid": "gyul",
+  "type": "weight",
+  "w": "5kg",
+  "title": "귤 5kg 가격 최저가",
+  "h1": "귤 5kg 가격, 오늘 최저가는?"
+ },
+ {
+  "slug": "cheongsong-sagwa",
+  "fid": "sagwa",
+  "type": "region",
+  "name": "청송사과",
+  "title": "청송사과 가격 5kg·10kg 최저가",
+  "h1": "청송사과 가격, 오늘 최저가는?"
+ },
+ {
+  "slug": "mot-sagwa",
+  "fid": "sagwa",
+  "type": "query",
+  "q": "못난이 사과",
+  "label": "못난이 사과",
+  "must": "사과",
+  "title": "못난이 사과 가격 최저가",
+  "h1": "못난이 사과 가격, 오늘 최저가는?"
+ },
+ {
+  "slug": "ttalgi-season",
+  "fid": "ttalgi",
+  "type": "season",
+  "title": "딸기 제철 언제? 지금 사도 될까",
+  "h1": "딸기 제철은 언제?<br>지금 사도 될까"
+ }
+]

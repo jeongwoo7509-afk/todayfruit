@@ -78,9 +78,37 @@ def seasons(fid):
     return [m for m in range(1, 13) if fid in MONTHS.get(str(m), {}).get("fruits", {})]
 
 
-def cp_best(fid):
-    rows = [r for r in CP.get(fid, []) if r.get("per_kg") and r.get("url")]
+QD = CP.get("_q", {})
+NUTR = load("content/nutrition.json", {})
+LANDINGS = load("content/landings.json", [])
+
+
+def qrows(q):
+    return [r for r in QD.get(q, {}).get("rows", []) if r.get("url")]
+
+
+def fid_rows(fid):
+    rows = [r for v in QD.values() if v.get("fid") == fid for r in v.get("rows", []) if r.get("url")]
+    legacy = CP.get(fid) if isinstance(CP.get(fid), list) else []
+    return rows or [r for r in legacy if r.get("url")]
+
+
+def cheapest(rows):
+    rows = [r for r in rows if r.get("per_kg")]
     return min(rows, key=lambda r: r["per_kg"]) if rows else None
+
+
+def cp_best(fid):
+    return cheapest(fid_rows(fid))
+
+
+def wq(fid, w):
+    return f'{FRUITS[fid]["kw"]} {w}'
+
+
+def cp_date(q):
+    t = QD.get(q, {}).get("ts")
+    return md(t) if t else None
 
 
 def won(n):
@@ -259,7 +287,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}footer na
 .st span{display:block;font-size:13px;color:var(--sub)}.st strong{font-size:20px;font-weight:900;white-space:nowrap}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .box{border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.box h2{font-size:21px}.box .fig,.box>svg{max-width:760px}.box ol{margin:8px 0 0;padding-left:20px;line-height:1.8}
+.box h2{font-size:21px}.box .fig,.box>svg,.band .fig,.w>svg{max-width:760px}.box ol{margin:8px 0 0;padding-left:20px;line-height:1.8}
 .months{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:10px 0}
 .months span{text-align:center;font-size:12px;padding:7px 0;border-radius:6px;background:var(--line);color:var(--sub)}
 .months span.on{background:var(--or);color:#fff;font-weight:700}
@@ -271,6 +299,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}footer na
 .txt{max-width:760px;line-height:1.8}.txt h2{margin-top:28px;font-size:20px}
 .mnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.mnav a{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--sub);text-decoration:none;font-size:14px}
 .mnav a[aria-current]{background:var(--or);color:#fff;border-color:var(--or)}
+.wcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.wc{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--card)}
+.wc .wl{font-weight:900;font-size:18px}.wc .wprice{font-size:28px;font-weight:900;letter-spacing:-.02em;margin-top:4px}
+.wc .wsub{font-size:13px;color:var(--sub);margin-top:2px}.wc .go{display:block;text-align:center;margin-top:12px;background:var(--ink);color:#fff;border-radius:10px;padding:9px;font-weight:700;text-decoration:none;font-size:15px}
 @media(max-width:820px){.hero .w{grid-template-columns:1fr}.picks{grid-template-columns:1fr}.movers{grid-template-columns:1fr}.seol{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){header nav{display:none}table{font-size:13px}th,td{padding:8px 5px}.hide-s{display:none}}
 """
@@ -423,6 +455,7 @@ def home(now):
 {my_sec}{picks_sec}
 <section class="band"><div class="w"><h2>{m}월 제철 과일</h2><p class="h2s">이번 달에 사면 맛있고 실패가 적어요</p><div class="season">{"".join(sc)}</div></div></section>
 <section class="band" style="padding-top:0" id="seol"><div class="w"><div class="seol"><div><h2>설 선물 과일, 언제 사야 쌀까?</h2><p>사과·배·한라봉 선물세트 시세를 1월부터 매일 비교해 드려요.</p></div><a href="/month-1.html">설 선물 시세 보기</a></div></div></section>
+<section class="band" style="padding-top:0"><div class="w"><h2>많이 찾는 과일 가격</h2><div style="display:flex;flex-wrap:wrap;gap:8px">{"".join(f'<a class="tag t-mid" style="text-decoration:none;font-size:15px;padding:6px 14px" href="/p/{x["slug"]}.html">{E(x["title"])}</a>' for x in LANDINGS)}</div></div></section>
 <section class="band" style="padding-top:0"><div class="w"><h2>자주 묻는 질문</h2>{faq_html(qa)}</div></section>"""
     title = f"오늘 과일 시세 {md(now.date().isoformat())} - {title_lead} | {NAME}"
     descr = f"가락시장 도매가로 보는 오늘 과일 시세. {m}월 제철과일({names}) 가격 흐름, 오른 과일·내린 과일, 쿠팡 kg당 최저가와 지금 사도 되는지 판정까지 매일 갱신."
@@ -451,98 +484,195 @@ def month_page(m, now):
 
 
 # ---------------- 과일 상세 ----------------
-def fruit_page(fid, now):
-    a = info(fid); f = a["f"]; nm = a["name"]; key = a["key"]
-    ss = seasons(fid); season_txt = ", ".join(f"{x}월" for x in ss)
-    today = f"{now.month}월 {now.day}일"
-    dl = daily(key) if key else []
-    t, tc, td = verdict(fid, a["chg"], now)
+def prod_list(rows, n=3):
+    if not rows:
+        return '<p class="note">쿠팡 상품을 모으는 중이에요. 하루 이틀 안에 채워져요.</p>'
+    return '<div class="prods">' + "".join(
+        f'<a class="prod" href="{E(r["url"])}" target="_blank" rel="sponsored noopener">'
+        + (f'<img src="{E(r["img"])}" alt="" loading="lazy" width="64" height="64">' if r.get("img") else "<span></span>")
+        + f'<span class="pn">{E(r["name"][:60])}</span><span class="pp">{won(int(r["price"]))}'
+        + (f' · <b>kg당 {won(r["per_kg"])}</b>' if r.get("per_kg") else "") + (" · 로켓" if r.get("rocket") else "") + "</span></a>"
+        for r in rows[:n]) + "</div>"
+
+
+def weight_cards(fid, ws=None):
+    f = FRUITS[fid]; out = []
+    for w in ws or f.get("weights", []):
+        q = wq(fid, w); rows = qrows(q); b = rows[0] if rows else None
+        top = (f'<div class="wprice">{won(b["price"])}</div><div class="wsub">kg당 {won(b["per_kg"])} · {E(b["name"][:34])}</div>'
+               f'<a class="go" href="{E(b["url"])}" target="_blank" rel="sponsored noopener">쿠팡 최저가 보기</a>') if b else '<div class="wsub">상품 모으는 중</div>'
+        out.append(f'<div class="wc"><div class="wl">{E(f["kw"])} {E(w)}</div>{top}</div>')
+    return '<div class="wcards">' + "".join(out) + "</div>"
+
+
+def price_block(a, now):
+    """오늘 시세 수치 + 곡선 + 월별 막대"""
+    key = a["key"]; dl = daily(key) if key else []
+    if not (dl and a["fresh"]):
+        return "", ""
+    last_d, last_v = dl[-1]
+    prev = dl[-2][1] if len(dl) >= 2 else None
+    ld = datetime.date.fromisoformat(last_d)
+
+    def near(days):
+        target = (ld - datetime.timedelta(days=days)).isoformat()
+        c = [x for x in dl if x[0] <= target]
+        if not c or (datetime.date.fromisoformat(target) - datetime.date.fromisoformat(c[-1][0])).days > 7:
+            return None
+        return c[-1][1]
+    m1, y1 = near(30), near(365)
+    stats = (f'<div class="stats"><div class="st"><span>{md(last_d)} 하루 도매 kg당</span><strong>{won(last_v)}</strong></div>'
+             f'<div class="st"><span>전 거래일 대비</span><strong>{arrow(pct(last_v, prev) if prev else None)}</strong></div>'
+             f'<div class="st"><span>한 달 전 대비</span><strong>{arrow(pct(last_v, m1) if m1 else None)}</strong></div>'
+             f'<div class="st"><span>1년 전 대비</span><strong>{arrow(pct(last_v, y1)) if y1 else NOYR}</strong></div></div>')
+    ms = monthly(key)
+    mb = f'<h3 style="margin:22px 0 6px;font-size:17px">월별 평균 도매가</h3>{bars(ms)}' if len(ms) >= 2 else ""
+    chart = (f'<div class="fig" style="border:0;padding:0;margin-top:16px">{big_chart(a["s"][-30:], a["var"] + " kg당 도매가 (5거래일 평균)", "dn" if (a["chg"] or 0) < 0 else "up")}</div>{mb}'
+             f'<p class="note">출처: 한국농수산식품유통공사 공영도매시장(가락시장) 정산정보 · 1년 시세는 매일 자료가 쌓이면서 채워져요.</p>')
+    return stats, chart
+
+
+def verdict_box(a, now):
+    ss = seasons(a["k"])
+    t, tc, td = verdict(a["k"], a["chg"], now)
     if not a["fresh"]:
         t, tc, td = ("지금은 거의 안 나와요", "t-mid", "도매시장 거래가 거의 없는 때예요. 제철 달에 다시 확인해 보세요.") if now.month not in ss else ("가격 정보를 모으는 중", "t-mid", "제철이라 맛은 좋은 때예요.")
+    return t, tc, td, f'<div class="box" style="background:var(--bg)"><span class="tag {tc}">지금 사도 돼?</span><div class="verdict">{E(t)}</div><p style="margin:0;color:var(--sub)">{E(td)}</p></div>'
 
-    stats = ""; price_sec = ""
-    if dl and a["fresh"]:
-        last_d, last_v = dl[-1]
-        prev = dl[-2][1] if len(dl) >= 2 else None
-        ld = datetime.date.fromisoformat(last_d)
 
-        def near(days):
-            target = (ld - datetime.timedelta(days=days)).isoformat()
-            c = [x for x in dl if x[0] <= target]
-            if not c or (datetime.date.fromisoformat(target) - datetime.date.fromisoformat(c[-1][0])).days > 7:
-                return None
-            return c[-1][1]
-        m1, y1 = near(30), near(365)
-        cp = a["cp"]
-        stats = (f'<div class="stats"><div class="st"><span>{md(last_d)} 하루 도매 kg당</span><strong>{won(last_v)}</strong></div>'
-                 f'<div class="st"><span>전 거래일 대비</span><strong>{arrow(pct(last_v, prev) if prev else None)}</strong></div>'
-                 f'<div class="st"><span>한 달 전 대비</span><strong>{arrow(pct(last_v, m1) if m1 else None)}</strong></div>'
-                 f'<div class="st"><span>1년 전 대비</span><strong>{arrow(pct(last_v, y1)) if y1 else NOYR}</strong></div></div>')
-        if cp:
-            stats += f'<p class="note">소비자가 참고: 쿠팡 kg당 최저 <b>{won(cp["per_kg"])}</b> ({E(cp["name"][:36])})</p>'
-        ms = monthly(key)
-        mb = f'<h3 style="margin:22px 0 6px;font-size:17px">월별 평균 도매가</h3>{bars(ms)}' if len(ms) >= 2 else ""
-        price_sec = (f'<section class="band" style="padding-top:0"><div class="w"><div class="box"><h2>{E(nm)} 시세 흐름</h2>'
-                     f'<p class="h2s" style="margin-bottom:8px">가락시장 {E(a["var"])} kg당 도매가 (5거래일 평균)</p>'
-                     f'<div class="fig" style="border:0;padding:0">{big_chart(a["s"][-30:], a["var"] + " kg당 도매가", "dn" if (a["chg"] or 0) < 0 else "up")}</div>{mb}'
-                     f'<p class="note">출처: 한국농수산식품유통공사 공영도매시장 정산정보 · 1년 시세는 매일 자료가 쌓이면서 채워져요.</p></div></div></section>')
+def nutrition_box(fid):
+    n = NUTR.get(fid)
+    if not n:
+        return ""
+    rows = "".join(f'<tr><td>{E(k)}</td><td class="num">{E(str(v))} {E(u)}</td></tr>' for k, v, u in n["items"])
+    return (f'<div class="box"><h2>{E(FRUITS[fid]["name"])} 영양성분 ({E(n.get("per", "100g"))} 기준)</h2>'
+            f'<table style="max-width:420px"><tbody>{rows}</tbody></table>'
+            f'<p class="note">출처: {E(n.get("src", "식품의약품안전처 식품영양성분 데이터베이스"))} · 식품명: {E(n.get("food", ""))}</p></div>')
 
-    prods = [r for r in CP.get(fid, []) if r.get("url")][:3]
-    prod_html = ""
-    if prods:
-        li = "".join(f'<a class="prod" href="{E(r["url"])}" target="_blank" rel="sponsored noopener">'
-                     + (f'<img src="{E(r["img"])}" alt="" loading="lazy" width="64" height="64">' if r.get("img") else "<span></span>")
-                     + f'<span class="pn">{E(r["name"][:60])}</span><span class="pp">{won(int(r["price"]))}'
-                     + (f' · <b>kg당 {won(r["per_kg"])}</b>' if r.get("per_kg") else "") + (" · 로켓" if r.get("rocket") else "") + "</span></a>" for r in prods)
-        prod_html = f'<div class="box"><h2>쿠팡 kg당 최저가</h2><p class="h2s" style="margin-bottom:10px">kg당 값이 싼 순서 · 매일 갱신</p><div class="prods">{li}</div></div>'
 
-    mon = "".join(f'<span class="{"on" if x in ss else ""}">{x}</span>' for x in range(1, 13))
-    tips = "".join(f"<li>{E(x)}</li>" for x in f.get("tips", []))
-    store = "".join(f"<li>{E(x)}</li>" for x in f.get("store", []))
-    origin = f.get("origin", "")
-
-    qa = [(f"{nm} 제철은 언제예요?", f"{season_txt}에 제일 맛있어요." if ss else "제철 정보를 정리하는 중이에요.")]
-    if a["fresh"] and a["cur"]:
-        qa.append((f"{nm} 오늘 도매가는 얼마예요?", f"{md(a['s'][-1][0])} 가락시장 기준 {a['var']} kg당 {won(a['cur'])}(5거래일 평균)이에요."
-                   + (f" 2주 전보다 {abs(a['chg']):g}% {'내렸어요' if a['chg'] < 0 else '올랐어요'}." if a["chg"] else "")))
-    qa.append((f"{nm} 지금 사도 돼요?", f"{t}. {td}"))
-    if f.get("tips"):
-        qa.append((f"{nm} 고를 때 뭘 봐야 해요?", " / ".join(f["tips"])))
-    if f.get("store"):
-        qa.append((f"{nm} 보관은 어떻게 해요?", " / ".join(f["store"][:2])))
-    if origin:
-        qa.append((f"{nm} 주산지는 어디예요?", origin))
-    if a["cp"]:
-        qa.append((f"{nm} 인터넷에서 사면 kg당 얼마예요?", f"오늘 쿠팡 기준 kg당 최저 {won(a['cp']['per_kg'])}이에요. 상품마다 크기·등급이 달라서 kg당 값으로 비교하면 편해요."))
-
-    same = []
+def others_html(fid):
+    ss = seasons(fid); same = []
     for x in ss:
         for o in MONTHS[str(x)]["fruits"]:
             if o != fid and o not in same:
                 same.append(o)
-    others = same[:8] + [k for k in FRUITS if k != fid and k not in same][:max(0, 8 - len(same[:8]))]
-    rel = "".join(f'<a class="sc" href="/fruit/{o}.html">{fruit_svg(FRUITS[o]["color"], 40)}<h3>{E(FRUITS[o]["name"])} 시세</h3></a>' for o in others[:8])
+    others = (same + [k for k in FRUITS if k != fid and k not in same])[:8]
+    return "".join(f'<a class="sc" href="/fruit/{o}.html">{fruit_svg(FRUITS[o]["color"], 40)}<h3>{E(FRUITS[o]["kw"])} 가격</h3></a>' for o in others)
 
+
+def fruit_page(fid, now):
+    a = info(fid); f = a["f"]; nm = a["name"]; kw = f["kw"]
+    ss = seasons(fid); season_txt = ", ".join(f"{x}월" for x in ss)
+    today = f"{now.month}월 {now.day}일"
+    ws = f.get("weights", [])
+    best_w = [(w, (qrows(wq(fid, w)) or [None])[0]) for w in ws]
+    t, tc, td, vbox = verdict_box(a, now)
+    stats, chart = price_block(a, now)
+
+    # 첫 문단: 검색어 그대로 ('귤 10kg 가격')
+    parts = [f"{kw} {w} 최저가는 {won(b['price'])}(kg당 {won(b['per_kg'])})" for w, b in best_w if b]
+    lead = (f"오늘 쿠팡 기준 " + ", ".join(parts) + "이에요. " if parts else f"{kw} {' · '.join(ws)} 가격을 매일 쿠팡에서 비교해요. ") + \
+        f"가락시장 도매가 흐름으로 지금 사도 되는지도 알려드려요."
+
+    reg = f.get("regions", [])
+    reg_html = ""
+    if reg:
+        cards = []
+        for r in reg:
+            rows = qrows(r["q"]); b = rows[0] if rows else None
+            inner = (f'<div class="wprice">{won(b["price"])}</div><div class="wsub">{E(b["name"][:34])}' + (f' · kg당 {won(b["per_kg"])}' if b.get("per_kg") else "") + '</div>'
+                     f'<a class="go" href="{E(b["url"])}" target="_blank" rel="sponsored noopener">쿠팡에서 보기</a>') if b else '<div class="wsub">상품 모으는 중</div>'
+            cards.append(f'<div class="wc"><div class="wl">{E(r["name"])}</div>{inner}</div>')
+        reg_html = (f'<section class="band" style="padding-top:0"><div class="w"><h2>산지별 {E(kw)} 가격</h2><p class="h2s">주산지: {E(f.get("origin", ""))}</p>'
+                    f'<div class="wcards">{"".join(cards)}</div></div></section>')
+    elif f.get("origin"):
+        reg_html = f'<section class="band" style="padding-top:0"><div class="w"><h2>{E(nm)} 산지</h2><p class="h2s">주산지: {E(f["origin"])}</p></div></section>'
+
+    nbox = nutrition_box(fid)
+    nut_html = f'<section class="band" style="padding-top:0"><div class="w">{nbox}</div></section>' if nbox else ""
+
+    qa = []
+    for w, b in best_w:
+        if b:
+            qa.append((f"{kw} {w} 가격은 얼마예요?", f"{cp_date(wq(fid, w)) or today} 쿠팡 기준 {kw} {w} 최저가는 {won(b['price'])}(kg당 {won(b['per_kg'])})이에요. 상품마다 크기·등급이 달라서 kg당 값으로 비교하면 편해요."))
+    qa.append((f"{nm} 지금 사도 돼요?", f"{t}. {td}"))
+    qa.append((f"{nm} 제철은 언제예요?", f"{season_txt}에 제일 맛있어요." if ss else "제철 정보를 정리하는 중이에요."))
+    if a["fresh"] and a["cur"]:
+        qa.append((f"{nm} 오늘 도매가는 얼마예요?", f"{md(a['s'][-1][0])} 가락시장 기준 {a['var']} kg당 {won(a['cur'])}(5거래일 평균)이에요."
+                   + (f" 2주 전보다 {abs(a['chg']):g}% {'내렸어요' if a['chg'] < 0 else '올랐어요'}." if a["chg"] else "")))
+    if f.get("origin"):
+        qa.append((f"{nm} 주산지는 어디예요?", f["origin"]))
+    if f.get("tips"):
+        qa.append((f"{nm} 고를 때 뭘 봐야 해요?", " / ".join(f["tips"])))
+    if f.get("store"):
+        qa.append((f"{nm} 보관은 어떻게 해요?", " / ".join(f["store"][:2])))
+    qa = qa[:7]
+
+    wtxt = "·".join(ws)
     body = f"""<section class="hero one"><div class="w"><div>
 <p class="crumb"><a href="/">{NAME}</a> › <a href="/fruits.html">과일별 시세</a> › {E(nm)}</p>
 <div class="date">{today} 업데이트 · 매일 오전 6시 갱신</div>
-<h1>{E(nm)} 가격 오늘 시세<br><em style="color:var(--or)">{today}</em></h1>
-<p class="lead">{E(nm)} 도매가와 쿠팡 kg당 최저가, 지금 사도 되는지, 고르는 법·보관법까지 한곳에 모았어요.</p>
-<div class="box" style="background:var(--bg)"><span class="tag {tc}">오늘의 판정</span><div class="verdict">{E(t)}</div><p style="margin:0;color:var(--sub)">{E(td)}</p></div>
-{stats}</div></div></section>
-{price_sec}
-<section class="band" style="padding-top:{'0' if price_sec else '40px'}"><div class="w"><div class="cols">
-<div class="box"><h2>{E(nm)} 제철·산지</h2><div class="months">{mon}</div><p style="margin:0">{E(season_txt) or "정보 준비 중"}에 제일 맛있어요.</p>{f'<p style="margin:6px 0 0;color:var(--sub)">주산지: {E(origin)}</p>' if origin else ""}</div>
-{prod_html or '<div></div>'}</div></div></section>
+<h1>{E(kw)} {E(ws[0]) if ws else ""} 가격{f", {E(ws[1])} 최저가" if len(ws) > 1 else ""}<br><em style="color:var(--or)">{today} 오늘 시세</em></h1>
+<p class="lead">{E(lead)}</p></div></div></section>
+<section class="band"><div class="w"><h2>중량별 {E(kw)} 쿠팡 최저가</h2><p class="h2s">{E(kw)} {E(wtxt)} · kg당 값이 싼 상품 기준 · 매일 갱신</p>{weight_cards(fid)}</div></section>
+<section class="band" style="padding-top:0"><div class="w"><h2>{E(nm)} 오늘 시세</h2><p class="h2s">가락시장 {E(a["var"] or nm)} 도매가 · 지금 사도 될까</p>
+{vbox}{stats}{chart}</div></section>
+{reg_html}{nut_html}
 <section class="band" style="padding-top:0"><div class="w"><div class="cols">
-<div class="box"><h2>{E(nm)} 고르는 법</h2><ol>{tips}</ol></div>
-<div class="box"><h2>{E(nm)} 보관법</h2><ol>{store}</ol></div></div></div></section>
+<div class="box"><h2>{E(nm)} 고르는 법</h2><ol>{"".join(f"<li>{E(x)}</li>" for x in f.get("tips", []))}</ol></div>
+<div class="box"><h2>{E(nm)} 보관법</h2><ol>{"".join(f"<li>{E(x)}</li>" for x in f.get("store", []))}</ol></div></div></div></section>
 <section class="band" style="padding-top:0"><div class="w"><h2>{E(nm)} 자주 묻는 질문</h2>{faq_html(qa)}</div></section>
-<section class="band" style="padding-top:0"><div class="w"><h2>다른 과일 시세</h2><p class="h2s">같은 철에 맛있는 과일부터</p><div class="season">{rel}</div></div></section>"""
-    title = f"{nm} 가격 오늘 시세 {today} | 고르는 법·보관법"
-    descr = (f"{nm} 오늘 시세({today}): 가락시장 도매가 kg당 {won(a['cur'])}, " if a["fresh"] and a["cur"] else f"{nm} 시세: ") + \
-            f"전날·한 달 전 대비 변화, 쿠팡 kg당 최저가, 지금 사도 되는지 판정과 제철({season_txt})·고르는 법·보관법."
+<section class="band" style="padding-top:0"><div class="w"><h2>다른 과일 가격</h2><p class="h2s">같은 철에 맛있는 과일부터</p><div class="season">{others_html(fid)}</div></div></section>"""
+    title = (f"{kw} {ws[0]} 가격·{ws[1]} 최저가 오늘 시세 {today} | {nm} 고르는 법·보관법" if len(ws) > 1 else f"{kw} 가격 오늘 시세 {today} | 고르는 법·보관법")
+    descr = (lead + f" 제철({season_txt}), 산지, 고르는 법·보관법까지.")[:155]
     return shell(title, descr, f"{SITE}/fruit/{fid}.html", body, now, [faq_ld(qa)])
+
+
+def landing_page(L, now):
+    fid = L["fid"]; a = info(fid); f = a["f"]; kw = f["kw"]; nm = a["name"]
+    today = f"{now.month}월 {now.day}일"
+    t, tc, td, vbox = verdict_box(a, now)
+    stats, chart = price_block(a, now)
+    typ = L["type"]
+    if typ == "weight":
+        q = wq(fid, L["w"]); label = f"{kw} {L['w']}"
+    elif typ == "region":
+        r = next(x for x in f["regions"] if x["name"] == L["name"]); q = r["q"]; label = r["name"]
+    elif typ == "query":
+        q = L["q"]; label = L["label"]
+    else:
+        q = None; label = f"{nm} 제철"
+    rows = qrows(q) if q else []
+    b = rows[0] if rows else None
+    if b:
+        lead = f"{cp_date(q) or today} 쿠팡 기준 {label} 최저가는 {won(b['price'])}" + (f"(kg당 {won(b['per_kg'])})" if b.get("per_kg") else "") + "예요. kg당 값이 싼 순서로 모았어요."
+    elif typ == "season":
+        lead = f"{nm} 제철은 {', '.join(f'{x}월' for x in seasons(fid))}이에요. 오늘 도매가 흐름으로 지금 사도 되는지 알려드려요."
+    else:
+        lead = f"{label} 가격을 매일 쿠팡에서 모아 kg당 값으로 비교해요."
+    sec_prod = (f'<section class="band"><div class="w"><h2>{E(label)} 최저가 순위</h2><p class="h2s">kg당 값이 싼 순서 · 매일 갱신</p>{prod_list(rows, 6)}</div></section>') if q else \
+        (f'<section class="band"><div class="w"><h2>{E(nm)} 제철 달력</h2><div class="months">{"".join(f"<span class={chr(34)}{"on" if x in seasons(fid) else ""}{chr(34)}>{x}</span>" for x in range(1, 13))}</div>'
+         f'<p class="h2s" style="margin-top:12px">중량별 쿠팡 최저가</p>{weight_cards(fid)}</div></section>')
+    others = [f'<a class="tag t-mid" style="text-decoration:none" href="/p/{x["slug"]}.html">{E(x["title"].split(" 가격")[0].split(" 제철")[0])}</a>' for x in LANDINGS if x["slug"] != L["slug"]]
+    qa = []
+    if b:
+        qa.append((f"{label} 가격은 얼마예요?", lead))
+    qa.append((f"{nm} 지금 사도 돼요?", f"{t}. {td}"))
+    qa.append((f"{nm} 제철은 언제예요?", f"{', '.join(f'{x}월' for x in seasons(fid))}에 제일 맛있어요."))
+    if a["fresh"] and a["cur"]:
+        qa.append((f"{nm} 도매가는 지금 얼마예요?", f"{md(a['s'][-1][0])} 가락시장 기준 kg당 {won(a['cur'])}(5거래일 평균)이에요."))
+    if f.get("tips"):
+        qa.append((f"{nm} 고르는 법은?", " / ".join(f["tips"])))
+    body = f"""<section class="hero one"><div class="w"><div>
+<p class="crumb"><a href="/">{NAME}</a> › <a href="/fruit/{fid}.html">{E(nm)} 시세</a> › {E(label)}</p>
+<div class="date">{today} 업데이트 · 매일 오전 6시 갱신</div><h1>{L["h1"]}</h1><p class="lead">{E(lead)}</p></div></div></section>
+{sec_prod}
+<section class="band" style="padding-top:0"><div class="w"><h2>{E(nm)} 지금 사도 돼?</h2>{vbox}{stats}{chart}
+<p class="note"><a href="/fruit/{fid}.html">{E(nm)} 시세·산지·고르는 법·보관법 전체 보기 ›</a></p></div></section>
+<section class="band" style="padding-top:0"><div class="w"><h2>자주 묻는 질문</h2>{faq_html(qa)}</div></section>
+<section class="band" style="padding-top:0"><div class="w"><h2>많이 찾는 과일 가격</h2><div style="display:flex;flex-wrap:wrap;gap:8px">{"".join(others)}</div></div></section>"""
+    title = f"{L['title']} 오늘 {today} | {NAME}"
+    return shell(title, lead[:155], f"{SITE}/p/{L['slug']}.html", body, now, [faq_ld(qa)])
 
 
 def fruits_index(now):
@@ -592,6 +722,9 @@ def main():
         w(f"month-{m}.html", month_page(m, now)); urls.append(f"{SITE}/month-{m}.html")
     for fid in FRUITS:
         w(os.path.join("fruit", f"{fid}.html"), fruit_page(fid, now)); urls.append(f"{SITE}/fruit/{fid}.html")
+    os.makedirs(os.path.join(DOCS, "p"), exist_ok=True)
+    for L in LANDINGS:
+        w(os.path.join("p", L["slug"] + ".html"), landing_page(L, now)); urls.append(f'{SITE}/p/{L["slug"]}.html')
     w("fruits.html", fruits_index(now)); urls.append(SITE + "/fruits.html")
     for name, s in static_pages(now).items():
         w(name, s); urls.append(f"{SITE}/{name}")

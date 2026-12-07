@@ -1,26 +1,26 @@
-"""쿠팡 파트너스 검색 API로 과일별 상품을 받아 kg당 가격순으로 data/coupang.json에 저장.
+"""쿠팡 파트너스 검색 API로 '사려고 검색하는' 검색어(중량·산지·못난이)별 상품을 받아 data/coupang.json에 저장.
 키는 환경변수 CP_ACCESS_KEY, CP_SECRET_KEY.
 
-호출 제한 때문에 한 번 돌 때 최대 MAX_CALLS번만 부른다 (이번 달·다음 달 제철 과일 우선, 나머지는 돌아가며).
-실패하면 예전 결과는 그대로 두고, 실패 이유(HTTP 코드·메시지)를 data/coupang_status.json에 남긴다. 키는 절대 기록하지 않음."""
+저장 형태: {"_q": {검색어: {"ts": "YYYY-MM-DD", "fid": 과일id, "label": "10kg", "kind": "w|r|q", "rows": [...]}}}
+호출 제한 때문에 한 번 돌 때 최대 MAX_CALLS번만 부르고(호출 사이 GAP초), 이번 달·다음 달 제철 과일과 추가 페이지 검색어를
+오래된 것부터 새로 받는다. 실패하면 예전 결과는 그대로 두고 이유를 data/coupang_status.json에 남긴다(키는 기록 안 함)."""
 import os, json, re, time, hmac, hashlib, datetime, urllib.request, urllib.parse, urllib.error
 
 RAW_AK = os.environ["CP_ACCESS_KEY"]; RAW_SK = os.environ["CP_SECRET_KEY"]
 # 비밀값에 액세스키·시크릿키가 같이 붙여넣어진 경우가 있어, 조각으로 나눠 모양으로 골라낸다
-# 액세스키: 8-4-4-4-12 형태(36자), 시크릿키: 40자 영숫자
 _toks = [t.strip('"\',;:') for t in (RAW_AK + " " + RAW_SK).split()]
 _uuid = [t for t in _toks if re.fullmatch(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}", t)]
 _sec = [t for t in _toks if re.fullmatch(r"[0-9a-zA-Z]{40}", t)]
 AK = _uuid[0] if _uuid else "".join(RAW_AK.split())
 SK = _sec[0] if _sec else "".join(RAW_SK.split())
-KEYINFO = {"ak_len": len(AK), "sk_len": len(SK), "pieces": len(_toks), "found_access": bool(_uuid), "found_secret": bool(_sec)}
+KEYINFO = {"ak_len": len(AK), "sk_len": len(SK), "found_access": bool(_uuid), "found_secret": bool(_sec)}
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "data", "coupang.json")
 STATUS = os.path.join(HERE, "data", "coupang_status.json")
-PATHS = ["/v2/providers/affiliate_open_api/apis/openapi/v1/products/search",
-         "/v2/providers/affiliate_open_api/apis/openapi/products/search"]
-MAX_CALLS = 8
-GAP = 8  # 초 (1분에 10번 아래로)
+PATH = "/v2/providers/affiliate_open_api/apis/openapi/v1/products/search"
+MAX_CALLS = 20
+GAP = 8  # 초. 1분에 8번 이하, 한 번 실행에 20번 이하(1시간 30번 아래)
 KST = datetime.timezone(datetime.timedelta(hours=9))
 
 
@@ -29,24 +29,23 @@ class ApiError(Exception):
         super().__init__(f"{code} {msg}"); self.code = code; self.msg = msg
 
 
-def search(kw, path):
+def search(kw):
     q = urllib.parse.urlencode({"keyword": kw, "limit": 10})
     dt = time.strftime("%y%m%d", time.gmtime()) + "T" + time.strftime("%H%M%S", time.gmtime()) + "Z"
-    sig = hmac.new(SK.encode(), (dt + "GET" + path + q).encode(), hashlib.sha256).hexdigest()
+    sig = hmac.new(SK.encode(), (dt + "GET" + PATH + q).encode(), hashlib.sha256).hexdigest()
     auth = f"CEA algorithm=HmacSHA256, access-key={AK}, signed-date={dt}, signature={sig}"
     try:
-        r = urllib.request.urlopen(urllib.request.Request("https://api-gateway.coupang.com" + path + "?" + q,
+        r = urllib.request.urlopen(urllib.request.Request("https://api-gateway.coupang.com" + PATH + "?" + q,
                                                           headers={"Authorization": auth}), timeout=30)
     except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", "ignore")[:300]
-        raise ApiError(e.code, body.replace(AK, "***"))
+        raise ApiError(e.code, e.read().decode("utf-8", "ignore")[:300].replace(AK, "***"))
     except Exception as e:
         raise ApiError(0, (type(e).__name__ + ": " + str(e)).replace(AK, "***").replace(SK, "***")[:200])
     j = json.loads(r.read().decode("utf-8"))
     if str(j.get("rCode", "0")) not in ("0", "200"):
         raise ApiError(200, str(j.get("rMessage", ""))[:300])
     data = j.get("data") or {}
-    return data.get("productData") or [] if isinstance(data, dict) else []
+    return (data.get("productData") or []) if isinstance(data, dict) else []
 
 
 def kg_of(name):
@@ -58,69 +57,87 @@ def kg_of(name):
     return kg if 0.2 <= kg <= 30 else None
 
 
-def pick_order(fruits, months, today):
-    """이번 달·다음 달 제철 과일 먼저, 그다음은 날짜에 따라 돌아가며"""
-    first = []
+def tasks(fruits, months, landings, today):
+    """(검색어, fid, label, kind, 필수단어들, 목표kg) 목록 - 제철 과일·추가 페이지 먼저"""
+    hot = []
     for m in (today.month, today.month % 12 + 1):
         for fid in months.get(str(m), {}).get("fruits", {}):
-            if fid in fruits and fid not in first:
-                first.append(fid)
-    rest = [f for f in fruits if f not in first]
-    k = today.toordinal() % max(1, len(rest))
-    return first + rest[k:] + rest[:k]
+            if fid in fruits and fid not in hot:
+                hot.append(fid)
+    out = []
+    for L in landings:
+        if L.get("type") == "query":
+            out.append((L["q"], L["fid"], L["label"], "q", [L.get("must", fruits[L["fid"]]["name"])], None, 0))
+    for fid, f in fruits.items():
+        pr = 0 if fid in hot else 1
+        must = f.get("must", [f["name"]])
+        for w in f.get("weights", []):
+            out.append((f'{f["kw"]} {w}', fid, w, "w", must, kg_of(w), pr))
+        for r in f.get("regions", []):
+            out.append((r["q"], fid, r["name"], "r", must + [r["must"]], None, pr))
+    # 추가 페이지(검색량 큰 검색어)에 쓰이는 건 맨 먼저
+    top = set()
+    for L in landings:
+        f = fruits[L["fid"]]
+        if L.get("type") == "weight":
+            top.add(f'{f["kw"]} {L["w"]}')
+        elif L.get("type") == "region":
+            top.update(r["q"] for r in f.get("regions", []) if r["name"] == L["name"])
+        elif L.get("type") == "query":
+            top.add(L["q"])
+        else:
+            top.update(f'{f["kw"]} {w}' for w in f.get("weights", []))
+    return [t[:6] + (-1 if t[0] in top else t[6],) for t in out]
 
 
 def main():
     fruits = json.load(open(os.path.join(HERE, "content", "fruits.json"), encoding="utf-8"))
     months = json.load(open(os.path.join(HERE, "content", "months.json"), encoding="utf-8"))
+    landings = json.load(open(os.path.join(HERE, "content", "landings.json"), encoding="utf-8"))
     out = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
+    Q = out.setdefault("_q", {})
     today = datetime.datetime.now(KST).date()
-    status = {"run": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "ok": [], "errors": []}
-    path = PATHS[0]; calls = 0; fails = 0
-    for fid in pick_order(fruits, months, today):
+    ts = today.isoformat()
+    status = {"run": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "ok": [], "errors": [], "key": KEYINFO}
+    todo = tasks(fruits, months, landings, today)
+    # 제철 우선, 그다음 한 번도 안 받은 것, 그다음 오래된 것. 제철 아닌 과일은 7일에 한 번만
+    def age(t):
+        old = Q.get(t[0], {}).get("ts")
+        return (today - datetime.date.fromisoformat(old)).days if old else 999
+    todo = [t for t in todo if age(t) >= (1 if t[6] <= 0 else 7)]
+    todo.sort(key=lambda t: (t[6], -age(t)))
+    calls = 0; fails = 0
+    for q, fid, label, kind, must, want, _ in todo:
         if calls >= MAX_CALLS or fails >= 2:
             break
-        f = fruits[fid]
-        kws = f.get("coupang", [])
-        if not kws:
-            continue
-        kw = kws[today.toordinal() % len(kws)]
-        must = f.get("must", [f["name"]])
+        calls += 1
         try:
-            calls += 1
-            try:
-                items = search(kw, path)
-            except ApiError as e:
-                if e.code == 404 and path == PATHS[0]:
-                    path = PATHS[1]; time.sleep(GAP); calls += 1
-                    items = search(kw, path)
-                else:
-                    raise
+            items = search(q)
         except ApiError as e:
             fails += 1
-            status["errors"].append({"fruit": fid, "code": e.code, "msg": e.msg})
-            print(fid, "실패", e.code, e.msg[:120])
-            time.sleep(GAP); continue
+            status["errors"].append({"q": q, "code": e.code, "msg": e.msg})
+            print(q, "실패", e.code, e.msg[:120]); time.sleep(GAP); continue
         fails = 0
         rows = []
         for p in items:
             nm = p.get("productName", ""); pr = p.get("productPrice")
-            if not pr or not any(w in nm for w in must):
+            if not pr or not all(any(w in nm for w in (mm if isinstance(mm, list) else [mm])) for mm in must):
                 continue
             kg = kg_of(nm)
-            rows.append({"name": nm, "price": pr, "kg": kg, "per_kg": round(pr / kg) if kg else None,
+            if want and (not kg or abs(kg - want) > want * 0.08):
+                continue
+            rows.append({"name": nm, "price": int(pr), "kg": kg, "per_kg": round(pr / kg) if kg else None,
                          "url": p.get("productUrl"), "img": p.get("productImage"), "rocket": bool(p.get("isRocket"))})
         seen, uniq = set(), []
-        for r in sorted(rows, key=lambda r: (r["per_kg"] is None, r["per_kg"] or 0)):
+        for r in sorted(rows, key=lambda r: (r["per_kg"] is None, r["per_kg"] or 0, r["price"])):
             if r["name"] in seen:
                 continue
             seen.add(r["name"]); uniq.append(r)
-        if uniq:
-            out[fid] = uniq[:3]
-        status["ok"].append({"fruit": fid, "found": len(items), "kept": len(uniq)})
-        print(fid, len(items), len(uniq))
+        Q[q] = {"ts": ts, "fid": fid, "label": label, "kind": kind, "rows": uniq[:6]}
+        status["ok"].append({"q": q, "found": len(items), "kept": len(uniq)})
+        print(q, len(items), len(uniq))
         time.sleep(GAP)
-    status["path"] = path; status["key"] = KEYINFO
+    status["calls"] = calls; status["waiting"] = max(0, len(todo) - calls)
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     json.dump(status, open(STATUS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
