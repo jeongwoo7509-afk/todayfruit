@@ -177,7 +177,7 @@ def qrows(q, ugly=False):
 
 
 def fid_rows(fid, ugly=False):
-    rows = [r for v in QD.values() if v.get("fid") == fid for r in v.get("rows", [])]
+    rows = [dict(r, q=q) for q, v in QD.items() if v.get("fid") == fid for r in v.get("rows", [])]
     legacy = CP.get(fid) if isinstance(CP.get(fid), list) else []
     return clean(rows or legacy, fid, ugly)
 
@@ -189,6 +189,38 @@ def cheapest(rows):
 
 def cp_best(fid):
     return cheapest(fid_rows(fid))
+
+
+CPH_PATH = os.path.join(HERE, "data", "cp_history.json")
+CPH = load("data/cp_history.json", {})
+
+
+def record_cp():
+    """검색어별 쿠팡 최저가(정리된 값)를 받은 날짜로 기록 - 매일 쌓아서 '어제보다 얼마' 계산"""
+    for q, v in QD.items():
+        if not v.get("ts") or not v.get("fid"):
+            continue
+        rows = qrows(q, ugly=(v.get("kind") == "q"))
+        if rows:
+            CPH.setdefault(q, {})[v["ts"]] = [int(rows[0]["price"]), rows[0]["per_kg"]]
+    for q in CPH:
+        CPH[q] = dict(sorted(CPH[q].items())[-400:])
+    json.dump(CPH, open(CPH_PATH, "w", encoding="utf-8"), ensure_ascii=False, sort_keys=True)
+
+
+def cp_delta(q):
+    """'어제보다 1,200원 내림' 같은 문구 (가격 기록 2일 이상일 때)"""
+    h = CPH.get(q or "", {})
+    if len(h) < 2:
+        return ""
+    ds = sorted(h)
+    d1, d0 = ds[-1], ds[-2]
+    diff = h[d1][0] - h[d0][0]
+    gap = (datetime.date.fromisoformat(d1) - datetime.date.fromisoformat(d0)).days
+    when = "어제보다" if gap == 1 else f"{md(d0)}보다"
+    if diff == 0:
+        return f'<span class="dl">{when} 그대로</span>'
+    return f'<span class="dl {"dn" if diff < 0 else "up"}">{when} {abs(diff):,}원 {"↓" if diff < 0 else "↑"}</span>'
 
 
 def wq(fid, w):
@@ -401,7 +433,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}footer na
 .tp-what{font-size:24px;font-weight:900;letter-spacing:-.02em;margin-top:4px}.tp-what a{color:var(--ink);text-decoration:none}
 .tp-qa{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin:0;padding:14px 16px 4px;flex:1;align-content:start}
 .tp-qa dt{font-size:13px;font-weight:700;color:var(--or);padding-top:2px}.tp-qa dd{margin:0;font-size:14px}
-.tp-price{font-size:22px;font-weight:900}.tp-qa dd span{color:var(--sub);font-size:13px}
+.tp-price{font-size:22px;font-weight:900}.dl{font-size:13px;font-weight:700;white-space:nowrap;color:var(--sub)}.dl.dn{color:var(--dn)}.dl.up{color:var(--up)}.wprice .dl{vertical-align:middle}.tp-qa dd span{color:var(--sub);font-size:13px}
 .tp .go{display:block;margin:12px 16px 16px;text-align:center;background:var(--or);color:#fff;border-radius:12px;padding:11px;font-weight:700;text-decoration:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}.chips span{font-size:13px;color:var(--sub);margin-right:4px}
 .chip2{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none}
@@ -418,6 +450,11 @@ NOYR = '<span style="font-size:14px;color:var(--sub)">자료 쌓는 중</span>'
 DISCLOSURE = "이 사이트의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 
 
+_ga = (CFG.get("ga_id") or "").strip()
+GA = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={_ga}"></script>'
+      f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{_ga}');</script>") if _ga.startswith("G-") else ""
+
+
 def shell(title, descr, canon, body, now, ld=None):
     verify = "".join(f'<meta name="{k}" content="{E(v)}">' for k, v in CFG.get("verify", {}).items())
     ldj = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
@@ -425,7 +462,7 @@ def shell(title, descr, canon, body, now, ld=None):
 <title>{E(title)}</title><meta name="description" content="{E(descr)}"><link rel="canonical" href="{canon}">
 <meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(descr)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website">{verify}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>{CSS}</style>{ldj}</head><body>
+<style>{CSS}</style>{ldj}{GA}</head><body>
 <header><div class="w"><a class="logo" href="/">오늘<b>제철</b></a>
 <nav><a href="/month-{now.month}.html">이번 달 제철</a><a href="/fruits.html">과일별 시세</a><a href="/fruits.html#how">고르는 법</a><a href="/#seol">설 선물</a></nav></div></header>
 {body}
@@ -526,7 +563,7 @@ def home(now):
         cards.append(f'''<div class="tp"><div class="tp-top" style="background:color-mix(in srgb,{a["color"]} 16%,var(--bg))">{fruit_svg(a["color"], 64)}
 <div><span class="tag {tc}">{n}위 · {E(t)}</span><div class="tp-what"><a href="/fruit/{a["k"]}.html">{E(FRUITS[a["k"]]["kw"])} {E(wt)}</a></div></div></div>
 <dl class="tp-qa"><dt>왜?</dt><dd>{E(why)}</dd>
-<dt>얼마?</dt><dd><b class="tp-price">{won(int(cp["price"]))}</b> <span>kg당 {won(cp["per_kg"])}</span></dd>
+<dt>얼마?</dt><dd><b class="tp-price">{won(int(cp["price"]))}</b> <span>kg당 {won(cp["per_kg"])}</span> {cp_delta(cp.get("q"))}</dd>
 <dt>어디서?</dt><dd>쿠팡 최저가 <span class="cpn" style="min-height:0">{E(cp["name"][:60])}</span></dd></dl>
 <a class="go" href="{E(cp["url"])}" target="_blank" rel="sponsored noopener">쿠팡에서 바로 보기</a></div>''')
     chips = "".join(f'<a class="chip2" href="/p/{x["slug"]}.html">{E(x["title"].replace(" 가격 최저가", "").replace(" 가격 5kg·10kg 최저가", "").replace(" 언제? 지금 사도 될까", ""))}</a>' for x in LANDINGS)
@@ -618,7 +655,7 @@ def weight_cards(fid, ws=None):
     f = FRUITS[fid]; out = []
     for w in ws or f.get("weights", []):
         q = wq(fid, w); rows = qrows(q); b = rows[0] if rows else None
-        top = (f'<div class="wprice">{won(b["price"])}</div><div class="wsub">kg당 {won(b["per_kg"])} · {E(b["name"][:34])}</div>'
+        top = (f'<div class="wprice">{won(b["price"])} {cp_delta(q)}</div><div class="wsub">kg당 {won(b["per_kg"])} · {E(b["name"][:34])}</div>'
                f'<a class="go" href="{E(b["url"])}" target="_blank" rel="sponsored noopener">쿠팡 최저가 보기</a>') if b else '<div class="wsub">상품 모으는 중</div>'
         out.append(f'<div class="wc"><div class="wl">{E(f["kw"])} {E(w)}</div>{top}</div>')
     return '<div class="wcards">' + "".join(out) + "</div>"
@@ -836,6 +873,7 @@ def static_pages(now):
 
 def main():
     now = datetime.datetime.now(KST)
+    record_cp()
     os.makedirs(os.path.join(DOCS, "fruit"), exist_ok=True)
     urls = []
     w = lambda name, s: open(os.path.join(DOCS, name), "w", encoding="utf-8").write(s)
