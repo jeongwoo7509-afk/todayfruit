@@ -1,0 +1,23 @@
+{
+ "gyul": {"name": "감귤", "price_key": "감귤/조생귤", "color": "#F28C28", "shape": "round", "coupang": ["제주 감귤 5kg", "제주 조생귤 5kg"], "must": ["귤"],
+  "tips": ["꼭지가 작고 초록빛이 살아 있는 것", "껍질이 과육에 착 붙어 있는 것 (헐렁하면 수분이 빠진 것)", "큰 것보다 작은 것, 들었을 때 묵직한 것"]},
+ "ttalgi": {"name": "딸기", "price_key": "딸기/설향", "color": "#E03A3E", "shape": "berry", "coupang": ["설향 딸기 1kg", "설향 딸기 2kg"], "must": ["딸기"]},
+ "hallabong": {"name": "한라봉", "price_key": "만감/한라봉", "color": "#F5A623", "shape": "bong", "coupang": ["한라봉 3kg", "제주 한라봉 5kg"], "must": ["한라봉"]},
+ "sagwa": {"name": "사과", "price_key": "사과/후지", "color": "#C8312E", "shape": "apple", "coupang": ["부사 사과 5kg", "부사 사과 10kg"], "must": ["사과"]},
+ "bae": {"name": "배", "price_key": "배/신고", "color": "#E7C97A", "shape": "pear", "coupang": ["신고배 5kg", "나주배 7.5kg"], "must": ["배"]},
+ "yuja": {"name": "유자", "price_key": null, "color": "#F2C94C", "shape": "round", "coupang": ["고흥 유자 5kg"], "must": ["유자"]},
+ "cheonhyehyang": {"name": "천혜향", "price_key": "만감/천혜향", "color": "#F59E0B", "shape": "round", "coupang": ["천혜향 3kg"], "must": ["천혜향"]},
+ "redhyang": {"name": "레드향", "price_key": "만감/레드향", "color": "#E4572E", "shape": "round", "coupang": ["레드향 3kg"], "must": ["레드향"]},
+ "dangam": {"name": "단감", "price_key": "단감/부유", "color": "#F08A24", "shape": "round", "coupang": ["단감 5kg"], "must": ["단감"]},
+ "kiwi": {"name": "키위", "price_key": "참다래/참다래(일반)", "color": "#7A9A3A", "shape": "pear", "coupang": ["국산 키위 3kg"], "must": ["키위", "참다래"]},
+ "chamoe": {"name": "참외", "price_key": "참외/참외(일반)", "color": "#F2C230", "shape": "pear", "coupang": ["성주 참외 3kg"], "must": ["참외"]},
+ "subak": {"name": "수박", "price_key": "수박/수박(일반)", "color": "#2F7D4F", "shape": "round", "coupang": ["수박 8kg"], "must": ["수박"]},
+ "boksunga": {"name": "복숭아", "price_key": "복숭아/백도", "color": "#F4A6A0", "shape": "round", "coupang": ["복숭아 4kg"], "must": ["복숭아"]},
+ "jadu": {"name": "자두", "price_key": "자두/대석조생", "color": "#9B2D5A", "shape": "round", "coupang": ["자두 2kg"], "must": ["자두"]},
+ "podo": {"name": "포도", "price_key": "포도/샤인마스캇", "color": "#7BA33B", "shape": "berry", "coupang": ["샤인머스캣 2kg"], "must": ["샤인", "포도"]},
+ "blueberry": {"name": "블루베리", "price_key": "블루베리/블루베리(일반)", "color": "#3B4C9B", "shape": "round", "coupang": ["국산 블루베리 1kg"], "must": ["블루베리"]},
+ "muhwagwa": {"name": "무화과", "price_key": "무화과/무화과(일반)", "color": "#7E4A6B", "shape": "pear", "coupang": ["무화과 2kg"], "must": ["무화과"]},
+ "maesil": {"name": "매실", "price_key": null, "color": "#8DB33A", "shape": "round", "coupang": ["매실 5kg"], "must": ["매실"]},
+ "geumgyul": {"name": "금귤", "price_key": "금감/금감(일반)", "color": "#F5A623", "shape": "round", "coupang": ["금귤 1kg"], "must": ["금귤", "낑깡"]},
+ "tomato": {"name": "토마토", "price_key": "토마토/토마토(일반)", "color": "#D8342B", "shape": "round", "coupang": ["대저 토마토 2.5kg"], "must": ["토마토"]}
+}
