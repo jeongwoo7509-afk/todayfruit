@@ -6,9 +6,14 @@
 import os, json, re, time, hmac, hashlib, datetime, urllib.request, urllib.parse, urllib.error
 
 RAW_AK = os.environ["CP_ACCESS_KEY"]; RAW_SK = os.environ["CP_SECRET_KEY"]
-# 키에는 공백·줄바꿈이 들어갈 일이 없으니 전부 제거 (붙여넣을 때 줄바꿈이 섞이면 ValueError 남)
-AK = "".join(RAW_AK.split()).strip('"\''); SK = "".join(RAW_SK.split()).strip('"\'')
-KEYINFO = {"ak_len": len(AK), "sk_len": len(SK), "ak_had_space": AK != RAW_AK.strip(), "sk_had_space": SK != RAW_SK.strip()}
+# 비밀값에 액세스키·시크릿키가 같이 붙여넣어진 경우가 있어, 조각으로 나눠 모양으로 골라낸다
+# 액세스키: 8-4-4-4-12 형태(36자), 시크릿키: 40자 영숫자
+_toks = [t.strip('"\',;:') for t in (RAW_AK + " " + RAW_SK).split()]
+_uuid = [t for t in _toks if re.fullmatch(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}", t)]
+_sec = [t for t in _toks if re.fullmatch(r"[0-9a-zA-Z]{40}", t)]
+AK = _uuid[0] if _uuid else "".join(RAW_AK.split())
+SK = _sec[0] if _sec else "".join(RAW_SK.split())
+KEYINFO = {"ak_len": len(AK), "sk_len": len(SK), "pieces": len(_toks), "found_access": bool(_uuid), "found_secret": bool(_sec)}
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "data", "coupang.json")
 STATUS = os.path.join(HERE, "data", "coupang_status.json")

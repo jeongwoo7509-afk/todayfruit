@@ -2,8 +2,16 @@
 키는 환경변수 DATA_GO_KR_KEY (공공데이터포털 일반 인증키)."""
 import os, json, time, datetime, urllib.request, urllib.parse
 
-KEY = os.environ["DATA_GO_KR_KEY"].strip()
-KQ = KEY if "%" in KEY else urllib.parse.quote(KEY, safe="")
+RAW = os.environ["DATA_GO_KR_KEY"]
+# 일반 인증키(Encoding/Decoding) 두 개가 같이 들어간 경우가 있어 조각마다 후보로 둔다
+CANDS = []
+for t in RAW.split() or [RAW]:
+    t = t.strip('"\',;:')
+    if len(t) >= 20:
+        CANDS.append(t if "%" in t else urllib.parse.quote(t, safe=""))
+KQ = CANDS[0] if CANDS else ""
+KEY = RAW.strip()
+KEYINFO = {"pieces": len(RAW.split()), "cands": len(CANDS), "lens": [len(x) for x in CANDS]}
 WANT = {"감귤", "딸기", "만감", "사과", "배", "단감", "참다래", "포도", "복숭아", "수박", "참외", "자두", "블루베리", "매실", "무화과", "금감", "토마토", "멜론",
         "키위", "방울토마토", "유자", "매실", "천혜향", "샤인머스캣", "금귤"}
 BACKFILL = 12  # 한 번 돌 때 과거 빈 날을 최대 몇 일 채울지 (1년치가 몇 주에 걸쳐 쌓임)
@@ -14,6 +22,19 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 
 
 def call(day, page):
+    global KQ
+    if page == 1 and len(CANDS) > 1 and not getattr(call, "ok", False):
+        for kq in CANDS:
+            KQ = kq
+            try:
+                j = _call(day, page); call.ok = True; return j
+            except RuntimeError as e:
+                last = e
+        raise last
+    return _call(day, page)
+
+
+def _call(day, page):
     q = urllib.parse.urlencode({"pageNo": page, "numOfRows": 1000, "returnType": "json",
                                 "cond[trd_clcln_ymd::EQ]": day, "cond[whsl_mrkt_cd::EQ]": "110001"})
     u = "https://apis.data.go.kr/B552845/katSale/trades?serviceKey=" + KQ + "&" + q
@@ -99,7 +120,7 @@ def main():
     hist = {d: v for d, v in hist.items() if d >= cut and d != "_empty"}
     hist["_empty"] = sorted(x for x in empty if x >= cut)
     json.dump(hist, open(HIST, "w", encoding="utf-8"), ensure_ascii=False, sort_keys=True)
-    json.dump({"run": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "log": LOG, "errors": ERRS[:20], "categories_seen": len(SEEN)},
+    json.dump({"run": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "log": LOG, "errors": ERRS[:20], "categories_seen": len(SEEN), "key": KEYINFO},
               open(os.path.join(HERE, "data", "collect_status.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if SEEN:
         old = json.load(open(CATS, encoding="utf-8")) if os.path.exists(CATS) else {}
