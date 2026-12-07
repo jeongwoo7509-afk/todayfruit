@@ -94,6 +94,14 @@ def main():
     fruits = json.load(open(os.path.join(HERE, "content", "fruits.json"), encoding="utf-8"))
     months = json.load(open(os.path.join(HERE, "content", "months.json"), encoding="utf-8"))
     landings = json.load(open(os.path.join(HERE, "content", "landings.json"), encoding="utf-8"))
+    # 같은 날 수동으로 여러 번 돌려도 호출이 몰리지 않게: 마지막 실행 후 2시간 안이면 건너뜀
+    if os.path.exists(STATUS):
+        try:
+            last = datetime.datetime.strptime(json.load(open(STATUS, encoding="utf-8"))["run"], "%Y-%m-%d %H:%M").replace(tzinfo=KST)
+            if datetime.datetime.now(KST) - last < datetime.timedelta(hours=2):
+                print("최근 2시간 안에 실행해서 쿠팡 호출 건너뜀"); return
+        except Exception:
+            pass
     out = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
     Q = out.setdefault("_q", {})
     today = datetime.datetime.now(KST).date()
