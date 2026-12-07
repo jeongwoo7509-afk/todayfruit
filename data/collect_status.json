@@ -1,0 +1,11 @@
+{
+ "run": "2026-12-07 16:40",
+ "log": [],
+ "errors": [
+  "2026-12-06 p1 실패: HTTPError HTTP Error 403: Forbidden",
+  "2026-11-06 p1 실패: HTTPError HTTP Error 403: Forbidden",
+  "2026-10-31 p1 실패: HTTPError HTTP Error 403: Forbidden",
+  "2026-10-30 p1 실패: HTTPError HTTP Error 403: Forbidden"
+ ],
+ "categories_seen": 0
+}

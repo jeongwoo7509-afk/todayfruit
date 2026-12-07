@@ -1,17 +1,23 @@
 {
- "run": "2026-12-07 16:37",
+ "run": "2026-12-07 16:40",
  "ok": [],
  "errors": [
   {
    "fruit": "gyul",
-   "code": 0,
-   "msg": "ValueError"
+   "code": 401,
+   "msg": "{\n  \"code\" : \"ERROR\",\n  \"message\" : \"Specified key is not registered.\",\n  \"transactionId\" : \"8ce070e3-5f5c-4e09-8530-7e8eca338fd4\"\n}"
   },
   {
    "fruit": "ttalgi",
-   "code": 0,
-   "msg": "ValueError"
+   "code": 401,
+   "msg": "{\n  \"code\" : \"ERROR\",\n  \"message\" : \"Specified key is not registered.\",\n  \"transactionId\" : \"07c1c81c-03ac-41dd-a36a-c8649c0e702d\"\n}"
   }
  ],
- "path": "/v2/providers/affiliate_open_api/apis/openapi/v1/products/search"
+ "path": "/v2/providers/affiliate_open_api/apis/openapi/v1/products/search",
+ "key": {
+  "ak_len": 76,
+  "sk_len": 76,
+  "ak_had_space": true,
+  "sk_had_space": true
+ }
 }
