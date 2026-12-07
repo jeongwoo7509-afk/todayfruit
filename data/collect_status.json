@@ -1,19 +1,27 @@
 {
- "run": "2026-12-07 16:45",
- "log": [],
- "errors": [
-  "2026-12-06 p1 실패: URLError <urlopen error _ssl.c:994: The handshake operation timed out>",
-  "2026-11-06 p1 실패: HTTPError HTTP Error 403: Forbidden",
-  "2026-10-31 p1 실패: HTTPError HTTP Error 403: Forbidden",
-  "2026-10-30 p1 실패: HTTPError HTTP Error 403: Forbidden"
+ "run": "2026-12-07 18:15",
+ "log": [
+  "2026-12-06 0",
+  "과거 2026-11-06 65",
+  "과거 2026-10-31 69",
+  "과거 2026-10-30 67",
+  "과거 2026-10-29 67",
+  "과거 2026-10-28 76",
+  "과거 2026-10-27 67",
+  "과거 2026-10-26 77",
+  "과거 2026-10-24 65",
+  "과거 2026-10-23 77",
+  "과거 2026-10-22 69",
+  "과거 2026-10-21 75",
+  "과거 2026-10-20 70"
  ],
- "categories_seen": 0,
+ "errors": [],
+ "categories_seen": 146,
  "key": {
-  "pieces": 2,
-  "cands": 2,
+  "pieces": 1,
+  "cands": 1,
   "lens": [
-   36,
-   40
+   64
   ]
  }
 }
