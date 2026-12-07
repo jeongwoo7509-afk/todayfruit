@@ -11,10 +11,10 @@ URL = "https://apis.data.go.kr/1471000/FoodNtrCpntDbInfo03/getFoodNtrCpntDbInq03
 def run(kq):
     if os.path.exists(OUT):
         old = json.load(open(OUT, encoding="utf-8"))
-        if old.get("ok") and old.get("v") == 3 and old.get("date", "") >= (datetime.date.today() - datetime.timedelta(days=30)).isoformat():
+        if old.get("ok") and old.get("v") == 4 and old.get("date", "") >= (datetime.date.today() - datetime.timedelta(days=30)).isoformat():
             return
     fruits = json.load(open(os.path.join(HERE, "content", "fruits.json"), encoding="utf-8"))
-    res = {"date": datetime.date.today().isoformat(), "v": 3, "ok": False, "items": {}, "errors": []}
+    res = {"date": datetime.date.today().isoformat(), "v": 4, "ok": False, "items": {}, "errors": []}
     for fid, f in fruits.items():
         try:
             keep = []
@@ -28,8 +28,9 @@ def run(kq):
                     items = items.get("item", [])
                 if isinstance(items, dict):
                     items = [items]
-                keep += [x for x in items if x.get("DB_GRP_NM") == "원재료성" or "생것" in (x.get("FOOD_NM_KR") or "")]
-            res["items"][fid] = list({x["FOOD_CD"]: x for x in keep}.values())[:15]
+                heads = (f["name"] + ", ", f.get("kw", f["name"]) + ", ", (f.get("nutr") or "@").split(", ")[0] + ", ")
+                keep += [x for x in items if "생것" in (x.get("FOOD_NM_KR") or "") and (x.get("FOOD_NM_KR") or "").startswith(heads)]
+            res["items"][fid] = list({x["FOOD_CD"]: x for x in keep}.values())[:40]
             res["ok"] = True
         except Exception as e:
             res["errors"].append(f"{fid}: {type(e).__name__} {str(e)[:120]}")

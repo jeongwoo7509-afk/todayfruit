@@ -91,7 +91,16 @@ def nutr_of(fid):
          and x.get("AMT_NUM1")]
     if not c:
         return None
-    x = sorted(c, key=lambda x: (-sum(1 for _, i, _ in NCOLS if x.get(f"AMT_NUM{i}")), len(x["FOOD_NM_KR"])))[0]
+    want = FRUITS[fid].get("nutr")
+    exact = [x for x in c if x["FOOD_NM_KR"] == want]
+    if exact:
+        x = exact[0]
+    else:  # 지정한 이름이 없으면 같은 과일 이름으로 시작하는 것만 (배추 같은 다른 식품 섞이지 않게)
+        heads = tuple(h + ", " for h in {FRUITS[fid]["name"], FRUITS[fid]["kw"], (want or "@").split(", ")[0]})
+        c = [x for x in c if x["FOOD_NM_KR"].startswith(heads)]
+        if not c:
+            return None
+        x = sorted(c, key=lambda x: (-sum(1 for _, i, _ in NCOLS if x.get(f"AMT_NUM{i}")), len(x["FOOD_NM_KR"])))[0]
     items = []
     for k, i, u in NCOLS:
         v = x.get(f"AMT_NUM{i}")
