@@ -91,8 +91,8 @@ CSS = """
 a{color:var(--accent)}main{max-width:480px;margin:0 auto}
 header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
 .logo{font-size:18px;font-weight:900;text-decoration:none;color:var(--ink)}.logo span{color:var(--accent)}
-nav{display:flex;gap:6px;padding:4px 20px 12px;overflow-x:auto}
-nav a{flex:0 0 auto;padding:8px 12px;border-radius:999px;background:#F3EDE6;color:var(--sub);font-size:13px;text-decoration:none}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:4px 20px 12px}
+nav a{text-align:center;padding:8px 0;border-radius:999px;background:#F3EDE6;color:var(--sub);font-size:13px;text-decoration:none}
 nav a[aria-current]{background:var(--ink);color:#fff;font-weight:700}
 .hero{padding:8px 20px 20px}h1{margin:0;font-size:30px;line-height:1.25;font-weight:900;letter-spacing:-.8px}
 .hero p{margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--sub)}.upd{font-size:12px;color:var(--mute)}
