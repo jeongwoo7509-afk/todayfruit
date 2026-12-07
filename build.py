@@ -452,7 +452,7 @@ DISCLOSURE = "이 사이트의 일부 링크는 쿠팡 파트너스 활동의 �
 
 _ga = (CFG.get("ga_id") or "").strip()
 GA = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={_ga}"></script>'
-      f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{_ga}');</script>") if _ga.startswith("G-") else ""
+      f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{_ga}');</script>") if _ga.startswith(("G-", "GT-", "GTM-")) else ""
 
 
 def shell(title, descr, canon, body, now, ld=None):
