@@ -1,0 +1,17 @@
+{
+ "run": "2026-12-07 16:37",
+ "ok": [],
+ "errors": [
+  {
+   "fruit": "gyul",
+   "code": 0,
+   "msg": "ValueError"
+  },
+  {
+   "fruit": "ttalgi",
+   "code": 0,
+   "msg": "ValueError"
+  }
+ ],
+ "path": "/v2/providers/affiliate_open_api/apis/openapi/v1/products/search"
+}
