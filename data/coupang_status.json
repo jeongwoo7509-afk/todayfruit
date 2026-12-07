@@ -1,23 +1,54 @@
 {
- "run": "2026-12-07 16:40",
- "ok": [],
- "errors": [
+ "run": "2026-12-07 16:45",
+ "ok": [
   {
    "fruit": "gyul",
-   "code": 401,
-   "msg": "{\n  \"code\" : \"ERROR\",\n  \"message\" : \"Specified key is not registered.\",\n  \"transactionId\" : \"8ce070e3-5f5c-4e09-8530-7e8eca338fd4\"\n}"
+   "found": 10,
+   "kept": 10
   },
   {
    "fruit": "ttalgi",
-   "code": 401,
-   "msg": "{\n  \"code\" : \"ERROR\",\n  \"message\" : \"Specified key is not registered.\",\n  \"transactionId\" : \"07c1c81c-03ac-41dd-a36a-c8649c0e702d\"\n}"
+   "found": 10,
+   "kept": 8
+  },
+  {
+   "fruit": "hallabong",
+   "found": 10,
+   "kept": 8
+  },
+  {
+   "fruit": "sagwa",
+   "found": 10,
+   "kept": 10
+  },
+  {
+   "fruit": "yuja",
+   "found": 10,
+   "kept": 10
+  },
+  {
+   "fruit": "bae",
+   "found": 10,
+   "kept": 10
+  },
+  {
+   "fruit": "cheonhyehyang",
+   "found": 10,
+   "kept": 6
+  },
+  {
+   "fruit": "redhyang",
+   "found": 10,
+   "kept": 10
   }
  ],
+ "errors": [],
  "path": "/v2/providers/affiliate_open_api/apis/openapi/v1/products/search",
  "key": {
-  "ak_len": 76,
-  "sk_len": 76,
-  "ak_had_space": true,
-  "sk_had_space": true
+  "ak_len": 36,
+  "sk_len": 40,
+  "pieces": 4,
+  "found_access": true,
+  "found_secret": true
  }
 }
