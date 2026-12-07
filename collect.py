@@ -23,12 +23,14 @@ def call(day, page):
             r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "todayfruit/1.0"}), timeout=60)
             return json.loads(r.read().decode("utf-8", "ignore"))
         except Exception as e:
-            last = type(e).__name__
+            last = (type(e).__name__ + " " + str(e)).replace(KEY, "***").replace(KQ, "***")[:150]
             time.sleep(4)
     raise RuntimeError(f"{day} p{page} 실패: {last}")
 
 
 SEEN = {}
+ERRS = []
+LOG = []
 
 
 def fetch_day(day):
@@ -66,13 +68,13 @@ def main():
         try:
             v = fetch_day(d)
         except RuntimeError as e:
-            print(e); continue
+            print(e); ERRS.append(str(e)); continue
         if v:
             hist[d] = v
-        print(d, len(v))
+        print(d, len(v)); LOG.append(f"{d} {len(v)}")
     # 과거 1년 중 빈 날 채우기 (일요일 제외, 휴장일은 empty로 표시해 다시 안 부름)
     empty = set(hist.get("_empty", []))
-    n = 0
+    n = 0; fails = 0
     for i in range(8, 366):
         if n >= BACKFILL:
             break
@@ -83,17 +85,22 @@ def main():
         try:
             v = fetch_day(d)
         except RuntimeError as e:
-            print(e); break
+            print(e); ERRS.append(str(e)); fails += 1
+            if fails >= 3:
+                break
+            continue
         n += 1
         if v:
             hist[d] = v
         else:
             empty.add(d)
-        print("과거", d, len(v))
+        print("과거", d, len(v)); LOG.append(f"과거 {d} {len(v)}")
     cut = (today - datetime.timedelta(days=400)).isoformat()
     hist = {d: v for d, v in hist.items() if d >= cut and d != "_empty"}
     hist["_empty"] = sorted(x for x in empty if x >= cut)
     json.dump(hist, open(HIST, "w", encoding="utf-8"), ensure_ascii=False, sort_keys=True)
+    json.dump({"run": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "log": LOG, "errors": ERRS[:20], "categories_seen": len(SEEN)},
+              open(os.path.join(HERE, "data", "collect_status.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if SEEN:
         old = json.load(open(CATS, encoding="utf-8")) if os.path.exists(CATS) else {}
         for k, v in SEEN.items():

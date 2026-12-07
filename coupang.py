@@ -5,7 +5,10 @@
 실패하면 예전 결과는 그대로 두고, 실패 이유(HTTP 코드·메시지)를 data/coupang_status.json에 남긴다. 키는 절대 기록하지 않음."""
 import os, json, re, time, hmac, hashlib, datetime, urllib.request, urllib.parse, urllib.error
 
-AK = os.environ["CP_ACCESS_KEY"].strip(); SK = os.environ["CP_SECRET_KEY"].strip()
+RAW_AK = os.environ["CP_ACCESS_KEY"]; RAW_SK = os.environ["CP_SECRET_KEY"]
+# 키에는 공백·줄바꿈이 들어갈 일이 없으니 전부 제거 (붙여넣을 때 줄바꿈이 섞이면 ValueError 남)
+AK = "".join(RAW_AK.split()).strip('"\''); SK = "".join(RAW_SK.split()).strip('"\'')
+KEYINFO = {"ak_len": len(AK), "sk_len": len(SK), "ak_had_space": AK != RAW_AK.strip(), "sk_had_space": SK != RAW_SK.strip()}
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "data", "coupang.json")
 STATUS = os.path.join(HERE, "data", "coupang_status.json")
@@ -33,7 +36,7 @@ def search(kw, path):
         body = e.read().decode("utf-8", "ignore")[:300]
         raise ApiError(e.code, body.replace(AK, "***"))
     except Exception as e:
-        raise ApiError(0, type(e).__name__)
+        raise ApiError(0, (type(e).__name__ + ": " + str(e)).replace(AK, "***").replace(SK, "***")[:200])
     j = json.loads(r.read().decode("utf-8"))
     if str(j.get("rCode", "0")) not in ("0", "200"):
         raise ApiError(200, str(j.get("rMessage", ""))[:300])
@@ -112,7 +115,7 @@ def main():
         status["ok"].append({"fruit": fid, "found": len(items), "kept": len(uniq)})
         print(fid, len(items), len(uniq))
         time.sleep(GAP)
-    status["path"] = path
+    status["path"] = path; status["key"] = KEYINFO
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     json.dump(status, open(STATUS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
