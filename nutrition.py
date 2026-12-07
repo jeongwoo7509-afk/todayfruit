@@ -9,11 +9,11 @@ URL = "https://apis.data.go.kr/1471000/FoodNtrCpntDbInfo03/getFoodNtrCpntDbInq03
 
 
 def run(kq):
-    if os.path.exists(OUT):
-        old = json.load(open(OUT, encoding="utf-8"))
-        if old.get("ok") and old.get("v") == 4 and old.get("date", "") >= (datetime.date.today() - datetime.timedelta(days=30)).isoformat():
-            return
     fruits = json.load(open(os.path.join(HERE, "content", "fruits.json"), encoding="utf-8"))
+    old = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
+    full = all(old.get("items", {}).get(k) for k in fruits)
+    if old.get("ok") and old.get("v") == 4 and full and old.get("date", "") >= (datetime.date.today() - datetime.timedelta(days=30)).isoformat():
+        return
     res = {"date": datetime.date.today().isoformat(), "v": 4, "ok": False, "items": {}, "errors": []}
     for fid, f in fruits.items():
         try:
@@ -33,6 +33,8 @@ def run(kq):
             res["items"][fid] = list({x["FOOD_CD"]: x for x in keep}.values())[:40]
             res["ok"] = True
         except Exception as e:
+            if old.get("items", {}).get(fid):  # 실패하면 예전 자료 유지
+                res["items"][fid] = old["items"][fid]
             res["errors"].append(f"{fid}: {type(e).__name__} {str(e)[:120]}")
             if len(res["errors"]) >= 3 and not res["ok"]:
                 break
