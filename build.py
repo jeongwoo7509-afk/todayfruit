@@ -394,11 +394,23 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}footer na
 .wc{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--card)}
 .wc .wl{font-weight:900;font-size:18px}.wc .wprice{font-size:28px;font-weight:900;letter-spacing:-.02em;margin-top:4px}
 .wc .wsub{font-size:13px;color:var(--sub);margin-top:2px}.wc .go{display:block;text-align:center;margin-top:12px;background:var(--ink);color:#fff;border-radius:10px;padding:9px;font-weight:700;text-decoration:none;font-size:15px}
+.hero.top .w{display:block;padding-block:28px 32px}
+.tps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:6px}
+.tp{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.tp-top{display:flex;gap:12px;align-items:center;padding:14px 16px}
+.tp-what{font-size:24px;font-weight:900;letter-spacing:-.02em;margin-top:4px}.tp-what a{color:var(--ink);text-decoration:none}
+.tp-qa{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin:0;padding:14px 16px 4px;flex:1;align-content:start}
+.tp-qa dt{font-size:13px;font-weight:700;color:var(--or);padding-top:2px}.tp-qa dd{margin:0;font-size:14px}
+.tp-price{font-size:22px;font-weight:900}.tp-qa dd span{color:var(--sub);font-size:13px}
+.tp .go{display:block;margin:12px 16px 16px;text-align:center;background:var(--or);color:#fff;border-radius:12px;padding:11px;font-weight:700;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}.chips span{font-size:13px;color:var(--sub);margin-right:4px}
+.chip2{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none}
+.news .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px}.nh{font-size:30px;line-height:1.2;margin:6px 0 12px}.nh em{font-style:normal}
 .pk{display:flex;flex-direction:column}.pk .b{flex:1;display:flex;flex-direction:column}.pk .why{flex:1}
 .cpn,.wc .wsub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cpn{color:var(--sub);font-size:13px;min-height:2.9em;line-height:1.45;margin-top:2px}
 .wc{display:flex;flex-direction:column}.wc .wsub{flex:1;min-height:2.9em;line-height:1.45}.wc .go{margin-top:12px}
-@media(max-width:820px){.hero .w{grid-template-columns:1fr}.picks{grid-template-columns:1fr}.movers{grid-template-columns:1fr}.seol{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.hero .w{grid-template-columns:1fr}.tps{grid-template-columns:1fr}.news .w{grid-template-columns:1fr}.picks{grid-template-columns:1fr}.movers{grid-template-columns:1fr}.seol{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){header nav{display:none}table{font-size:13px}th,td{padding:8px 5px}.hide-s{display:none}}
 """
 
@@ -464,16 +476,16 @@ def home(now):
         lead = (f"가락시장 도매가 기준 {since} {abs(round(mchg))}% {'내렸어요' if mchg < 0 else '올랐어요'}. " if mchg else "") + \
             ("제철이라 지금 사기 좋은 때예요." if dn and m in seasons(hero["k"]) else "급하지 않으면 1~2주 지켜보세요." if not dn else "")
         cp_big = (f'<div><strong>{won(cpb["per_kg"])}</strong><span>쿠팡 kg당 최저</span></div>') if cpb else ""
-        hero_html = f"""<section class="hero"><div class="w"><div>
-<div class="date">{date_txt}</div>
-<h1>{E(nm)} 값, 2주 새<br><em class="{col}">{abs(round(hero['chg']))}% {word}</em></h1>
+        hero_html = f"""<section class="band news"><div class="w"><div>
+<div class="date">이번 주 가격 뉴스 (가락시장 도매가)</div>
+<h2 class="nh">{E(nm)} 값, 2주 새<br><em class="{col}">{abs(round(hero['chg']))}% {word}</em></h2>
 <p class="lead">{E(lead)}</p>
 <div class="big"><div><strong class="{col}">{'▼' if dn else '▲'} {abs(hero['chg']):g}%</strong><span>2주 전보다 (도매)</span></div>{cp_big}</div>
 <a class="btn" href="/fruit/{hero['k']}.html">{E(nm)} 가격·고르는 법 보기</a></div>
 <div class="fig">{big_chart(s[-25:], f"{hero['var']} 도매가 흐름 (가락시장)", col, plain=True)}</div></div></section>"""
         title_lead = f"{nm} 값 2주 새 {abs(round(hero['chg']))}% {'내림' if dn else '오름'}"
     else:
-        hero_html = f'<section class="hero one"><div class="w"><div><div class="date">{date_txt}</div><h1>오늘의 과일 시세</h1><p class="lead">가격 자료를 모으는 중이에요.</p></div></div></section>'
+        hero_html = ""
         title_lead = "오늘 과일 시세"
 
     srt = sorted(act, key=lambda a: a["chg"])
@@ -499,21 +511,32 @@ def home(now):
     picks = [a for a in srt if m in seasons(a["k"]) and a["chg"] <= -5 and a["cp"]][:3]
     if len(picks) < 3:
         picks += [a for a in srt if m in seasons(a["k"]) and a["cp"] and a not in picks and a["chg"] < 5][:3 - len(picks)]
-    pk_html = ""
-    for a in picks:
-        s = a["s"]; month_ago = s[-21][1] if len(s) >= 21 else s[0][1]; mc = pct(a["cur"], month_ago)
-        if a["chg"] <= -5:
-            why = f"제철이고 2주 새 도매가 {abs(a['chg']):g}% 내림" + (f", 한 달 전보다 {abs(mc):g}% 쌈" if mc is not None and mc < 0 else "")
-        else:
-            why = "제철이고 값이 안정적인 편"
+    date_short = md(LAST) if LAST else ""
+    cards = []
+    for n, a in enumerate(picks, 1):
         cp = a["cp"]
-        pk_html += (f'<div class="pk"><div class="ph" style="background:color-mix(in srgb,{a["color"]} 14%,var(--bg))">{fruit_svg(a["color"], 84)}</div><div class="b">'
-                    f'<h3><a href="/fruit/{a["k"]}.html" style="color:var(--ink);text-decoration:none">{E(a["name"])}</a> {arrow(a["chg"])}</h3><p class="why">{E(why)}</p>'
-                    f'<div class="cp">쿠팡 최저 kg당 <b>{won(cp["per_kg"])}</b><span class="cpn">{E(cp["name"][:60])}</span></div>'
-                    f'<a class="go" href="{E(cp["url"])}" target="_blank" rel="sponsored noopener">쿠팡에서 보기</a></div></div>')
-    picks_sec = (f'<section class="band" style="background:var(--card)"><div class="w"><h2>지금 사기 좋은 과일 {len(picks)}</h2>'
-                 f'<p class="h2s">지금 제철이고 값이 내려가는 중이거나 안정적인 과일만 골랐어요 · 쿠팡 kg당 최저가는 매일 갱신</p><div class="picks">{pk_html}</div></div></section>') if picks else ""
-
+        t, tc, _ = verdict(a["k"], a["chg"], now)
+        wt = f'{cp["kg"]:g}kg' if cp.get("kg") else ""
+        if a["chg"] <= -5:
+            why = f'지금 제철 · 도매가 2주 새 {abs(round(a["chg"]))}% 내림'
+        elif a["chg"] < 5:
+            why = "지금 제철 · 값이 안정적"
+        else:
+            why = f'지금 제철 · 다만 2주 새 {round(a["chg"])}% 오름'
+        cards.append(f'''<div class="tp"><div class="tp-top" style="background:color-mix(in srgb,{a["color"]} 16%,var(--bg))">{fruit_svg(a["color"], 64)}
+<div><span class="tag {tc}">{n}위 · {E(t)}</span><div class="tp-what"><a href="/fruit/{a["k"]}.html">{E(FRUITS[a["k"]]["kw"])} {E(wt)}</a></div></div></div>
+<dl class="tp-qa"><dt>왜?</dt><dd>{E(why)}</dd>
+<dt>얼마?</dt><dd><b class="tp-price">{won(int(cp["price"]))}</b> <span>kg당 {won(cp["per_kg"])}</span></dd>
+<dt>어디서?</dt><dd>쿠팡 최저가 <span class="cpn" style="min-height:0">{E(cp["name"][:60])}</span></dd></dl>
+<a class="go" href="{E(cp["url"])}" target="_blank" rel="sponsored noopener">쿠팡에서 바로 보기</a></div>''')
+    chips = "".join(f'<a class="chip2" href="/p/{x["slug"]}.html">{E(x["title"].replace(" 가격 최저가", "").replace(" 가격 5kg·10kg 최저가", "").replace(" 언제? 지금 사도 될까", ""))}</a>' for x in LANDINGS)
+    top_html = f'''<section class="hero top"><div class="w"><div>
+<div class="date">{date_short} 시세 기준 · 매일 오전 6시 갱신</div>
+<h1>오늘 뭐 살까?<br><em style="color:var(--or)">지금 사기 좋은 과일 {len(picks)}</em></h1>
+<p class="lead">제철이면서 값이 내려가는 과일을 골라, 쿠팡에서 제일 싼 상품까지 찾아 놨어요.</p>
+<div class="tps">{"".join(cards)}</div>
+<div class="chips"><span>많이 찾는 가격</span>{chips}</div></div></div></section>''' if picks else ""
+    picks_sec = ""
     # 오늘의 추천(직접 판매) - 자리만. config.json "my_picks": [{"name","desc","url","price"}] 가 있으면 보임
     my = CFG.get("my_picks") or []
     my_sec = ""
@@ -541,8 +564,8 @@ def home(now):
         qa.append((f"{a['name']} 값이 오르고 있나요?", f"네, 최근 2주 새 kg당 도매가가 약 {a['chg']:g}% 올랐어요. 급하지 않으면 1~2주 지켜보는 것도 방법이에요."))
     qa.append(("시세는 어디서 가져오나요?", "한국농수산식품유통공사가 공공데이터포털로 공개하는 가락시장 정산 자료를 매일 오전 6시에 받아와요. 쿠팡 가격은 쿠팡 파트너스로 매일 받아와요."))
 
-    body = f"""{hero_html}
-<section class="band"><div class="w"><h2>이번 주 많이 움직인 과일</h2><p class="h2s">kg당 도매가, 2주 전과 비교</p>
+    body = f"""{top_html}{hero_html}
+<section class="band" style="padding-top:0"><div class="w"><h2>이번 주 많이 움직인 과일</h2><p class="h2s">kg당 도매가, 2주 전과 비교</p>
 <div class="movers"><div class="mv"><h3 class="dn">▼ 내린 과일</h3>{rows(downs, "dn", "크게 내린 과일이 없어요")}</div>
 <div class="mv"><h3 class="up">▲ 오른 과일</h3>{rows(ups, "up", "크게 오른 과일이 없어요")}</div></div></div></section>
 <section class="band" style="padding-top:0"><div class="w"><h2>오늘의 과일 시세표</h2><p class="h2s">2주 변화·흐름은 가락시장 도매가 기준 · 쿠팡 kg당 최저가 · 지금 사도 될까</p>
@@ -552,7 +575,6 @@ def home(now):
 {my_sec}{picks_sec}
 <section class="band"><div class="w"><h2>{m}월 제철 과일</h2><p class="h2s">이번 달에 사면 맛있고 실패가 적어요</p><div class="season">{"".join(sc)}</div></div></section>
 <section class="band" style="padding-top:0" id="seol"><div class="w"><div class="seol"><div><h2>설 선물 과일, 언제 사야 쌀까?</h2><p>사과·배·한라봉 선물세트 시세를 1월부터 매일 비교해 드려요.</p></div><a href="/month-1.html">설 선물 시세 보기</a></div></div></section>
-<section class="band" style="padding-top:0"><div class="w"><h2>많이 찾는 과일 가격</h2><div style="display:flex;flex-wrap:wrap;gap:8px">{"".join(f'<a class="tag t-mid" style="text-decoration:none;font-size:15px;padding:6px 14px" href="/p/{x["slug"]}.html">{E(x["title"])}</a>' for x in LANDINGS)}</div></div></section>
 <section class="band" style="padding-top:0"><div class="w"><h2>자주 묻는 질문</h2>{faq_html(qa)}</div></section>"""
     title = f"오늘 과일 시세 {md(now.date().isoformat())} - {title_lead} | {NAME}"
     descr = f"가락시장 도매가로 보는 오늘 과일 시세. {m}월 제철과일({names}) 가격 흐름, 오른 과일·내린 과일, 쿠팡 kg당 최저가와 지금 사도 되는지 판정까지 매일 갱신."
