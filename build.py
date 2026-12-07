@@ -79,7 +79,26 @@ def seasons(fid):
 
 
 QD = CP.get("_q", {})
-NUTR = load("content/nutrition.json", {})
+NRAW = load("data/nutrition_raw.json", {}).get("items", {})
+# 식약처 식품영양성분DB 응답 칸(AMT_NUM) → 영양소. 100g 기준
+NCOLS = [("에너지", 1, "kcal"), ("수분", 2, "g"), ("단백질", 3, "g"), ("지방", 4, "g"), ("탄수화물", 6, "g"), ("당류", 7, "g"),
+         ("식이섬유", 8, "g"), ("칼륨", 12, "mg"), ("비타민 C", 21, "mg")]
+
+
+def nutr_of(fid):
+    """원재료성 '생것' 중 대표 1개 (이름이 짧은 것 = 품종 구분 없는 기본값 우선)"""
+    c = [x for x in NRAW.get(fid, []) if "생것" in (x.get("FOOD_NM_KR") or "") and (x.get("SERVING_SIZE") or "").startswith("100")
+         and x.get("AMT_NUM1")]
+    if not c:
+        return None
+    x = sorted(c, key=lambda x: (-sum(1 for _, i, _ in NCOLS if x.get(f"AMT_NUM{i}")), len(x["FOOD_NM_KR"])))[0]
+    items = []
+    for k, i, u in NCOLS:
+        v = x.get(f"AMT_NUM{i}")
+        if v not in (None, ""):
+            fv = float(v)
+            items.append((k, f"{fv:g}" if fv >= 10 or fv == 0 else f"{fv:.2g}" if fv < 1 else f"{fv:.1f}".rstrip("0").rstrip("."), u))
+    return {"food": x["FOOD_NM_KR"], "per": "100g", "items": items, "src": "식품의약품안전처 식품영양성분 데이터베이스"}
 LANDINGS = load("content/landings.json", [])
 
 
@@ -545,7 +564,7 @@ def verdict_box(a, now):
 
 
 def nutrition_box(fid):
-    n = NUTR.get(fid)
+    n = nutr_of(fid)
     if not n:
         return ""
     rows = "".join(f'<tr><td>{E(k)}</td><td class="num">{E(str(v))} {E(u)}</td></tr>' for k, v, u in n["items"])

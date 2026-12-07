@@ -11,14 +11,14 @@ URL = "https://apis.data.go.kr/1471000/FoodNtrCpntDbInfo03/getFoodNtrCpntDbInq03
 def run(kq):
     if os.path.exists(OUT):
         old = json.load(open(OUT, encoding="utf-8"))
-        if old.get("ok") and old.get("v") == 2 and old.get("date", "") >= (datetime.date.today() - datetime.timedelta(days=30)).isoformat():
+        if old.get("ok") and old.get("v") == 3 and old.get("date", "") >= (datetime.date.today() - datetime.timedelta(days=30)).isoformat():
             return
     fruits = json.load(open(os.path.join(HERE, "content", "fruits.json"), encoding="utf-8"))
-    res = {"date": datetime.date.today().isoformat(), "v": 2, "ok": False, "items": {}, "errors": []}
+    res = {"date": datetime.date.today().isoformat(), "v": 3, "ok": False, "items": {}, "errors": []}
     for fid, f in fruits.items():
         try:
             keep = []
-            for nm in dict.fromkeys([f["name"], f.get("kw", f["name"])]):
+            for nm in dict.fromkeys([f["name"] + ", ", f.get("kw", f["name"]) + ", ", f["name"], f.get("kw", f["name"])]):
                 # 이름에 검색어가 들어간 모든 식품 중 원재료성(생과일)만 남김 - 가공식품·음식은 버림
                 q = urllib.parse.urlencode({"FOOD_NM_KR": nm, "type": "json", "numOfRows": 500, "pageNo": 1})
                 r = urllib.request.urlopen(f"{URL}?serviceKey={kq}&{q}", timeout=60).read().decode("utf-8", "ignore")
