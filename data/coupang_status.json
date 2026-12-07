@@ -1,5 +1,5 @@
 {
- "run": "2026-12-07 18:21",
+ "run": "2026-12-07 18:38",
  "ok": [
   {
    "fruit": "gyul",
@@ -9,7 +9,7 @@
   {
    "fruit": "ttalgi",
    "found": 10,
-   "kept": 10
+   "kept": 8
   },
   {
    "fruit": "hallabong",
@@ -34,7 +34,7 @@
   {
    "fruit": "cheonhyehyang",
    "found": 10,
-   "kept": 6
+   "kept": 10
   },
   {
    "fruit": "redhyang",
