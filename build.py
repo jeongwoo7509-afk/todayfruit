@@ -30,9 +30,18 @@ def keys_of(f):
 def best_key(f):
     """후보 품목 이름 중 자료가 가장 많은 것"""
     ks = keys_of(f)
-    if not ks:
-        return None
-    return max(ks, key=lambda k: sum(1 for d in HIST if k in HIST[d]))
+    cnt = lambda k: sum(1 for d in HIST if k in HIST[d])
+    best = max(ks, key=cnt) if ks else None
+    if best and cnt(best):
+        return best
+    # 후보 이름이 시장 품목명과 다르면, 같은 분류(예: 참다래(키위)) 안에서 거래가 제일 많은 품종으로
+    cats = f.get("price_cats", [])
+    alt = {}
+    for d in HIST:
+        for k, v in HIST[d].items():
+            if k.split("/")[0] in cats:
+                alt[k] = alt.get(k, 0) + v[0]
+    return max(alt, key=alt.get) if alt else best
 
 
 def raw_of(key):

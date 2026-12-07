@@ -13,7 +13,7 @@ KQ = CANDS[0] if CANDS else ""
 KEY = RAW.strip()
 KEYINFO = {"pieces": len(RAW.split()), "cands": len(CANDS), "lens": [len(x) for x in CANDS]}
 WANT = {"감귤", "딸기", "만감", "사과", "배", "단감", "참다래", "포도", "복숭아", "수박", "참외", "자두", "블루베리", "매실", "무화과", "금감", "토마토", "멜론",
-        "키위", "방울토마토", "유자", "매실", "천혜향", "샤인머스캣", "금귤"}
+        "키위", "참다래(키위)", "방울토마토", "유자", "매실", "천혜향", "샤인머스캣", "금귤"}
 BACKFILL = 12  # 한 번 돌 때 과거 빈 날을 최대 몇 일 채울지 (1년치가 몇 주에 걸쳐 쌓임)
 CATS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "categories.json")
 HERE = os.path.dirname(os.path.abspath(__file__))
