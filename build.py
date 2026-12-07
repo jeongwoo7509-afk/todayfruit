@@ -303,6 +303,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}footer na
 .wc{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--card)}
 .wc .wl{font-weight:900;font-size:18px}.wc .wprice{font-size:28px;font-weight:900;letter-spacing:-.02em;margin-top:4px}
 .wc .wsub{font-size:13px;color:var(--sub);margin-top:2px}.wc .go{display:block;text-align:center;margin-top:12px;background:var(--ink);color:#fff;border-radius:10px;padding:9px;font-weight:700;text-decoration:none;font-size:15px}
+.pk{display:flex;flex-direction:column}.pk .b{flex:1;display:flex;flex-direction:column}.pk .why{flex:1}
+.cpn,.wc .wsub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cpn{color:var(--sub);font-size:13px;min-height:2.9em;line-height:1.45;margin-top:2px}
+.wc{display:flex;flex-direction:column}.wc .wsub{flex:1;min-height:2.9em;line-height:1.45}.wc .go{margin-top:12px}
 @media(max-width:820px){.hero .w{grid-template-columns:1fr}.picks{grid-template-columns:1fr}.movers{grid-template-columns:1fr}.seol{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){header nav{display:none}table{font-size:13px}th,td{padding:8px 5px}.hide-s{display:none}}
 """
@@ -412,7 +416,7 @@ def home(now):
         cp = a["cp"]
         pk_html += (f'<div class="pk"><div class="ph" style="background:color-mix(in srgb,{a["color"]} 14%,var(--bg))">{fruit_svg(a["color"], 84)}</div><div class="b">'
                     f'<h3><a href="/fruit/{a["k"]}.html" style="color:var(--ink);text-decoration:none">{E(a["name"])}</a> {arrow(a["chg"])}</h3><p class="why">{E(why)}</p>'
-                    f'<div class="cp">쿠팡 최저 kg당 <b>{won(cp["per_kg"])}</b><br><span style="color:var(--sub);font-size:13px">{E(cp["name"][:40])}</span></div>'
+                    f'<div class="cp">쿠팡 최저 kg당 <b>{won(cp["per_kg"])}</b><span class="cpn">{E(cp["name"][:60])}</span></div>'
                     f'<a class="go" href="{E(cp["url"])}" target="_blank" rel="sponsored noopener">쿠팡에서 보기</a></div></div>')
     picks_sec = (f'<section class="band" style="background:var(--card)"><div class="w"><h2>지금 사기 좋은 과일 {len(picks)}</h2>'
                  f'<p class="h2s">지금 제철이고 값이 내려가는 중이거나 안정적인 과일만 골랐어요 · 쿠팡 kg당 최저가는 매일 갱신</p><div class="picks">{pk_html}</div></div></section>') if picks else ""
