@@ -1,14 +1,119 @@
 {
- "1": {"fruits": {"hallabong": "새콤달콤 만감류가 한창인 때", "cheonhyehyang": "향이 진한 겨울 만감류", "redhyang": "과즙 많은 만감류 제철", "ttalgi": "겨울 딸기가 맛이 드는 때", "gyul": "저장 귤이 나오는 때", "sagwa": "저장 사과가 맛있는 때"}, "feature": "hallabong"},
- "2": {"fruits": {"hallabong": "만감류 제철 한가운데", "cheonhyehyang": "향이 진한 겨울 만감류", "redhyang": "과즙 많은 만감류", "ttalgi": "딸기가 제일 많이 나오는 때", "geumgyul": "껍질째 먹는 작은 귤"}, "feature": "ttalgi"},
- "3": {"fruits": {"ttalgi": "봄 딸기가 단맛이 오르는 때", "hallabong": "만감류 끝물", "cheonhyehyang": "만감류 끝물", "geumgyul": "껍질째 먹는 작은 귤"}, "feature": "ttalgi"},
- "4": {"fruits": {"ttalgi": "딸기 끝물, 값이 내려가는 때", "chamoe": "하우스 참외가 나오기 시작", "tomato": "봄 토마토 제철"}, "feature": "chamoe"},
- "5": {"fruits": {"chamoe": "참외가 본격적으로 나오는 때", "tomato": "토마토가 맛이 드는 때", "subak": "하우스 수박이 나오기 시작"}, "feature": "chamoe"},
- "6": {"fruits": {"subak": "수박이 본격적으로 나오는 때", "chamoe": "참외 한창", "maesil": "매실청 담그는 때", "blueberry": "국산 블루베리 제철", "jadu": "이른 자두가 나오는 때"}, "feature": "subak"},
- "7": {"fruits": {"subak": "여름 수박 한가운데", "boksunga": "복숭아가 나오기 시작", "jadu": "자두 제철", "blueberry": "블루베리 끝물", "podo": "이른 포도가 나오는 때"}, "feature": "boksunga"},
- "8": {"fruits": {"boksunga": "복숭아 한창", "podo": "포도가 본격적으로 나오는 때", "subak": "수박 끝물", "jadu": "자두 끝물"}, "feature": "boksunga"},
- "9": {"fruits": {"podo": "샤인머스캣·포도 한창", "sagwa": "햇사과(홍로)가 나오는 때", "bae": "추석 햇배가 나오는 때", "muhwagwa": "무화과 제철"}, "feature": "podo"},
- "10": {"fruits": {"sagwa": "사과가 맛이 드는 때", "bae": "배 제철", "dangam": "단감이 나오는 때", "muhwagwa": "무화과 끝물", "gyul": "극조생 귤이 나오기 시작"}, "feature": "dangam"},
- "11": {"fruits": {"gyul": "조생 귤이 본격적으로 나오는 때", "sagwa": "아삭한 부사가 나오는 때", "dangam": "단감 한창", "kiwi": "국산 키위가 나오는 때", "yuja": "유자청 담그는 때"}, "feature": "gyul"},
- "12": {"fruits": {"gyul": "지금이 제일 달 때", "ttalgi": "겨울~봄 하우스 딸기 시작", "hallabong": "출하가 막 시작되는 시기", "sagwa": "아삭한 부사가 맛있는 때", "yuja": "차·청 담그기 좋은 때", "bae": "저장 배가 맛있는 때"}, "feature": "gyul"}
+ "1": {
+  "fruits": {
+   "hallabong": "새콤달콤 만감류가 한창인 때",
+   "cheonhyehyang": "향이 진한 겨울 만감류",
+   "redhyang": "과즙 많은 만감류 제철",
+   "ttalgi": "겨울 딸기가 맛이 드는 때",
+   "gyul": "저장 귤이 나오는 때",
+   "sagwa": "저장 사과가 맛있는 때"
+  },
+  "feature": "hallabong"
+ },
+ "2": {
+  "fruits": {
+   "hallabong": "만감류 제철 한가운데",
+   "cheonhyehyang": "향이 진한 겨울 만감류",
+   "redhyang": "과즙 많은 만감류",
+   "ttalgi": "딸기가 제일 많이 나오는 때",
+   "geumgyul": "껍질째 먹는 작은 귤"
+  },
+  "feature": "ttalgi"
+ },
+ "3": {
+  "fruits": {
+   "ttalgi": "봄 딸기가 단맛이 오르는 때",
+   "hallabong": "만감류 끝물",
+   "cheonhyehyang": "만감류 끝물",
+   "geumgyul": "껍질째 먹는 작은 귤"
+  },
+  "feature": "ttalgi"
+ },
+ "4": {
+  "fruits": {
+   "ttalgi": "딸기 끝물, 값이 내려가는 때",
+   "chamoe": "하우스 참외가 나오기 시작",
+   "tomato": "봄 토마토 제철"
+  },
+  "feature": "chamoe"
+ },
+ "5": {
+  "fruits": {
+   "chamoe": "참외가 본격적으로 나오는 때",
+   "tomato": "토마토가 맛이 드는 때",
+   "subak": "하우스 수박이 나오기 시작"
+  },
+  "feature": "chamoe"
+ },
+ "6": {
+  "fruits": {
+   "subak": "수박이 본격적으로 나오는 때",
+   "chamoe": "참외 한창",
+   "maesil": "매실청 담그는 때",
+   "blueberry": "국산 블루베리 제철",
+   "jadu": "이른 자두가 나오는 때"
+  },
+  "feature": "subak"
+ },
+ "7": {
+  "fruits": {
+   "subak": "여름 수박 한가운데",
+   "boksunga": "복숭아가 나오기 시작",
+   "jadu": "자두 제철",
+   "blueberry": "블루베리 끝물",
+   "podo": "이른 포도가 나오는 때"
+  },
+  "feature": "boksunga"
+ },
+ "8": {
+  "fruits": {
+   "boksunga": "복숭아 한창",
+   "podo": "포도가 본격적으로 나오는 때",
+   "subak": "수박 끝물",
+   "jadu": "자두 끝물"
+  },
+  "feature": "boksunga"
+ },
+ "9": {
+  "fruits": {
+   "podo": "샤인머스캣·포도 한창",
+   "sagwa": "햇사과(홍로)가 나오는 때",
+   "bae": "추석 햇배가 나오는 때",
+   "muhwagwa": "무화과 제철"
+  },
+  "feature": "podo"
+ },
+ "10": {
+  "fruits": {
+   "sagwa": "사과가 맛이 드는 때",
+   "bae": "배 제철",
+   "dangam": "단감이 나오는 때",
+   "muhwagwa": "무화과 끝물",
+   "gyul": "극조생 귤이 나오기 시작"
+  },
+  "feature": "dangam"
+ },
+ "11": {
+  "fruits": {
+   "gyul": "조생 귤이 본격적으로 나오는 때",
+   "sagwa": "아삭한 부사가 나오는 때",
+   "dangam": "단감 한창",
+   "kiwi": "국산 키위가 나오는 때",
+   "yuja": "유자청 담그는 때"
+  },
+  "feature": "gyul"
+ },
+ "12": {
+  "fruits": {
+   "gyul": "지금이 제일 달 때",
+   "ttalgi": "겨울~봄 하우스 딸기 시작",
+   "hallabong": "출하가 막 시작되는 시기",
+   "sagwa": "아삭한 부사가 맛있는 때",
+   "yuja": "차·청 담그기 좋은 때",
+   "bae": "저장 배가 맛있는 때",
+   "redhyang": "12월 말부터 출하 시작",
+   "cheonhyehyang": "겨울 만감류, 출하 시작"
+  },
+  "feature": "gyul"
+ }
 }

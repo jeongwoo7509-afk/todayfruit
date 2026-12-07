@@ -48,13 +48,32 @@ def search(kw):
     return (data.get("productData") or []) if isinstance(data, dict) else []
 
 
+W_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(kg|KG|Kg|g|G)(?![a-zA-Z])")
+
+
+def _kgs(text):
+    out = set()
+    for v, u in W_RE.findall(text):
+        kg = float(v) / (1000 if u in ("g", "G") else 1)
+        if 0.2 <= kg <= 30:
+            out.add(round(kg, 3))
+    return out
+
+
 def kg_of(name):
-    m = re.findall(r"(\d+(?:\.\d+)?)\s*(kg|KG|Kg|g)(?![a-z])", name)
-    if not m:
-        return None
-    v, u = m[-1]
-    kg = float(v) / (1000 if u == "g" else 1)
-    return kg if 0.2 <= kg <= 30 else None
+    """상품명 무게(kg). 쿠팡 상품명은 '이름, 1박스, 5kg'처럼 쉼표 뒤가 고른 옵션이라 그 무게만 씀.
+    무게가 2개 이상 섞여 있으면(예: '3kg, 5kg, 10kg' / '500g 1kg 2kg') 어느 값인지 몰라서 None"""
+    parts = [p.strip() for p in name.split(",")]
+    if len(parts) > 1:
+        opt = set()
+        for p in parts[1:]:
+            opt |= _kgs(p)
+        if len(opt) == 1:
+            return opt.pop()
+        if len(opt) > 1:
+            return None
+    allw = _kgs(name)
+    return allw.pop() if len(allw) == 1 else None
 
 
 def tasks(fruits, months, landings, today):

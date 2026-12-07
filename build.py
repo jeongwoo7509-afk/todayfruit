@@ -1,7 +1,7 @@
 """오늘제철(todayfruit.kr) 페이지 생성기.
 data/history.json(가락시장 도매가) + data/coupang.json(쿠팡 파트너스) + content/*.json 으로 docs/ 아래 HTML을 만든다.
 첫 화면 결론 문장·TOP3·판정·추천·자주 묻는 질문은 매일 데이터로 자동 생성."""
-import os, json, html, datetime
+import os, re, json, html, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(HERE, "docs")
@@ -111,14 +111,75 @@ def nutr_of(fid):
 LANDINGS = load("content/landings.json", [])
 
 
-def qrows(q):
-    return [r for r in QD.get(q, {}).get("rows", []) if r.get("url")]
+W_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(kg|KG|Kg|g|G)(?![a-zA-Z])")
 
 
-def fid_rows(fid):
-    rows = [r for v in QD.values() if v.get("fid") == fid for r in v.get("rows", []) if r.get("url")]
+def _kgs(text):
+    out = set()
+    for v, u in W_RE.findall(text):
+        kg = float(v) / (1000 if u in ("g", "G") else 1)
+        if 0.2 <= kg <= 30:
+            out.add(round(kg, 3))
+    return out
+
+
+def kg_of(name):
+    """상품명 무게(kg). 쿠팡 상품명은 '이름, 1박스, 5kg'처럼 쉼표 뒤가 고른 옵션이라 그 무게만 씀.
+    무게가 2개 이상 섞여 있으면(예: '3kg, 5kg, 10kg' / '500g 1kg 2kg') 어느 값인지 몰라서 None"""
+    parts = [p.strip() for p in name.split(",")]
+    if len(parts) > 1:
+        opt = set()
+        for p in parts[1:]:
+            opt |= _kgs(p)
+        if len(opt) == 1:
+            return opt.pop()
+        if len(opt) > 1:
+            return None
+    allw = _kgs(name)
+    return allw.pop() if len(allw) == 1 else None
+
+UGLY = re.compile(r"못난이|파지|가정용|B급|b급|비품|흠과|소과|꼬마|못생긴|상처|혼합과|랜덤")
+
+
+def wholesale_kg(fid):
+    s = series(best_key(FRUITS[fid]))
+    if not s or LAST is None or (datetime.date.fromisoformat(LAST) - datetime.date.fromisoformat(s[-1][0])).days > 10:
+        return None
+    return s[-1][1]
+
+
+def clean(rows, fid, ugly=False):
+    """kg당 다시 계산 → 등급(못난이 등) 거르기 → 도매가보다 싼 값은 버림(계산이 틀렸을 가능성) → kg당 싼 순"""
+    wk = wholesale_kg(fid)
+    out, seen = [], set()
+    for r in rows:
+        if not r.get("url") or r["name"] in seen:
+            continue
+        is_ugly = bool(UGLY.search(r["name"]))
+        if is_ugly != ugly:
+            continue
+        kg = kg_of(r["name"])
+        per = round(int(r["price"]) / kg) if kg else None
+        if per is None or (wk and per < wk):
+            continue
+        seen.add(r["name"])
+        out.append(dict(r, kg=kg, per_kg=per))
+    return sorted(out, key=lambda r: (r["per_kg"], r["price"]))
+
+
+def raw_q(q):
+    return QD.get(q, {}).get("rows", [])
+
+
+def qrows(q, ugly=False):
+    v = QD.get(q, {})
+    return clean(v.get("rows", []), v.get("fid"), ugly) if v.get("fid") else []
+
+
+def fid_rows(fid, ugly=False):
+    rows = [r for v in QD.values() if v.get("fid") == fid for r in v.get("rows", [])]
     legacy = CP.get(fid) if isinstance(CP.get(fid), list) else []
-    return rows or [r for r in legacy if r.get("url")]
+    return clean(rows or legacy, fid, ugly)
 
 
 def cheapest(rows):
@@ -158,6 +219,8 @@ def josa(word, a, b):
 
 def verdict(fid, ch, now):
     """(문구, 태그 class, 설명)"""
+    if now.month in FRUITS[fid].get("late", []):
+        return "끝물", "t-mid", "제철 끝 무렵이라 물량이 줄고 맛·값이 들쭉날쭉할 수 있어요. 고를 때 더 꼼꼼히 보세요."
     if now.month not in seasons(fid):
         return "제철 아님", "t-mid", "지금은 제철이 아니라 저장품·하우스 물량이라 값이 비쌀 수 있어요."
     if ch is None:
@@ -183,7 +246,7 @@ def fruit_svg(c, s=56):
             f'<path d="M28 14 q6 -8 13 -6 q-4 8 -13 6z" fill="#3f8f4f"/><rect x="27" y="10" width="2.4" height="6" rx="1" fill="#6b4a2b"/></svg>')
 
 
-def big_chart(s, label, col):
+def big_chart(s, label, col, plain=False):
     v = [x[1] for x in s]
     W, H, ml, mr, mt, mb = 640, 320, 60, 24, 40, 34
     mx, mn = max(v) * 1.05, min(v) * .85
@@ -198,13 +261,13 @@ def big_chart(s, label, col):
     st = 'style="paint-order:stroke;stroke:var(--bg);stroke-width:4px"'
     return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{E(label)}"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1">'
             f'<stop offset="0" stop-color="var(--{col})" stop-opacity=".25"/><stop offset="1" stop-color="var(--{col})" stop-opacity="0"/></linearGradient></defs>'
-            + "".join(f'<line x1="{ml}" x2="{W - mr}" y1="{y(t):.1f}" y2="{y(t):.1f}" stroke="var(--line)"/><text x="{ml - 8}" y="{y(t) + 4:.1f}" text-anchor="end" font-size="13" fill="var(--sub)">{tl(t)}</text>' for t in ticks)
+            + "".join(f'<line x1="{ml}" x2="{W - mr}" y1="{y(t):.1f}" y2="{y(t):.1f}" stroke="var(--line)"/>' + ("" if plain else f'<text x="{ml - 8}" y="{y(t) + 4:.1f}" text-anchor="end" font-size="13" fill="var(--sub)">{tl(t)}</text>') for t in ticks)
             + f'<polygon points="{ml},{H - mb} {pts} {x(L):.1f},{H - mb}" fill="url(#g)"/>'
             f'<polyline points="{pts}" fill="none" stroke="var(--{col})" stroke-width="3.5" stroke-linejoin="round"/>'
             f'<circle cx="{x(0):.1f}" cy="{y(v[0]):.1f}" r="5" fill="var(--bg)" stroke="var(--{col})" stroke-width="3"/>'
             f'<circle cx="{x(L):.1f}" cy="{y(v[L]):.1f}" r="7" fill="var(--{col})"/>'
-            f'<text x="{x(0) + 10:.1f}" y="{y(v[0]) - 10:.1f}" font-size="14" font-weight="700" fill="var(--ink)" {st}>{md(s[0][0])} {won(v[0])}</text>'
-            f'<text x="{x(L):.1f}" y="{y(v[L]) - 14:.1f}" text-anchor="end" font-size="15" font-weight="900" fill="var(--{col})" {st}>지금 {won(v[L])}</text>'
+            f'<text x="{x(0) + 10:.1f}" y="{y(v[0]) - 10:.1f}" font-size="14" font-weight="700" fill="var(--ink)" {st}>{md(s[0][0])}{"" if plain else " " + won(v[0])}</text>'
+            f'<text x="{x(L):.1f}" y="{y(v[L]) - 14:.1f}" text-anchor="end" font-size="15" font-weight="900" fill="var(--{col})" {st}>{("지금 " + ("▼" if v[L] < v[0] else "▲") + f" {abs(round((v[L] / v[0] - 1) * 100))}%") if plain else "지금 " + won(v[L])}</text>'
             f'<text x="{ml}" y="{H - 10}" font-size="13" fill="var(--sub)">{md(s[0][0])}</text><text x="{W - mr}" y="{H - 10}" text-anchor="end" font-size="13" fill="var(--sub)">{md(s[-1][0])}</text>'
             f'<text x="{W - mr}" y="22" text-anchor="end" font-size="13" fill="var(--sub)">{E(label)}</text></svg>')
 
@@ -396,16 +459,18 @@ def home(now):
         month_ago = s[-21][1] if len(s) >= 21 else s[0][1]
         mchg = pct(hero["cur"], month_ago)
         word = "내렸어요" if dn else "올랐어요"
-        lead = (f"한 달 전 kg당 {won(month_ago)}이던 {hero['var']}{josa(hero['var'], '이', '가')} 지금 {won(hero['cur'])}"
-                f"{'까지 내려왔어요' if dn else '로 올랐어요'}. " + ("제철이라 지금 사기 좋은 때예요." if dn and m in seasons(hero["k"]) else "급하지 않으면 1~2주 지켜보세요." if not dn else ""))
+        cpb = hero["cp"]
+        since = "한 달 전보다" if len(s) >= 21 else f"첫 출하({md(s[0][0])})보다"
+        lead = (f"가락시장 도매가 기준 {since} {abs(round(mchg))}% {'내렸어요' if mchg < 0 else '올랐어요'}. " if mchg else "") + \
+            ("제철이라 지금 사기 좋은 때예요." if dn and m in seasons(hero["k"]) else "급하지 않으면 1~2주 지켜보세요." if not dn else "")
+        cp_big = (f'<div><strong>{won(cpb["per_kg"])}</strong><span>쿠팡 kg당 최저</span></div>') if cpb else ""
         hero_html = f"""<section class="hero"><div class="w"><div>
 <div class="date">{date_txt}</div>
 <h1>{E(nm)} 값, 2주 새<br><em class="{col}">{abs(round(hero['chg']))}% {word}</em></h1>
 <p class="lead">{E(lead)}</p>
-<div class="big"><div><strong>{won(hero['cur'])}</strong><span>{E(hero['var'])} kg당 도매</span></div>
-<div><strong class="{col}">{'▼' if dn else '▲'} {abs(hero['chg']):g}%</strong><span>2주 전보다</span></div></div>
-<a class="btn" href="/fruit/{hero['k']}.html">{E(nm)} 시세·고르는 법 보기</a></div>
-<div class="fig">{big_chart(s[-25:], f"{hero['var']} kg당 도매가 (5일 평균)", col)}</div></div></section>"""
+<div class="big"><div><strong class="{col}">{'▼' if dn else '▲'} {abs(hero['chg']):g}%</strong><span>2주 전보다 (도매)</span></div>{cp_big}</div>
+<a class="btn" href="/fruit/{hero['k']}.html">{E(nm)} 가격·고르는 법 보기</a></div>
+<div class="fig">{big_chart(s[-25:], f"{hero['var']} 도매가 흐름 (가락시장)", col, plain=True)}</div></div></section>"""
         title_lead = f"{nm} 값 2주 새 {abs(round(hero['chg']))}% {'내림' if dn else '오름'}"
     else:
         hero_html = f'<section class="hero one"><div class="w"><div><div class="date">{date_txt}</div><h1>오늘의 과일 시세</h1><p class="lead">가격 자료를 모으는 중이에요.</p></div></div></section>'
@@ -428,7 +493,7 @@ def home(now):
         col = "dn" if a["chg"] < 0 else "up"
         cp = won(a["cp"]["per_kg"]) if a["cp"] else "–"
         trs.append(f'<tr><td class="f"><span class="dot" style="background:{a["color"]}"></span><a href="/fruit/{a["k"]}.html">{E(a["name"])}</a></td>'
-                   f'<td class="num">{won(a["cur"])}</td><td class="num {col}">{"▲" if a["chg"] > 0 else "▼" if a["chg"] < 0 else "–"} {abs(a["chg"]):g}%</td>'
+                   f'<td class="num {col}">{"▲" if a["chg"] > 0 else "▼" if a["chg"] < 0 else "–"} {abs(a["chg"]):g}%</td>'
                    f'<td class="hide-s">{spark([x[1] for x in a["s"][-20:]], col)}</td><td class="num">{cp}</td><td><span class="tag {c}">{t}</span></td></tr>')
 
     picks = [a for a in srt if m in seasons(a["k"]) and a["chg"] <= -5 and a["cp"]][:3]
@@ -460,7 +525,7 @@ def home(now):
     sc = []
     for fid, note in mm.get("fruits", {}).items():
         a = info(fid)
-        pr = f'<div class="pr">kg당 {won(a["cur"])} {arrow(a["chg"])}</div>' if a["fresh"] and a["cur"] else ""
+        pr = f'<div class="pr">{"쿠팡 kg당 " + won(a["cp"]["per_kg"]) + " " if a["cp"] else "도매 "}{arrow(a["chg"])}</div>' if a["fresh"] and a["cur"] else ""
         sc.append(f'<a class="sc" href="/fruit/{fid}.html">{fruit_svg(a["color"])}<h3>{E(a["name"])}</h3><p>{E(note)}</p>{pr}</a>')
 
     # 자주 묻는 질문 (매일 자동)
@@ -480,10 +545,10 @@ def home(now):
 <section class="band"><div class="w"><h2>이번 주 많이 움직인 과일</h2><p class="h2s">kg당 도매가, 2주 전과 비교</p>
 <div class="movers"><div class="mv"><h3 class="dn">▼ 내린 과일</h3>{rows(downs, "dn", "크게 내린 과일이 없어요")}</div>
 <div class="mv"><h3 class="up">▲ 오른 과일</h3>{rows(ups, "up", "크게 오른 과일이 없어요")}</div></div></div></section>
-<section class="band" style="padding-top:0"><div class="w"><h2>오늘의 과일 시세표</h2><p class="h2s">가락시장 도매가(5일 평균) · 쿠팡 kg당 최저가 · 지금 사도 될까</p>
-<div class="scroll"><table><thead><tr><th>과일</th><th style="text-align:right">도매 kg당</th><th style="text-align:right">2주 변화</th><th class="hide-s">흐름</th><th style="text-align:right">쿠팡 kg당</th><th>판정</th></tr></thead>
+<section class="band" style="padding-top:0"><div class="w"><h2>오늘의 과일 시세표</h2><p class="h2s">2주 변화·흐름은 가락시장 도매가 기준 · 쿠팡 kg당 최저가 · 지금 사도 될까</p>
+<div class="scroll"><table><thead><tr><th>과일</th><th style="text-align:right">2주 변화</th><th class="hide-s">흐름</th><th style="text-align:right">쿠팡 kg당</th><th>판정</th></tr></thead>
 <tbody>{"".join(trs)}</tbody></table></div>
-<p class="note">도매가는 가락시장 정산 자료(kg당 5거래일 평균), 쿠팡 가격은 쿠팡에서 매일 받아온 kg당 최저가예요.</p></div></section>
+<p class="note">변화율·흐름·판정은 가락시장 정산 자료(5거래일 평균)로 계산하고, 쿠팡 가격은 매일 받아온 kg당 최저가예요(못난이·가정용 등은 제외).</p></div></section>
 {my_sec}{picks_sec}
 <section class="band"><div class="w"><h2>{m}월 제철 과일</h2><p class="h2s">이번 달에 사면 맛있고 실패가 적어요</p><div class="season">{"".join(sc)}</div></div></section>
 <section class="band" style="padding-top:0" id="seol"><div class="w"><div class="seol"><div><h2>설 선물 과일, 언제 사야 쌀까?</h2><p>사과·배·한라봉 선물세트 시세를 1월부터 매일 비교해 드려요.</p></div><a href="/month-1.html">설 선물 시세 보기</a></div></div></section>
@@ -501,7 +566,7 @@ def month_page(m, now):
     sc = []
     for fid, note in mm["fruits"].items():
         a = info(fid)
-        pr = f'<div class="pr">kg당 {won(a["cur"])} {arrow(a["chg"])}</div>' if a["fresh"] and a["cur"] else ""
+        pr = f'<div class="pr">{"쿠팡 kg당 " + won(a["cp"]["per_kg"]) + " " if a["cp"] else "도매 "}{arrow(a["chg"])}</div>' if a["fresh"] and a["cur"] else ""
         sc.append(f'<a class="sc" href="/fruit/{fid}.html">{fruit_svg(a["color"])}<h3>{E(a["name"])}</h3><p>{E(note)}</p>{pr}</a>')
     feat = FRUITS[mm["feature"]]
     names = ", ".join(FRUITS[k]["name"] for k in mm["fruits"])
@@ -641,18 +706,21 @@ def fruit_page(fid, now):
     qa = qa[:7]
 
     wtxt = "·".join(ws)
+    market_html = (f'<section class="band" style="padding-top:0"><div class="w"><h2>시장 시세 (가락시장)</h2>'
+                   f'<p class="h2s">{E(a["var"] or nm)} 도매가 · 경매에서 상자 단위로 거래되는 값이라 소비자 가격과 달라요</p>{stats}{chart}</div></section>') if stats else ""
     body = f"""<section class="hero one"><div class="w"><div>
 <p class="crumb"><a href="/">{NAME}</a> › <a href="/fruits.html">과일별 시세</a> › {E(nm)}</p>
 <div class="date">{today} 업데이트 · 매일 오전 6시 갱신</div>
 <h1>{E(kw)} {E(ws[0]) if ws else ""} 가격{f", {E(ws[1])} 최저가" if len(ws) > 1 else ""}<br><em style="color:var(--or)">{today} 오늘 시세</em></h1>
 <p class="lead">{E(lead)}</p></div></div></section>
 <section class="band"><div class="w"><h2>중량별 {E(kw)} 쿠팡 최저가</h2><p class="h2s">{E(kw)} {E(wtxt)} · kg당 값이 싼 상품 기준 · 매일 갱신</p>{weight_cards(fid)}</div></section>
-<section class="band" style="padding-top:0"><div class="w"><h2>{E(nm)} 오늘 시세</h2><p class="h2s">가락시장 {E(a["var"] or nm)} 도매가 · 지금 사도 될까</p>
-{vbox}{stats}{chart}</div></section>
+<section class="band" style="padding-top:0"><div class="w"><h2>{E(nm)} 지금 사도 돼?</h2><p class="h2s">가락시장 도매가 흐름으로 판단해요{f" · 2주 변화 {abs(a['chg']):g}% {'내림' if a['chg'] < 0 else '오름'}" if a["chg"] else ""}</p>
+{vbox}</div></section>
 {reg_html}{nut_html}
 <section class="band" style="padding-top:0"><div class="w"><div class="cols">
 <div class="box"><h2>{E(nm)} 고르는 법</h2><ol>{"".join(f"<li>{E(x)}</li>" for x in f.get("tips", []))}</ol></div>
 <div class="box"><h2>{E(nm)} 보관법</h2><ol>{"".join(f"<li>{E(x)}</li>" for x in f.get("store", []))}</ol></div></div></div></section>
+{market_html}
 <section class="band" style="padding-top:0"><div class="w"><h2>{E(nm)} 자주 묻는 질문</h2>{faq_html(qa)}</div></section>
 <section class="band" style="padding-top:0"><div class="w"><h2>다른 과일 가격</h2><p class="h2s">같은 철에 맛있는 과일부터</p><div class="season">{others_html(fid)}</div></div></section>"""
     title = (f"{kw} {ws[0]} 가격·{ws[1]} 최저가 오늘 시세 {today} | {nm} 고르는 법·보관법" if len(ws) > 1 else f"{kw} 가격 오늘 시세 {today} | 고르는 법·보관법")
@@ -674,7 +742,7 @@ def landing_page(L, now):
         q = L["q"]; label = L["label"]
     else:
         q = None; label = f"{nm} 제철"
-    rows = qrows(q) if q else []
+    rows = qrows(q, ugly=(typ == "query")) if q else []
     b = rows[0] if rows else None
     if b:
         lead = f"{cp_date(q) or today} 쿠팡 기준 {label} 최저가는 {won(b['price'])}" + (f"(kg당 {won(b['per_kg'])})" if b.get("per_kg") else "") + "예요. kg당 값이 싼 순서로 모았어요."
@@ -712,7 +780,7 @@ def fruits_index(now):
     cards = []
     for k in order:
         a = info(k)
-        pr = f'<div class="pr">kg당 {won(a["cur"])} {arrow(a["chg"])}</div>' if a["fresh"] and a["cur"] else '<div class="pr" style="color:var(--sub)">제철 아님</div>'
+        pr = f'<div class="pr">{"쿠팡 kg당 " + won(a["cp"]["per_kg"]) + " " if a["cp"] else "도매 "}{arrow(a["chg"])}</div>' if a["fresh"] and a["cur"] else '<div class="pr" style="color:var(--sub)">제철 아님</div>'
         cards.append(f'<a class="sc" href="/fruit/{k}.html">{fruit_svg(a["color"])}<h3>{E(a["name"])}</h3><p>{", ".join(f"{x}월" for x in seasons(k))}</p>{pr}</a>')
     tips = "".join(f'<div class="box"><h3 style="margin:0 0 6px">{E(FRUITS[k]["name"])}</h3><ol style="margin:0">{"".join(f"<li>{E(t)}</li>" for t in FRUITS[k].get("tips", [])[:2])}</ol></div>' for k in order[:6])
     body = f"""<section class="hero one"><div class="w"><div><p class="crumb"><a href="/">{NAME}</a> › 과일별 시세</p><h1>과일별 시세</h1>
