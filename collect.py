@@ -4,7 +4,10 @@ import os, json, time, datetime, urllib.request, urllib.parse
 
 KEY = os.environ["DATA_GO_KR_KEY"].strip()
 KQ = KEY if "%" in KEY else urllib.parse.quote(KEY, safe="")
-WANT = {"감귤", "딸기", "만감", "사과", "배", "단감", "참다래", "포도", "복숭아", "수박", "참외", "자두", "블루베리", "매실", "무화과", "금감", "토마토", "멜론"}
+WANT = {"감귤", "딸기", "만감", "사과", "배", "단감", "참다래", "포도", "복숭아", "수박", "참외", "자두", "블루베리", "매실", "무화과", "금감", "토마토", "멜론",
+        "키위", "방울토마토", "유자", "매실", "천혜향", "샤인머스캣", "금귤"}
+BACKFILL = 12  # 한 번 돌 때 과거 빈 날을 최대 몇 일 채울지 (1년치가 몇 주에 걸쳐 쌓임)
+CATS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "categories.json")
 HERE = os.path.dirname(os.path.abspath(__file__))
 HIST = os.path.join(HERE, "data", "history.json")
 KST = datetime.timezone(datetime.timedelta(hours=9))
@@ -25,6 +28,9 @@ def call(day, page):
     raise RuntimeError(f"{day} p{page} 실패: {last}")
 
 
+SEEN = {}
+
+
 def fetch_day(day):
     agg = {}
     for p in range(1, 40):
@@ -34,6 +40,7 @@ def fetch_day(day):
             it = [it]
         for x in it:
             m = x.get("gds_mclsf_nm", "")
+            SEEN[m] = SEEN.get(m, 0) + 1
             if m not in WANT:
                 continue
             k = m + "/" + x.get("gds_sclsf_nm", "")
@@ -54,6 +61,8 @@ def main():
         d = (today - datetime.timedelta(days=i)).isoformat()
         if d in hist:
             continue
+        if d in hist.get("_empty", []):
+            hist["_empty"].remove(d)
         try:
             v = fetch_day(d)
         except RuntimeError as e:
@@ -61,9 +70,35 @@ def main():
         if v:
             hist[d] = v
         print(d, len(v))
+    # 과거 1년 중 빈 날 채우기 (일요일 제외, 휴장일은 empty로 표시해 다시 안 부름)
+    empty = set(hist.get("_empty", []))
+    n = 0
+    for i in range(8, 366):
+        if n >= BACKFILL:
+            break
+        dd = today - datetime.timedelta(days=i)
+        d = dd.isoformat()
+        if dd.weekday() == 6 or d in hist or d in empty:
+            continue
+        try:
+            v = fetch_day(d)
+        except RuntimeError as e:
+            print(e); break
+        n += 1
+        if v:
+            hist[d] = v
+        else:
+            empty.add(d)
+        print("과거", d, len(v))
     cut = (today - datetime.timedelta(days=400)).isoformat()
-    hist = {d: v for d, v in hist.items() if d >= cut}
+    hist = {d: v for d, v in hist.items() if d >= cut and d != "_empty"}
+    hist["_empty"] = sorted(x for x in empty if x >= cut)
     json.dump(hist, open(HIST, "w", encoding="utf-8"), ensure_ascii=False, sort_keys=True)
+    if SEEN:
+        old = json.load(open(CATS, encoding="utf-8")) if os.path.exists(CATS) else {}
+        for k, v in SEEN.items():
+            old[k] = old.get(k, 0) + v
+        json.dump(old, open(CATS, "w", encoding="utf-8"), ensure_ascii=False, sort_keys=True, indent=0)
 
 
 if __name__ == "__main__":

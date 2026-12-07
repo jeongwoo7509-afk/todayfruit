@@ -14,17 +14,36 @@ def load(p, default):
 
 FRUITS = load("content/fruits.json", {})
 MONTHS = load("content/months.json", {})
-HIST = load("data/history.json", {})
+HIST = {d: v for d, v in load("data/history.json", {}).items() if d[:2] == "20" and isinstance(v, dict)}
 CP = load("data/coupang.json", {})
 CFG = load("content/config.json", {})
 E = html.escape
+
+
+def keys_of(f):
+    ks = list(f.get("price_keys") or [])
+    if f.get("price_key") and f["price_key"] not in ks:
+        ks.insert(0, f["price_key"])
+    return ks
+
+
+def best_key(f):
+    """후보 품목 이름 중 자료가 가장 많은 것"""
+    ks = keys_of(f)
+    if not ks:
+        return None
+    return max(ks, key=lambda k: sum(1 for d in HIST if k in HIST[d]))
+
+
+def raw_of(key):
+    return [(d, HIST[d][key]) for d in sorted(HIST) if key and key in HIST[d] and HIST[d][key][0] > 0]
 
 
 def series(key):
     """거래일별 kg당 값의 5거래일 가중 평균 [(날짜, 원)]"""
     if not key:
         return []
-    raw = [(d, HIST[d][key]) for d in sorted(HIST) if key in HIST[d] and HIST[d][key][0] > 0]
+    raw = raw_of(key)
     out = []
     for i in range(len(raw)):
         w = raw[max(0, i - 4):i + 1]
@@ -101,7 +120,7 @@ nav a[aria-current]{background:var(--ink);color:#fff;font-weight:700}
 .card b{font-size:17px}.card span{font-size:12px;color:var(--sub)}
 .chip{align-self:flex-start;padding:3px 8px;border-radius:6px;font-size:12px;font-weight:700}
 .down{background:#E0EAFF;color:#1E40AF}.up{background:#FDE2E2;color:#B91C1C}.flat,.none{background:#F1EDE8;color:#5B524B}.new{background:#FFF4D6;color:#8A5A00}
-.card a{font-size:12px;font-weight:700;text-decoration:none}
+.card a{font-size:12px;font-weight:700;text-decoration:none}.card a.fn{font-size:17px;color:var(--ink)}
 .box{margin:16px 20px 0;padding:20px;border-radius:20px;background:#fff;border:1px solid var(--edge);display:flex;flex-direction:column;gap:12px}
 .box.warm{background:#FFF1E6;border:0}h2{margin:0;font-size:21px;line-height:1.35;font-weight:900;letter-spacing:-.4px}
 .big{font-size:26px;font-weight:900;color:var(--line)}.chart{display:block;width:100%;height:auto}
@@ -121,7 +140,7 @@ def page(m, now):
     mm = MONTHS[str(m)]
     items = []
     for fid, desc in mm["fruits"].items():
-        f = FRUITS[fid]; s = series(f.get("price_key"))
+        f = FRUITS[fid]; s = series(best_key(f))
         ch, label, cls = trend(s) if s else (None, "가격 정보 준비 중", "none")
         items.append((fid, f, desc, s, ch, label, cls))
     # 가격 소식: 이번 달 과일 중 2주 변화가 가장 큰 것
@@ -131,7 +150,7 @@ def page(m, now):
     for fid, f, desc, s, ch, label, cls in items:
         cp = [r for r in CP.get(fid, []) if r.get("per_kg")]
         link = f'<a href="{E(cp[0]["url"])}" target="_blank" rel="sponsored noopener">쿠팡 kg당 {won(cp[0]["per_kg"])}부터 ›</a>' if cp else ""
-        cards.append(f'<article class="card">{icon(f)}<b>{E(f["name"])}</b><span>{E(desc)}</span><em class="chip {cls}">{E(label)}</em>{link}</article>')
+        cards.append(f'<article class="card">{icon(f)}<b><a class="fn" href="/fruit/{fid}.html">{E(f["name"])}</a></b><span>{E(desc)}</span><em class="chip {cls}">{E(label)}</em>{link}</article>')
     news_html = ""
     if news:
         fid, f, desc, s, ch, label, cls = news[0]
@@ -139,7 +158,7 @@ def page(m, now):
         tip = {"down": "값이 내려가는 중이라 지금 사기 좋은 때예요.", "up": "값이 오르는 중이라 조금 기다려 보는 것도 방법이에요."}.get(cls, "값이 안정적인 편이에요.")
         news_html = (f'<section class="box"><em class="chip down" style="background:#E0EAFF">이번 주 가격 소식</em>'
                      f'<h2>{E(f["name"])} 값, 2주 새 {abs(ch)}% {word}</h2>{chart(s)}<p class="hero" style="padding:0;margin:0;font-size:13px;color:var(--sub)">{tip}</p>'
-                     f'{products(fid)}<span class="src">가락시장 {E(f["price_key"].split("/")[-1])} 도매가, kg당 5거래일 평균 · 출처: 한국농수산식품유통공사 공영도매시장 정산정보</span></section>')
+                     f'{products(fid)}<span class="src">가락시장 {E(best_key(f).split("/")[-1])} 도매가, kg당 5거래일 평균 · 출처: 한국농수산식품유통공사 공영도매시장 정산정보</span></section>')
     feat = FRUITS[mm["feature"]]
     tips = feat.get("tips")
     tip_html = (f'<section class="box warm" id="how"><span class="src" style="font-weight:700;color:#9A3412">이번 달 대표 과일</span>'
@@ -157,26 +176,175 @@ def page(m, now):
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(descr)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website">{verify}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body><main>
-<header><a class="logo" href="/">오늘<span>과일</span></a><a href="#how" style="font-size:13px;text-decoration:none">고르는 법</a></header>
+<header><a class="logo" href="/">오늘<span>과일</span></a><a href="/fruits.html" style="font-size:13px;text-decoration:none">과일 전체 보기</a></header>
 <nav aria-label="월 선택">{nav}</nav>
 <section class="hero"><h1>지금 제일 맛있는<br>{m}월 제철과일</h1><p>이번 달에 사면 맛있고, 실패 안 하는 과일만 모았어요.</p>
 <span class="upd">가격 업데이트: {now.strftime("%Y년 %m월 %d일")}</span></section>
 <section class="grid" aria-label="{m}월 제철과일">{"".join(cards)}</section>
 {news_html}{tip_html}
 <section class="box" style="background:none;border:0;padding:0 0 0">{store_btn}</section>
-<footer>이 페이지의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>가격 흐름은 도매시장 거래 자료를 정리한 참고용이며 실제 판매가와 다를 수 있어요.</footer>
+<footer>{FOOTLINKS}이 페이지의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>가격 흐름은 도매시장 거래 자료를 정리한 참고용이며 실제 판매가와 다를 수 있어요.</footer>
 </main></body></html>"""
+
+
+FOOTLINKS = ('<nav class="foot"><a href="/fruits.html">과일 전체</a><a href="/about.html">사이트 소개</a>'
+             '<a href="/privacy.html">개인정보처리방침</a><a href="/contact.html">연락처</a></nav>')
+CSS += """
+.foot{display:flex;flex-wrap:wrap;gap:4px 14px;padding:0 0 10px;grid-template-columns:none}.foot a{background:none;padding:0;color:var(--sub);font-size:12px;text-decoration:underline}
+.crumb{padding:0 20px;font-size:12px;color:var(--mute)}.crumb a{color:var(--mute)}
+.verdict{font-size:22px;font-weight:900}.verdict.down{color:#1E40AF;background:none}.verdict.up{color:#B91C1C;background:none}.verdict.flat,.verdict.new,.verdict.none{color:var(--ink);background:none}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}.months span{text-align:center;font-size:11px;padding:6px 0;border-radius:6px;background:#F3EDE6;color:var(--mute)}
+.months span.on{background:var(--accent);color:#fff;font-weight:700}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 20px}
+.list a{display:flex;align-items:center;gap:8px;padding:12px;border-radius:14px;background:#fff;border:1px solid var(--edge);text-decoration:none;color:var(--ink);font-weight:700}
+.txt{padding:0 20px;font-size:14px;line-height:1.75;color:var(--ink)}.txt h2{margin:24px 0 8px;font-size:18px}
+"""
+
+
+def shell(title, descr, canon, body, now):
+    verify = "".join(f'<meta name="{k}" content="{E(v)}">' for k, v in CFG.get("verify", {}).items())
+    return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(title)}</title><meta name="description" content="{E(descr)}"><link rel="canonical" href="{canon}">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(descr)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website">{verify}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>{CSS}</style></head><body><main>
+<header><a class="logo" href="/">오늘<span>과일</span></a><a href="/fruits.html" style="font-size:13px;text-decoration:none">과일 전체 보기</a></header>
+{body}
+<footer>{FOOTLINKS}이 페이지의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>가격 흐름은 도매시장 거래 자료를 정리한 참고용이며 실제 판매가와 다를 수 있어요.</footer>
+</main></body></html>"""
+
+
+def seasons(fid):
+    return [m for m in range(1, 13) if fid in MONTHS.get(str(m), {}).get("fruits", {})]
+
+
+def monthly(key):
+    """월별 kg당 평균 (거래량 가중) 최근 12개월 [(YYYY-MM, 원)]"""
+    agg = {}
+    for d, (q, t) in raw_of(key):
+        a = agg.setdefault(d[:7], [0.0, 0.0]); a[0] += q; a[1] += t
+    return [(m, round(a[1] / a[0])) for m, a in sorted(agg.items()) if a[0] > 0][-12:]
+
+
+def bars(ms):
+    W, H = 310, 140
+    hi = max(v for _, v in ms) or 1
+    n = len(ms); bw = (W - 10) / n
+    out = []
+    for i, (m, v) in enumerate(ms):
+        h = max(2, round(v / hi * (H - 50)))
+        x = round(5 + i * bw + bw * 0.15, 1); y = H - 20 - h
+        out.append(f'<rect x="{x}" y="{y}" width="{round(bw * 0.7, 1)}" height="{h}" rx="3" fill="{"var(--line)" if i == n - 1 else "#C7D2FE"}"/>'
+                   f'<text x="{round(x + bw * 0.35, 1)}" y="{H - 6}" font-size="10" text-anchor="middle" fill="#6B625B">{int(m[5:])}월</text>'
+                   f'<text x="{round(x + bw * 0.35, 1)}" y="{y - 4}" font-size="9" text-anchor="middle" fill="#5B524B">{v:,}</text>')
+    return f'<svg viewBox="0 0 {W} {H}" class="chart" role="img" aria-label="월별 평균 가격 그래프">{"".join(out)}</svg>'
+
+
+def verdict(fid, s, now):
+    on = now.month in seasons(fid)
+    if not s:
+        return ("none", "지금은 시장에 거의 안 나와요", "도매시장 거래가 거의 없는 때예요. 제철 달에 다시 확인해 보세요.") if not on else ("none", "가격 정보를 모으는 중이에요", "제철이라 맛은 좋은 때예요.")
+    ch, label, cls = trend(s)
+    if not on:
+        nxt = [m for m in seasons(fid) if m > now.month] or seasons(fid)
+        when = f"{nxt[0]}월" if nxt else "제철"
+        return "none", "지금은 제철이 아니에요", f"맛은 {when}에 제일 좋아요. 지금 나오는 건 저장품이나 하우스 물량이라 값이 비쌀 수 있어요."
+    return cls, {"down": "지금 사기 좋은 때예요", "flat": "평소 값이에요, 사도 괜찮아요", "up": "값이 오르는 중이에요",
+                 "new": "막 나오기 시작했어요"}[cls], {
+        "down": f"제철인 데다 최근 2주 도매가가 {abs(ch)}% 내렸어요." if ch is not None else "",
+        "flat": "제철이고 최근 2주 값이 크게 변하지 않았어요.",
+        "up": f"제철이지만 최근 2주 도매가가 {ch}% 올랐어요. 급하지 않으면 1~2주 기다려 보는 것도 방법이에요." if ch is not None else "",
+        "new": "출하 초기라 값이 아직 높을 수 있어요. 물량이 늘면 내려가는 편이에요."}[cls]
+
+
+def fruit_page(fid, now):
+    f = FRUITS[fid]; key = best_key(f); s = series(key)
+    ss = seasons(fid)
+    vc, vt, vd = verdict(fid, s, now)
+    mon = "".join(f'<span class="{"on" if m in ss else ""}">{m}</span>' for m in range(1, 13))
+    season_txt = ", ".join(f"{m}월" for m in ss)
+    price = ""
+    if s:
+        ms = monthly(key)
+        long = (f'<h2 style="font-size:17px;margin-top:8px">월별 평균 시세</h2>{bars(ms)}' if len(ms) >= 2 else
+                '<span class="src">1년 시세 그래프는 자료가 쌓이는 대로 매일 채워져요.</span>')
+        price = (f'<section class="box"><h2>{E(f["name"])} 시세 흐름</h2><span class="big">kg당 {won(s[-1][1])}</span>'
+                 f'<em class="chip {trend(s)[2]}">{E(trend(s)[1])}</em>{chart(s)}{long}'
+                 f'<span class="src">가락시장 {E(key.split("/")[-1])} 도매가, kg당 5거래일 평균 · 출처: 한국농수산식품유통공사 공영도매시장 정산정보</span></section>')
+    prod = products(fid)
+    prod_html = f'<section class="box"><h2>쿠팡 kg당 최저가</h2>{prod}</section>' if prod else ""
+    tips = "".join(f"<li>{E(t)}</li>" for t in f.get("tips", []))
+    store = "".join(f"<li>{E(t)}</li>" for t in f.get("store", []))
+    same = []
+    for m in ss:
+        for o in MONTHS[str(m)]["fruits"]:
+            if o != fid and o not in same:
+                same.append(o)
+    rel = "".join(f'<a href="/fruit/{o}.html">{icon(FRUITS[o])}{E(FRUITS[o]["name"])}</a>' for o in same[:6])
+    store_url = CFG.get("store_url")
+    btn = f'<section class="box" style="background:none;border:0;padding:0"><a class="btn green" href="{E(store_url)}" target="_blank" rel="noopener">산지 직송 과일 보기 (오늘제철)</a></section>' if store_url else ""
+    body = f"""<p class="crumb"><a href="/">오늘과일</a> › <a href="/fruits.html">과일 전체</a> › {E(f["name"])}</p>
+<section class="hero"><h1>{E(f["name"])}<br>지금 사도 될까?</h1><p>{E(f["name"])} 제철 시기, 실패 없이 고르는 법, 오래 두는 보관법과 최근 시세를 한곳에 모았어요.</p>
+<span class="upd">가격 업데이트: {now.strftime("%Y년 %m월 %d일")}</span></section>
+<section class="box warm"><span class="src" style="font-weight:700;color:#9A3412">오늘의 판정</span><span class="verdict {vc}">{E(vt)}</span><p style="margin:0;font-size:14px;line-height:1.6">{E(vd)}</p></section>
+<section class="box"><h2>{E(f["name"])} 제철은 언제?</h2><div class="months">{mon}</div><p style="margin:0;font-size:14px;color:var(--sub)">{E(season_txt) or "정보 준비 중"}에 제일 맛있어요.</p></section>
+{price}
+<section class="box"><h2>{E(f["name"])} 고르는 법</h2><ol>{tips}</ol></section>
+<section class="box"><h2>{E(f["name"])} 보관법</h2><ol>{store}</ol></section>
+{prod_html}{btn}
+<section class="box" style="background:none;border:0;padding:0"><h2>같은 철에 맛있는 과일</h2></section>
+<div class="list" style="margin-top:10px">{rel}</div>"""
+    title = f"{f['name']} 제철·고르는 법·보관법과 오늘 시세 | 오늘과일"
+    descr = f"{f['name']} 제철({season_txt}), 실패 없이 고르는 법 3가지, 오래 두는 보관법, 가락시장 도매가 흐름과 지금 사도 되는지 한눈에."
+    return shell(title, descr, f"{SITE}/fruit/{fid}.html", body, now)
+
+
+def fruits_index(now):
+    order = sorted(FRUITS, key=lambda k: (now.month not in seasons(k), FRUITS[k]["name"]))
+    items = "".join(f'<a href="/fruit/{k}.html">{icon(FRUITS[k])}{E(FRUITS[k]["name"])}</a>' for k in order)
+    body = f'<section class="hero"><h1>과일 전체 보기</h1><p>과일을 누르면 제철·고르는 법·보관법·시세를 볼 수 있어요. 지금 제철인 과일이 앞에 있어요.</p></section><div class="list">{items}</div>'
+    return shell("과일별 제철·고르는 법·보관법 모음 | 오늘과일", "감귤·딸기·사과·배·한라봉 등 20가지 과일의 제철 시기, 고르는 법, 보관법, 시세를 모았어요.", f"{SITE}/fruits.html", body, now)
+
+
+def static_pages(now):
+    biz = CFG.get("business_name", "송강컴퍼니")
+    mail = CFG.get("contact_email", "")
+    mail_html = f'<a href="mailto:{E(mail)}">{E(mail)}</a>' if mail else "준비 중"
+    about = f"""<section class="hero"><h1>오늘과일 소개</h1></section><div class="txt">
+<p>오늘과일은 "지금 무슨 과일을 사야 맛있을까?"에 답하는 사이트예요. 달마다 제철과일을 정리하고, 과일마다 고르는 법과 보관법을 모았어요.</p>
+<h2>가격 정보는 어디서 오나요?</h2><p>한국농수산식품유통공사가 공공데이터포털로 공개하는 공영도매시장(서울 가락시장) 정산 자료를 매일 아침 받아, kg당 5거래일 평균으로 정리해요. 소비자 판매가가 아니라 도매가라서 "오르는 중인지, 내리는 중인지" 흐름을 보는 참고용이에요.</p>
+<h2>쿠팡 링크에 대해</h2><p>일부 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격은 쿠팡에서 받아 온 시점의 값이라 실제 가격과 다를 수 있어요.</p>
+<h2>운영</h2><p>운영: {E(biz)}<br>문의: {mail_html}</p></div>"""
+    privacy = f"""<section class="hero"><h1>개인정보처리방침</h1><p>시행일: 2026년 12월 7일</p></section><div class="txt">
+<p>{E(biz)}(이하 "운영자")는 오늘과일(todayfruit.kr) 이용자의 개인정보를 소중히 다루며, 「개인정보 보호법」 등 관련 법령을 지킵니다.</p>
+<h2>1. 수집하는 개인정보</h2><p>오늘과일은 회원가입, 주문, 댓글 기능이 없어 이름·연락처 같은 개인정보를 직접 받지 않아요. 이메일로 문의하시면 답변을 위해 보내신 이메일 주소와 내용만 받습니다.</p>
+<h2>2. 자동으로 수집되는 정보와 쿠키</h2><p>사이트 이용 통계와 광고를 위해 방문 기록, 브라우저 종류, 접속 시간, 쿠키 같은 정보가 자동으로 만들어질 수 있어요. 구글 등 제3자 광고 사업자는 쿠키를 사용해 이용자의 이전 방문 기록을 바탕으로 광고를 보여줄 수 있어요. 이용자는 <a href="https://adssettings.google.com" target="_blank" rel="noopener">구글 광고 설정</a>에서 맞춤 광고를 끌 수 있고, 브라우저 설정에서 쿠키 저장을 거부할 수 있어요.</p>
+<h2>3. 외부 링크</h2><p>쿠팡 등 외부 사이트로 가는 링크를 누르면 그 사이트의 개인정보처리방침이 적용돼요.</p>
+<h2>4. 보관 기간과 파기</h2><p>문의 이메일은 답변이 끝난 뒤 1년 안에 지우며, 법령에 따로 정한 경우에는 그 기간 동안 보관해요.</p>
+<h2>5. 이용자의 권리</h2><p>이용자는 자신의 개인정보 열람, 정정, 삭제, 처리 정지를 요청할 수 있어요. 아래 연락처로 요청하시면 지체 없이 처리할게요.</p>
+<h2>6. 개인정보 보호 담당</h2><p>{E(biz)} · 이메일: {mail_html}</p>
+<h2>7. 바뀔 때</h2><p>이 방침이 바뀌면 이 페이지에 시행일과 함께 알려 드려요.</p></div>"""
+    contact = f"""<section class="hero"><h1>연락처</h1><p>사이트 내용 오류, 제휴 문의는 아래로 보내 주세요.</p></section><div class="txt">
+<p>운영: {E(biz)}<br>이메일: {mail_html}</p><p>보통 2~3일 안에 답장드려요.</p></div>"""
+    return {"about.html": shell("오늘과일 소개 | 제철과일 가격과 고르는 법", "오늘과일이 어떤 사이트이고 가격 정보를 어디서 가져오는지 소개해요.", f"{SITE}/about.html", about, now),
+            "privacy.html": shell("개인정보처리방침 | 오늘과일", "오늘과일 개인정보처리방침", f"{SITE}/privacy.html", privacy, now),
+            "contact.html": shell("연락처 | 오늘과일", "오늘과일 문의 연락처", f"{SITE}/contact.html", contact, now)}
 
 
 def main():
     now = datetime.datetime.now(KST)
-    os.makedirs(DOCS, exist_ok=True)
+    os.makedirs(os.path.join(DOCS, "fruit"), exist_ok=True)
     urls = []
     for m in range(1, 13):
         out = page(m, now)
         if m == now.month:
             open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8").write(out); urls.append(SITE + "/")
         open(os.path.join(DOCS, f"month-{m}.html"), "w", encoding="utf-8").write(out); urls.append(SITE + f"/month-{m}.html")
+    for fid in FRUITS:
+        open(os.path.join(DOCS, "fruit", f"{fid}.html"), "w", encoding="utf-8").write(fruit_page(fid, now)); urls.append(f"{SITE}/fruit/{fid}.html")
+    open(os.path.join(DOCS, "fruits.html"), "w", encoding="utf-8").write(fruits_index(now)); urls.append(SITE + "/fruits.html")
+    for name, out in static_pages(now).items():
+        open(os.path.join(DOCS, name), "w", encoding="utf-8").write(out); urls.append(f"{SITE}/{name}")
     d = now.strftime("%Y-%m-%d")
     open(os.path.join(DOCS, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
