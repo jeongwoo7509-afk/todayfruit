@@ -1,62 +1,6 @@
 {
- "run": "2026-12-08 21:23",
- "ok": [
-  {
-   "q": "무화과 2kg",
-   "found": 10,
-   "kept": 2
-  },
-  {
-   "q": "무화과 1kg",
-   "found": 10,
-   "kept": 4
-  },
-  {
-   "q": "영암 무화과 2kg",
-   "found": 10,
-   "kept": 7
-  },
-  {
-   "q": "매실 10kg",
-   "found": 10,
-   "kept": 1
-  },
-  {
-   "q": "매실 5kg",
-   "found": 10,
-   "kept": 0
-  },
-  {
-   "q": "광양 매실 10kg",
-   "found": 4,
-   "kept": 0
-  },
-  {
-   "q": "금귤 1kg",
-   "found": 10,
-   "kept": 1
-  },
-  {
-   "q": "금귤 2kg",
-   "found": 10,
-   "kept": 0
-  },
-  {
-   "q": "토마토 5kg",
-   "found": 10,
-   "kept": 4
-  },
-  {
-   "q": "토마토 2kg",
-   "found": 10,
-   "kept": 2
-  },
-  {
-   "q": "대저 토마토 2.5kg",
-   "found": 10,
-   "kept": 6
-  }
- ],
+ "run": "2026-12-08 23:48",
+ "ok": [],
  "errors": [],
  "key": {
   "ak_len": 36,
@@ -64,6 +8,6 @@
   "found_access": true,
   "found_secret": true
  },
- "calls": 11,
+ "calls": 0,
  "waiting": 0
 }
