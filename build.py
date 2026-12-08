@@ -670,7 +670,7 @@ def home(now):
 
     # 자주 묻는 질문 (매일 자동)
     names = ", ".join(FRUITS[k]["name"] for k in mm.get("fruits", {}))
-    qa = [(f"{m}월 제철 과일은 뭐가 있나요?", f"{names}예요." + (f" 그중 {hero['name']}{josa(hero['name'], '은', '는')} {hero['ps']} 도매가가 {abs(hero['chg']):g}% {'내렸어요' if hero['chg'] < 0 else '올랐어요'}." if hero else ""))]
+    qa = [(f"{m}월 제철 과일은 뭐가 있나요?", f"{names}{josa(names, "이에요", "예요")}." + (f" 그중 {hero['name']}{josa(hero['name'], '은', '는')} {hero['ps']} 도매가가 {abs(hero['chg']):g}% {'내렸어요' if hero['chg'] < 0 else '올랐어요'}." if hero else ""))]
     if downs:
         a = downs[0]; ss = seasons(a["k"])
         qa.append((f"{a['name']}{josa(a['name'], '은', '는')} 언제 제일 싸요?",
@@ -857,7 +857,7 @@ def fruit_page(fid, now):
 <section class="band"><div class="w"><h2>중량별 {E(kw)} 쿠팡 최저가</h2><p class="h2s">{E(kw)} {E(wtxt)} · 100g당 값이 싼 상품 기준 · 매일 갱신</p>{weight_cards(fid)}</div></section>
 <section class="band" style="padding-top:0"><div class="w"><h2>{E(nm)} 지금 사도 돼?</h2><p class="h2s">가락시장 도매가 흐름으로 판단해요{f" · {a['ps']} {abs(a['chg']):g}% {'내림' if a['chg'] < 0 else '오름'}" if a["chg"] else ""}</p>
 {vbox}</div></section>
-{reg_html}{nut_html}
+{reg_html}{cheap_section(fid)}{nut_html}
 <section class="band" style="padding-top:0"><div class="w"><div class="cols">
 <div class="box"><h2>{E(nm)} 고르는 법</h2><ol>{"".join(f"<li>{E(x)}</li>" for x in f.get("tips", []))}</ol></div>
 <div class="box"><h2>{E(nm)} 보관법</h2><ol>{"".join(f"<li>{E(x)}</li>" for x in f.get("store", []))}</ol></div></div></div></section>
@@ -992,7 +992,7 @@ def fruit_page_geo(fid, now):
 <h1>{E(kw)} {E(ws[0]) if ws else ""} 가격{f", {E(ws[1])} 최저가" if len(ws) > 1 else ""}<br><em style="color:var(--or)">{today} 오늘 시세</em></h1>
 <p class="lead">{E(lead)}</p>{"".join(f'<a class="chip2" style="margin-right:8px" href="/p/{x["slug"]}.html">{E(x["title"].split(" - ")[0])} ›</a>' for x in LANDINGS if x["fid"] == fid)}</div></div></section>
 <div style="height:28px"></div>
-{s_buy}{s_price}{s_season}{s_pick}{s_store}{s_cmp}{s_cnt}{s_nut}{s_mkt}
+{s_buy}{s_price}{s_season}{cheap_section(fid)}{s_pick}{s_store}{s_cmp}{s_cnt}{s_nut}{s_mkt}
 <section class="band" style="padding-top:0"><div class="w"><h2>{E(nm)} 자주 묻는 질문</h2>{faq_html(qa)}</div></section>
 <section class="band" style="padding-top:0"><div class="w"><h2>같이 보면 좋은 페이지</h2>{rel}<div class="season" style="margin-top:12px">{others_html(fid)}</div></div></section>"""
     title = (f"{kw} {ws[0]} 가격·{ws[1]} 최저가 오늘 시세 {today} | {nm} 고르는 법·보관법" if len(ws) > 1 else f"{kw} 가격 오늘 시세 {today} | 고르는 법·보관법")
@@ -1492,6 +1492,104 @@ def note_sagwa_kinds(now):
 NOTE_FUNCS += [note_gyul_pick, note_ttalgi_store, note_gam, note_sagwa_kinds]
 
 
+def month_stats(fid):
+    """2026년 가락시장 월별 kg당 도매가 (거래일 5일 이상, 거래량이 너무 적은 달 제외)"""
+    key = best_key(FRUITS[fid])
+    if not key:
+        return []
+    agg = {}
+    for d, (q, t) in raw_of(key):
+        a = agg.setdefault(d[:7], [0.0, 0.0, 0]); a[0] += q; a[1] += t; a[2] += 1
+    rows = [(m, a[1] / a[0], a[0], a[2]) for m, a in agg.items() if a[0] > 0 and a[2] >= 5]
+    if not rows:
+        return []
+    qs = sorted(r[2] for r in rows); med = qs[len(qs) // 2]
+    return sorted([(m, round(v), n) for m, v, q, n in rows if q >= med * 0.15])
+
+
+def cheap_info(fid):
+    ms = month_stats(fid)
+    if len(ms) < 4:
+        return None
+    lo = min(ms, key=lambda x: x[1]); hi = max(ms, key=lambda x: x[1])
+    return {"ms": ms, "lo": lo, "hi": hi, "gap": round((hi[1] / lo[1] - 1) * 100)}
+
+
+def cheap_section(fid):
+    c = cheap_info(fid)
+    if not c:
+        return ""
+    nm = FRUITS[fid]["name"]
+    mo = lambda m: f"{int(m[5:])}월"
+    ans = (f"올해(2026년) 가락시장 자료로는 {mo(c['lo'][0])}이 가장 쌌어요(kg당 {won(c['lo'][1])}). "
+           f"가장 비쌌던 {mo(c['hi'][0])}({won(c['hi'][1])})보다 {round((1 - c['lo'][1] / c['hi'][1]) * 100)}% 낮아요.")
+    rows = "".join(f'<tr><td>{mo(m)}</td><td class="num">{won(v)}</td></tr>' for m, v, n in c["ms"])
+    body = (f'<div class="scroll"><table style="max-width:420px"><thead><tr><th>달</th><th style="text-align:right">kg당 도매가(월평균)</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            '<p style="color:var(--sub);font-size:14px">거래가 5일 미만이거나 물량이 아주 적은 달은 뺐어요. 한 해 자료라 해마다 달라질 수 있어요.</p>')
+    return sec(f"{nm}{josa(nm, '은', '는')} 1년 중 언제 제일 싸요?", E(ans), body, "한국농수산식품유통공사 가락시장 정산정보(2026년 1월 말~), 오늘제철 계산")
+
+
+def note_cheapest_month(now):
+    mo = lambda m: f"{int(m[5:])}월"
+    items = []
+    for fid in FRUITS:
+        c = cheap_info(fid)
+        if c:
+            items.append((fid, c))
+    items.sort(key=lambda x: -x[1]["gap"])
+    rows = "".join(f'<tr><td class="f"><a href="/fruit/{fid}.html" style="color:var(--ink)">{E(FRUITS[fid]["name"])}</a></td><td>{mo(c["lo"][0])}</td><td class="num">{won(c["lo"][1])}</td>'
+                   f'<td>{mo(c["hi"][0])}</td><td class="num">{won(c["hi"][1])}</td><td class="num">{c["gap"]}%</td></tr>' for fid, c in items)
+    top = items[:3]
+    lead = "2026년 가락시장 월평균 도매가로 보면 " + ", ".join(f"{FRUITS[f]['name']}{josa(FRUITS[f]['name'], '은', '는')} {mo(c['lo'][0])}" for f, c in top) + "에 가장 쌌어요. 비싼 달과 싼 달 차이가 큰 과일일수록 사는 때를 고르면 아낄 수 있어요."
+    secs = [
+        ("과일마다 언제 제일 싸요?", lead,
+         f'<div class="scroll"><table><thead><tr><th>과일</th><th>가장 싼 달</th><th>kg당</th><th>가장 비싼 달</th><th>kg당</th><th>차이</th></tr></thead><tbody>{rows}</tbody></table></div>'
+         '<p style="color:var(--sub);font-size:14px">kg당 도매가 월평균(거래량 가중)이에요. 거래가 5일 미만이거나 물량이 아주 적은 달은 뺐어요. 차이가 큰 순서로 정렬했어요.</p>',
+         "한국농수산식품유통공사 가락시장 정산정보(2026년 1월 말~), 오늘제철 계산"),
+        ("왜 달마다 값이 이렇게 달라요?", "보통 출하량이 많은 제철엔 값이 내려가고, 물량이 적은 철 끝이나 하우스·저장 물량만 나오는 때엔 올라가요.",
+         "", "오늘제철 정리"),
+        ("이 표는 매년 같아요?", "아니에요. 날씨와 작황에 따라 해마다 달라요. 지금은 2026년 한 해 자료이고, 자료가 쌓이면 여러 해 평균으로 바꿀게요.", "", ""),
+    ]
+    faq = [(f"{FRUITS[f]['name']}{josa(FRUITS[f]['name'], '은', '는')} 언제 제일 싸요?", f"2026년 가락시장 자료로는 {mo(c['lo'][0])}이 가장 쌌어요(kg당 {won(c['lo'][1])}).") for f, c in top]
+    return dict(slug="cheapest-month", title="과일별 가장 싼 달 - 1년 가락시장 시세로 본 가격 달력",
+                h1="과일마다<br>언제 제일 쌀까?", pub="2026-12-08", lead=lead, secs=secs, faq=faq,
+                rel=[("이번 달 제철 과일", "/note/this-month.html"), ("설 선물 과일 언제 사야 싸나", "/note/seol-fruit-when-to-buy.html")])
+
+
+def note_this_month(now):
+    m = now.month
+    mm = MONTHS.get(str(m), {"fruits": {}})
+    rows = ""; buys = []
+    for fid, txt in mm.get("fruits", {}).items():
+        if fid not in FRUITS:
+            continue
+        a = info(fid); t, tc, _ = verdict(fid, a["chg"], now, a["ps"])
+        if not a["fresh"]:
+            t, tc = "거래 적음", "t-mid"
+        if t == "지금 사요":
+            buys.append(a["name"])
+        ch = f"{'▼' if a['chg'] < 0 else '▲'} {abs(a['chg']):g}% ({a['pl']})" if a["fresh"] and a["chg"] is not None else "-"
+        cp = won(round(a["cp"]["per_kg"] / 10)) if a["cp"] else "-"
+        rows += (f'<tr><td class="f"><a href="/fruit/{fid}.html" style="color:var(--ink)">{E(a["name"])}</a></td><td>{E(txt)}</td><td class="num">{E(ch)}</td>'
+                 f'<td class="num">{cp}</td><td><span class="tag {tc}">{E(t)}</span></td></tr>')
+    names = ", ".join(FRUITS[k]["name"] for k in mm.get("fruits", {}) if k in FRUITS)
+    lead = f"{m}월 제철 과일은 {names}{josa(names, "이에요", "예요")}." + (f" 지금 도매가가 내려가 사기 좋은 건 {', '.join(buys)}이에요." if buys else "")
+    secs = [
+        (f"{m}월 제철 과일은 뭐예요?", lead,
+         f'<div class="scroll"><table><thead><tr><th>과일</th><th>{m}월 특징</th><th>도매가 흐름</th><th>쿠팡 100g당</th><th>지금 사도 돼?</th></tr></thead><tbody>{rows}</tbody></table></div>',
+         f"한국농수산식품유통공사 가락시장 정산정보, 쿠팡 검색 결과 · {E(stamp(now))}"),
+        ("판정은 어떻게 정해요?", "제철인 과일 중 가락시장 도매가가 최근 5% 넘게 내리면 '지금 사요', 5% 넘게 오르면 '조금 기다려요'로 매일 자동 판정해요.", "", "오늘제철 판정 기준"),
+    ]
+    faq = [(f"{m}월에 제일 맛있는 과일은요?", f"{names}{josa(names, '이', '가')} {m}월 제철이에요."),
+           (f"{m}월에 싸게 살 과일은요?", (f"{', '.join(buys)}{josa(buys[-1], '은', '는')} 최근 도매가가 내려가는 중이에요." if buys else "이번 주엔 뚜렷하게 내려가는 제철 과일이 없어요. 필요할 때 사도 괜찮아요."))]
+    return dict(slug="this-month", title=f"{m}월 제철 과일 한눈에 - 지금 사기 좋은 과일과 가격",
+                h1=f"{m}월 제철 과일,<br>뭐가 싸요?", pub="2026-12-08", lead=lead, secs=secs, faq=faq,
+                rel=[(f"{m}월 제철 과일 자세히", f"/month-{m}.html"), ("과일별 가장 싼 달", "/note/cheapest-month.html")])
+
+
+NOTE_FUNCS += [note_this_month, note_cheapest_month]
+
+
 def note_page(n, now):
     secs = "".join(sec(q, E(a) if "<" not in a else a, b, s) for q, a, b, s in n["secs"])
     rel = "".join(f'<a class="chip2" style="margin:0 8px 8px 0" href="{E(u)}">{E(x)} ›</a>' for x, u in n["rel"])
@@ -1618,7 +1716,14 @@ def main():
         except Exception:
             return u, ""
         mt = re.search(r"<title>(.*?)</title>", t); md_ = re.search(r'<meta name="description" content="(.*?)">', t)
-        return (mt.group(1) if mt else u), (md_.group(1) if md_ else "")
+        dsc = md_.group(1) if md_ else ""
+        # 제철 노트는 본문 전체를 RSS에 (네이버 권장)
+        if "/note/" in u and '<div style="height:28px"></div>' in t:
+            body = t.split('<div style="height:28px"></div>', 1)[1].split("</body>")[0]
+            body = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", body, flags=re.S)
+            txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body)).strip()
+            dsc = E(html.unescape(txt)[:3000])
+        return (mt.group(1) if mt else u), dsc
     items = "".join(f"<item><title>{t}</title><link>{u}</link><guid>{u}</guid><description>{dsc}</description><pubDate>{pub}</pubDate></item>" for u in feed for t, dsc in [ttl(u)])
     w("rss.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{NAME}</title><link>{SITE}/</link>'
       f"<description>매일 가락시장 도매 시세와 쿠팡 최저가로 보는 제철과일 정보</description><language>ko</language><lastBuildDate>{pub}</lastBuildDate>{items}</channel></rss>")
