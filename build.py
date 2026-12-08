@@ -510,12 +510,37 @@ GA = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={_ga}"></
       f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{_ga}');</script>") if _ga.startswith(("G-", "GT-", "GTM-")) else ""
 
 
+def base_ld(title, descr, canon, body, now):
+    """전 페이지 공통 구조화 데이터: 운영자·사이트·이 페이지(수정일)·빵부스러기"""
+    org = {"@type": "Organization", "@id": f"{SITE}/#org", "name": NAME, "url": SITE + "/",
+           "legalName": CFG.get("business_name", "송강컴퍼니")}
+    if CFG.get("contact_email"):
+        org["email"] = CFG["contact_email"]
+    site = {"@type": "WebSite", "@id": f"{SITE}/#site", "name": NAME, "url": SITE + "/", "inLanguage": "ko-KR", "publisher": {"@id": f"{SITE}/#org"}}
+    page = {"@type": "WebPage", "@id": canon, "url": canon, "name": title, "description": descr, "inLanguage": "ko-KR",
+            "isPartOf": {"@id": f"{SITE}/#site"}, "dateModified": now.strftime("%Y-%m-%d")}
+    graph = [org, site, page]
+    m = re.search(r'<p class="crumb">(.*?)</p>', body, re.S)
+    if m:
+        items = []
+        for part in m.group(1).split("›"):
+            a = re.search(r'href="([^"]+)"[^>]*>(.*?)</a>', part)
+            name = html.unescape(re.sub(r"<[^>]+>", "", a.group(2) if a else part)).strip()
+            url = (SITE + a.group(1)) if a and a.group(1).startswith("/") else canon
+            if name:
+                items.append({"@type": "ListItem", "position": len(items) + 1, "name": name, "item": url})
+        if len(items) >= 2:
+            graph.append({"@type": "BreadcrumbList", "itemListElement": items})
+    return {"@context": "https://schema.org", "@graph": graph}
+
+
 def shell(title, descr, canon, body, now, ld=None):
     verify = "".join(f'<meta name="{k}" content="{E(v)}">' for k, v in CFG.get("verify", {}).items())
+    ld = [base_ld(title, descr, canon, body, now)] + list(ld or [])
     ldj = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(title)}</title><meta name="description" content="{E(descr)}"><link rel="canonical" href="{canon}">
-<meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(descr)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website">{verify}
+<title>{E(title)}</title><meta name="description" content="{E(descr)}"><link rel="canonical" href="{canon}"><link rel="alternate" type="application/rss+xml" title="{NAME}" href="{SITE}/rss.xml">
+<meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(descr)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="article:modified_time" content="{now.strftime("%Y-%m-%d")}">{verify}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>{CSS}</style>{ldj}{GA}</head><body>
 <header><div class="w"><a class="logo" href="/">오늘<b>제철</b></a>
@@ -700,7 +725,7 @@ def prod_list(rows, n=3):
         return '<p class="note">쿠팡 상품을 모으는 중이에요. 하루 이틀 안에 채워져요.</p>'
     return '<div class="prods">' + "".join(
         f'<a class="prod" href="{E(r["url"])}" target="_blank" rel="sponsored noopener">'
-        + (f'<img src="{E(r["img"])}" alt="" loading="lazy" width="64" height="64">' if r.get("img") else "<span></span>")
+        + (f'<img src="{E(r["img"])}" alt="{E(r["name"][:60])}" loading="lazy" width="64" height="64">' if r.get("img") else "<span></span>")
         + f'<span class="pn">{E(r["name"][:60])}</span><span class="pp">{won(int(r["price"]))}'
         + (f' · <b>kg당 {won(r["per_kg"])}</b>' if r.get("per_kg") else "") + (" · 로켓" if r.get("rocket") else "") + "</span></a>"
         for r in rows[:n]) + "</div>"
@@ -1282,7 +1307,8 @@ def static_pages(now):
     mail = CFG.get("contact_email", "")
     mh = f'<a href="mailto:{E(mail)}">{E(mail)}</a>' if mail else "준비 중"
     wrap = lambda h, inner: f'<section class="hero one"><div class="w"><div><h1>{h}</h1></div></div></section><section class="band"><div class="w txt">{inner}</div></section>'
-    about = wrap(f"{NAME} 소개", f"""<p>{NAME}은 "지금 무슨 과일을 사야 맛있고 쌀까?"에 답하는 사이트예요. 매일 아침 과일 도매 시세를 정리하고, 과일마다 제철·고르는 법·보관법을 모았어요.</p>
+    about = wrap(f"{NAME} 소개", f"""<p>{NAME}은 매일 아침 과일 발주를 넣는 온라인 과일 셀러가 운영하는 사이트예요. "지금 무슨 과일을 사야 맛있고 쌀까?"에 답하려고 만들었어요. 매일 아침 과일 도매 시세를 정리하고, 과일마다 제철·고르는 법·보관법을 모았어요.</p>
+<h2>어떤 자료를 쓰나요?</h2><p>시세는 가락시장 정산 자료, 영양 성분은 식품의약품안전처 식품영양성분 데이터베이스, 제철·고르는 법·보관법은 농촌진흥청 등 공공기관 자료를 쓰고 페이지마다 출처를 적어요. 출처를 확인하지 못한 내용은 넣지 않아요.</p>
 <h2>가격 정보는 어디서 오나요?</h2><p>한국농수산식품유통공사가 공공데이터포털로 공개하는 공영도매시장(서울 가락시장) 정산 자료를 매일 오전 6시에 받아 kg당 값으로 정리해요. 도매가라서 소비자 판매가와 다르며, "오르는 중인지, 내리는 중인지" 흐름을 보는 참고용이에요.</p>
 <h2>쿠팡 링크에 대해</h2><p>{DISCLOSURE} 상품 가격은 받아 온 시점의 값이라 실제 가격과 다를 수 있어요.</p>
 <h2>운영</h2><p>운영: {E(biz)}<br>문의: {mh}</p>""")
@@ -1357,7 +1383,23 @@ def main():
     d = now.strftime("%Y-%m-%d")
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
       "".join(f"<url><loc>{u}</loc><lastmod>{d}</lastmod></url>" for u in urls) + "</urlset>")
-    w("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    bots = ["Googlebot", "Yeti", "Bingbot", "Daumoa", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended"]
+    w("robots.txt", "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    # 네이버 서치어드바이저용 RSS (주요 페이지, 매일 갱신)
+    import email.utils
+    pub = email.utils.format_datetime(now)
+    feed = [u for u in urls if "/fruit/" in u or "/p/" in u or u.endswith("/")]
+    def ttl(u):
+        rel = u[len(SITE) + 1:] or "index.html"
+        try:
+            t = open(os.path.join(DOCS, rel), encoding="utf-8").read()
+        except Exception:
+            return u, ""
+        mt = re.search(r"<title>(.*?)</title>", t); md_ = re.search(r'<meta name="description" content="(.*?)">', t)
+        return (mt.group(1) if mt else u), (md_.group(1) if md_ else "")
+    items = "".join(f"<item><title>{t}</title><link>{u}</link><guid>{u}</guid><description>{dsc}</description><pubDate>{pub}</pubDate></item>" for u in feed for t, dsc in [ttl(u)])
+    w("rss.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{NAME}</title><link>{SITE}/</link>'
+      f"<description>매일 가락시장 도매 시세와 쿠팡 최저가로 보는 제철과일 정보</description><language>ko</language><lastBuildDate>{pub}</lastBuildDate>{items}</channel></rss>")
     w("CNAME", "todayfruit.kr\n")
     w(".nojekyll", "")
     print("built", len(urls))
