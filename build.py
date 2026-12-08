@@ -1416,6 +1416,82 @@ def note_seol_when(now):
 NOTE_FUNCS = [note_seol_when, note_mangam, note_gyul10]
 
 
+def _geo_list(fid, key):
+    g = GEO.get(fid, {}); v = g.get(key, [])
+    return v[0] if v else "", "".join(f"<li>{E(x)}</li>" for x in v[1:]), g.get(key + "_src", "")
+
+
+def note_gyul_pick(now):
+    a0, li, src = _geo_list("gyul", "pick")
+    s0, sli, ssrc = _geo_list("gyul", "store")
+    secs = [
+        ("맛있는 귤은 어떻게 골라요?", a0, f"<ol>{li}</ol>", src),
+        ("타이벡 감귤은 정말 더 달아요?", "타이벡은 품종이 아니라 땅에 흰 피복재를 깔아 키우는 재배 방식이에요. 농촌진흥청 감귤연구소 자료에서는 일반 감귤보다 당도가 3브릭스 이상 높게 나왔어요.",
+         '<p><a class="chip2" href="/p/gyul-kinds.html">귤 종류 차이 보기 ›</a></p>', "농촌진흥청 감귤연구소"),
+        ("귤 껍질 얼룩, 먹어도 돼요?", "네. 껍질 얼룩은 상처가 아물면서 생긴 자국이라 맛과는 관계없어요.", "", "농촌진흥청 웹진(2023.1)"),
+        ("사 온 귤은 어떻게 보관해요?", s0, f"<ol>{sli}</ol>", ssrc),
+    ]
+    faq = [("귤 꼭지 색으로 뭘 알 수 있어요?", "꼭지가 가늘고 초록색을 띠는 귤이 좋아요(농촌진흥청)."),
+           ("상자째 사도 괜찮아요?", "괜찮지만 살 때 상자 아래쪽에 상한 귤이 없는지 보고, 받으면 바로 나눠 담으세요. 하나가 상하면 옆 귤도 빨리 상해요(농촌진흥청).")]
+    return dict(slug="gyul-how-to-pick", title="맛있는 귤 고르는 법 - 꼭지·껍질로 보는 법과 보관까지",
+                h1="맛있는 귤,<br>어떻게 골라요?", pub="2026-12-08", lead=a0 + " 꼭지 주변이 울퉁불퉁한 게 더 단 편이고, 껍질 얼룩은 맛과 상관없어요.",
+                secs=secs, faq=faq, rel=[("귤 시세", "/fruit/gyul.html"), ("귤 종류 차이", "/p/gyul-kinds.html"), ("귤 10kg 몇 개?", "/note/gyul-10kg-count.html")])
+
+
+def note_ttalgi_store(now):
+    s0, sli, ssrc = _geo_list("ttalgi", "store")
+    p0, pli, psrc = _geo_list("ttalgi", "pick")
+    secs = [
+        ("딸기는 어떻게 보관해요?", s0, f"<ol>{sli}</ol>", ssrc),
+        ("딸기 씻어서 넣어도 돼요?", "씻지 말고 넣으세요. 물기가 닿으면 빨리 물러지니 먹기 직전에 먹을 만큼만 씻는 게 좋아요.", "", "농촌진흥청 웹진, 농사로"),
+        ("다 못 먹을 것 같으면요?", "꼭지를 떼고 물기를 없앤 뒤 냉동하세요. 딸기는 수확한 뒤 단맛이 크게 좋아지지 않는 과일이라 오래 두기보다 빨리 먹는 게 맛있어요.", "", "농촌진흥청 웹진(2026.11)"),
+        ("오래 가는 딸기는 어떻게 골라요?", p0, f"<ol>{pli}</ol>", psrc),
+    ]
+    faq = [("딸기 며칠 가요?", "딸기는 보관 기간이 짧아서 사서 빨리 먹는 게 좋아요(농사로). 정해진 날수보다는 무른 알이 없는지 자주 확인하세요."),
+           ("딸기 꼭지는 언제 떼요?", "씻을 때까지 붙여 두고, 씻은 뒤에 떼는 게 좋아요.")]
+    return dict(slug="ttalgi-storage", title="딸기 보관법 - 씻지 말고 냉장, 남으면 냉동",
+                h1="딸기,<br>어떻게 보관해요?", pub="2026-12-08", lead=s0,
+                secs=secs, faq=faq, rel=[("딸기 시세", "/fruit/ttalgi.html"), ("딸기 품종 차이", "/p/ttalgi-kinds.html"), ("딸기 제철 언제?", "/p/ttalgi-season.html")])
+
+
+def note_gam(now):
+    c = GEO["dangam"]["compare"]
+    rows = "".join("<tr>" + "".join(f"<td>{E(v)}</td>" for v in r) + "</tr>" for r in c["rows"])
+    p0, pli, psrc = _geo_list("dangam", "pick")
+    secs = [
+        ("단감이랑 홍시는 뭐가 달라요?", c["a"], f'<div class="scroll"><table><thead><tr>{"".join(f"<th>{E(x)}</th>" for x in c["cols"])}</tr></thead><tbody>{rows}</tbody></table></div>', c["src"]),
+        ("단감을 두면 홍시가 돼요?", "단감도 오래 두면 부드러워질 수 있지만, 모든 단감이 홍시용 감처럼 맛있게 익는 건 아니에요.", "", "농촌진흥청 웹진(2026.11)"),
+        ("맛있는 단감은 어떻게 골라요?", p0, f"<ol>{pli}</ol>", psrc),
+        ("단감은 어떻게 보관해요?", "단감은 저온에 강해 0℃ 전후(김치냉장고 등)에 두는 게 알맞아요. 사과와는 따로 두세요.", "", "농촌진흥청 보관 요령(2025.9)"),
+    ]
+    faq = [("아삭한 감이 좋으면 뭘 사요?", "단감을 사세요. 부드럽고 달콤한 걸 원하면 잘 익은 홍시·연시를 고르면 돼요(농촌진흥청)."),
+           ("단감 제철은 언제예요?", "가을(10~11월)이에요. 12월은 끝물이라 물량이 줄어요.")]
+    return dict(slug="dangam-vs-hongsi", title="단감 홍시 차이 - 아삭한 감과 말랑한 감, 뭘 살까",
+                h1="단감이랑 홍시,<br>뭐가 달라요?", pub="2026-12-08", lead=c["a"],
+                secs=secs, faq=faq, rel=[("단감 시세", "/fruit/dangam.html"), ("사과 시세", "/fruit/sagwa.html")])
+
+
+def note_sagwa_kinds(now):
+    c = GEO["sagwa"]["compare"]
+    rows = "".join("<tr>" + "".join(f"<td>{E(v)}</td>" for v in r) + "</tr>" for r in c["rows"])
+    p0, pli, psrc = _geo_list("sagwa", "pick")
+    s0, sli, ssrc = _geo_list("sagwa", "store")
+    secs = [
+        ("사과 품종은 뭐가 달라요?", c["a"], f'<div class="scroll"><table><thead><tr>{"".join(f"<th>{E(x)}</th>" for x in c["cols"])}</tr></thead><tbody>{rows}</tbody></table></div>', c["src"]),
+        ("겨울에 사는 사과는 언제 딴 거예요?", "대부분 가을에 수확해 저온 저장한 사과예요. 그래서 겨울엔 늦게 익는 부사(후지)가 주로 나와요.", "", "농촌진흥청(2019 설 과일 구매 요령)"),
+        ("맛있는 사과는 어떻게 골라요?", p0, f"<ol>{pli}</ol>", psrc),
+        ("사과는 어떻게 보관해요?", s0, f"<ol>{sli}</ol>", ssrc),
+    ]
+    faq = [("부사와 후지는 같은 사과예요?", "네, 같은 품종을 부르는 이름이에요."),
+           ("사과는 왜 따로 보관해요?", "에틸렌이 많이 나와 옆에 있는 과일·채소를 빨리 시들게 하기 때문이에요(농촌진흥청).")]
+    return dict(slug="sagwa-kinds", title="사과 품종 차이 - 부사·홍로·아리수·감홍, 언제 뭘 살까",
+                h1="사과 품종,<br>뭐가 달라요?", pub="2026-12-08", lead=c["a"],
+                secs=secs, faq=faq, rel=[("사과 시세", "/fruit/sagwa.html"), ("청송사과 최저가", "/p/cheongsong-sagwa.html"), ("못난이 사과 가격", "/p/mot-sagwa.html")])
+
+
+NOTE_FUNCS += [note_gyul_pick, note_ttalgi_store, note_gam, note_sagwa_kinds]
+
+
 def note_page(n, now):
     secs = "".join(sec(q, E(a) if "<" not in a else a, b, s) for q, a, b, s in n["secs"])
     rel = "".join(f'<a class="chip2" style="margin:0 8px 8px 0" href="{E(u)}">{E(x)} ›</a>' for x, u in n["rel"])
