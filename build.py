@@ -449,6 +449,7 @@ td.f{font-weight:700;white-space:nowrap}td.f a{color:var(--ink);text-decoration:
 .sc h3{margin:6px 0 2px;font-size:16px}
 .sc p{margin:0;font-size:13px;color:var(--sub)}
 .sc .pr{margin-top:6px;font-size:13px;font-weight:700}
+.ans{font-size:17px;line-height:1.7;margin:4px 0 10px;max-width:760px}
 .seol{background:var(--gr);color:#fff;border-radius:20px;padding:26px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
 .seol h2{color:#fff}.seol p{margin:0;opacity:.9}
 .seol a{background:#fff;color:var(--gr);padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none;white-space:nowrap}
@@ -771,6 +772,8 @@ def others_html(fid):
 
 
 def fruit_page(fid, now):
+    if fid in GEO:
+        return fruit_page_geo(fid, now)
     a = info(fid); f = a["f"]; nm = a["name"]; kw = f["kw"]
     ss = seasons(fid); season_txt = ", ".join(f"{x}월" for x in ss)
     today = f"{now.month}월 {now.day}일"
@@ -838,6 +841,137 @@ def fruit_page(fid, now):
 <section class="band" style="padding-top:0"><div class="w"><h2>다른 과일 가격</h2><p class="h2s">같은 철에 맛있는 과일부터</p><div class="season">{others_html(fid)}</div></div></section>"""
     title = (f"{kw} {ws[0]} 가격·{ws[1]} 최저가 오늘 시세 {today} | {nm} 고르는 법·보관법" if len(ws) > 1 else f"{kw} 가격 오늘 시세 {today} | 고르는 법·보관법")
     descr = (lead + f" 제철({season_txt}), 산지, 고르는 법·보관법까지.")[:155]
+    return shell(title, descr, f"{SITE}/fruit/{fid}.html", body, now, [faq_ld(qa)])
+
+
+# ---------------- GEO 시안: 질문형 과일 페이지 (content/geo.json 에 있는 과일만) ----------------
+GEO = load("content/geo.json", {})
+
+
+def count_per_kg(fid):
+    """쿠팡 상품명의 'n-m과' 표기로 1kg에 몇 개인지. (과 수 범위, 무게kg, 상품명) 또는 None"""
+    best = None
+    for r in fid_rows(fid):
+        mm = re.search(r"(\d+)\s*[-~]\s*(\d+)\s*(?:과|개|입)", r["name"])
+        kg = kg_of(r["name"])
+        if not mm or not kg:
+            continue
+        lo = int(mm.group(1)); hi = int(mm.group(2)) if mm.lastindex and mm.lastindex >= 2 else lo
+        if lo <= 0 or hi < lo or hi / kg > 200:
+            continue
+        cand = (lo, hi, kg, r["name"])
+        if best is None or kg > best[2]:
+            best = cand
+    return best
+
+
+def sec(q, answer, body="", src=""):
+    """질문형 섹션: H2 질문 → 첫 문장 결론 → 근거 → 출처"""
+    return (f'<section class="band" style="padding-top:0"><div class="w"><h2>{E(q)}</h2>'
+            f'<p class="ans">{answer}</p>{body}' + (f'<p class="note">출처: {src}</p>' if src else "") + '</div></section>')
+
+
+def fruit_page_geo(fid, now):
+    g = GEO[fid]
+    a = info(fid); f = a["f"]; nm = a["name"]; kw = f["kw"]
+    ss = seasons(fid); season_txt = ", ".join(f"{x}월" for x in ss)
+    today = f"{now.month}월 {now.day}일"
+    ws = f.get("weights", [])
+    best_w = [(w, (qrows(wq(fid, w)) or [None])[0]) for w in ws]
+    t, tc, td, vbox = verdict_box(a, now)
+    stats, chart = price_block(a, now)
+    asof = stamp(now, a["s"][-1][0] if a["s"] else None)
+    i_nm = josa(nm, "은", "는")
+    trend = (f"가락시장 도매가는 {a['ps']} {abs(a['chg']):g}% {'내렸어요' if a['chg'] < 0 else '올랐어요'}({md(a['s'][-1][0])} 경매 기준)."
+             if a["fresh"] and a["chg"] is not None else "")
+
+    # 첫 문단: 결론 → 숫자
+    parts = [f"{kw} {w} {won(b['price'])}(kg당 {won(b['per_kg'])})" for w, b in best_w if b]
+    lead = f"{t}. {td}" + (f" 오늘 쿠팡 최저가는 " + ", ".join(parts) + "이에요." if parts else "")
+
+    # 1) 지금 사도 돼요?
+    s_buy = sec(f"{nm} 지금 사도 돼요?", f"<b>{E(t)}.</b> {E(td)}", vbox.replace('class="box"', 'class="box" style="margin-top:12px"', 1),
+                "한국농수산식품유통공사 가락시장 정산정보, " + E(asof))
+    # 2) 얼마예요?
+    cheap = min((b for _, b in best_w if b), key=lambda b: b["per_kg"], default=None)
+    s_price = sec(f"{kw} {'·'.join(ws)} 가격은 얼마예요?",
+                  (f"오늘 쿠팡에서 kg당 가장 싼 건 {E(kw)} {E(next(w for w, b in best_w if b is cheap))} {won(cheap['price'])}(kg당 {won(cheap['per_kg'])})이에요."
+                   if cheap else "쿠팡 가격을 모으는 중이에요."),
+                  weight_cards(fid), f"쿠팡 검색 결과 중 kg당 최저가 · 수집일 {E(cp_date(wq(fid, ws[0])) or today) if ws else E(today)}")
+    # 3) 제철
+    first_txt = ""
+    if a["s"]:
+        sx = a["s"]; i = len(sx) - 1
+        while i > 0 and (_d(sx[i][0]) - _d(sx[i - 1][0])).days <= 20:
+            i -= 1
+        if i > 0 and (now.date() - _d(sx[i][0])).days <= 90:
+            first_txt = f" 가락시장에서 이번 철 첫 거래는 {md(sx[i][0])}이었어요."
+    s_season = sec(f"{nm} 제철은 언제예요?",
+                   E(g["season"]) + E(first_txt) + (" " + E(trend) if trend else ""),
+                   "", E(g.get("season_src", "농촌진흥청")))
+    # 4) 고르는 법
+    s_pick = sec(f"맛있는 {nm}{josa(nm, '은', '는')} 어떻게 골라요?", E(g["pick"][0]),
+                 f'<ol>{"".join(f"<li>{E(x)}</li>" for x in g["pick"][1:])}</ol>', E(g.get("pick_src", "")))
+    # 5) 보관
+    s_store = sec(f"{nm} 보관은 어떻게 해요? 얼마나 가요?", E(g["store"][0]),
+                  f'<ol>{"".join(f"<li>{E(x)}</li>" for x in g["store"][1:])}</ol>', E(g.get("store_src", "")))
+    # 6) 비슷한 과일과 차이
+    c = g.get("compare")
+    s_cmp = ""
+    if c:
+        th = "".join(f"<th>{E(x)}</th>" for x in c["cols"])
+        rows = ""
+        for r in c["rows"]:
+            if isinstance(r[0], list):
+                c0 = f'<td class="f"><a href="{E(r[0][1])}" style="color:var(--ink)">{E(r[0][0])}</a></td>'
+            else:
+                c0 = f'<td class="f">{E(r[0])}</td>'
+            rows += "<tr>" + c0 + "".join(f"<td>{E(v)}</td>" for v in r[1:]) + "</tr>"
+        s_cmp = sec(c["q"], E(c["a"]), f'<div class="scroll"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>'
+                    + "".join(f'<a class="chip2" style="margin:10px 8px 0 0" href="{E(u)}">{E(x)} ›</a>' for x, u in c.get("links", [])), E(c.get("src", "")))
+    # 7) 1kg에 몇 개
+    cn = count_per_kg(fid)
+    if cn:
+        lo, hi, kg, pn = cn
+        per_lo, per_hi = lo / kg, hi / kg
+        rng = f"{per_lo:.0f}개" if round(per_lo) == round(per_hi) else f"{per_lo:.0f}~{per_hi:.0f}개"
+        s_cnt = sec(f"{kw} 1kg에 몇 개예요?",
+                    f"크기에 따라 다르지만 1kg에 약 {rng}예요. 쿠팡 상품 표기 기준 {kg:g}kg에 {lo}~{hi}과예요." if lo != hi else f"1kg에 약 {rng}예요. 쿠팡 상품 표기 기준 {kg:g}kg에 {lo}과예요.",
+                    f'<p style="color:var(--sub);font-size:14px">같은 무게라도 과 수가 적을수록 알이 커요. ' + E(g.get("count_note", "")) + "</p>",
+                    f"쿠팡 상품명 표기({E(pn[:40])}…) · 수집일 기준")
+    else:
+        s_cnt = sec(f"{kw} 1kg에 몇 개예요?", E(g.get("count", "크기마다 달라서 상품의 '몇 과' 표기를 확인하세요.")), "", E(g.get("count_src", "")))
+    # 8) 영양
+    n = nutr_of(fid)
+    s_nut = ""
+    if n:
+        d = dict((k, (v, u)) for k, v, u in n["items"])
+        first = "100g 기준 " + ", ".join(f"{k} {d[k][0]}{d[k][1]}" for k in ("에너지", "탄수화물", "비타민 C") if k in d) + "이에요."
+        rows = "".join(f'<tr><td>{E(k)}</td><td class="num">{E(str(v))} {E(u)}</td></tr>' for k, v, u in n["items"])
+        s_nut = sec(f"{nm} 영양 성분은 어떻게 돼요?", E(first), f'<table style="max-width:420px"><tbody>{rows}</tbody></table>',
+                    f"식품의약품안전처 식품영양성분 데이터베이스 · 식품명 {E(n['food'])} · 100g 기준")
+    # 9) 도매가
+    s_mkt = ""
+    if stats:
+        s_mkt = sec(f"{nm} 도매 시세는 지금 얼마예요?",
+                    f"{md(a['s'][-1][0])} 가락시장 기준 {E(a['var'])} kg당 {won(a['cur'])}(5거래일 평균)이에요." + (" " + E(trend.split("(")[0] + ".") if trend else ""),
+                    f'<p style="color:var(--sub);font-size:14px">도매가는 경매에서 상자 단위로 거래되는 값이라 소비자 가격과 달라요. 오르는지 내리는지 흐름을 보는 데 써요.</p>{stats}{chart}', "")
+    # FAQ
+    qa = [(q, a_) for q, a_ in g.get("faq", [])][:5]
+    qa = [(f"{nm} 지금 사도 돼요?", f"{t}. {td}")] + qa
+    # 관련 링크
+    rel = "".join(f'<a class="chip2" style="margin:0 8px 8px 0" href="{E(u)}">{E(x)} ›</a>' for x, u in g.get("related", []))
+    body = f"""<section class="hero one"><div class="w"><div>
+<p class="crumb"><a href="/">{NAME}</a> › <a href="/fruits.html">과일별 시세</a> › {E(nm)}</p>
+<div class="date">{E(asof)}</div>
+<h1>{E(kw)} {E(ws[0]) if ws else ""} 가격{f", {E(ws[1])} 최저가" if len(ws) > 1 else ""}<br><em style="color:var(--or)">{today} 오늘 시세</em></h1>
+<p class="lead">{E(lead)}</p>{"".join(f'<a class="chip2" style="margin-right:8px" href="/p/{x["slug"]}.html">{E(x["title"].split(" - ")[0])} ›</a>' for x in LANDINGS if x["fid"] == fid)}</div></div></section>
+<div style="height:28px"></div>
+{s_buy}{s_price}{s_season}{s_pick}{s_store}{s_cmp}{s_cnt}{s_nut}{s_mkt}
+<section class="band" style="padding-top:0"><div class="w"><h2>{E(nm)} 자주 묻는 질문</h2>{faq_html(qa)}</div></section>
+<section class="band" style="padding-top:0"><div class="w"><h2>같이 보면 좋은 페이지</h2>{rel}<div class="season" style="margin-top:12px">{others_html(fid)}</div></div></section>"""
+    title = (f"{kw} {ws[0]} 가격·{ws[1]} 최저가 오늘 시세 {today} | {nm} 고르는 법·보관법" if len(ws) > 1 else f"{kw} 가격 오늘 시세 {today} | 고르는 법·보관법")
+    descr = (f"{today} {kw} 가격: " + ", ".join(parts) + f". {t}. 제철·고르는 법·보관법·1kg 몇 개까지." if parts else lead)[:155]
     return shell(title, descr, f"{SITE}/fruit/{fid}.html", body, now, [faq_ld(qa)])
 
 
