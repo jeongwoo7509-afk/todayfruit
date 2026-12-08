@@ -87,8 +87,9 @@ def tasks(fruits, months, landings, today):
     for L in landings:
         if L.get("type") == "query":
             out.append((L["q"], L["fid"], L["label"], "q", [L.get("must", fruits[L["fid"]]["name"])], None, 0))
-        for q, label, mw in L.get("qs", []):  # 안내 페이지용 추가 검색어 (예: 타이벡 감귤)
-            out.append((q, L["fid"], label, "r", fruits[L["fid"]].get("must", [fruits[L["fid"]]["name"]]) + [mw], kg_of(q), 0))
+        for x in L.get("qs", []):  # 안내 페이지용 추가 검색어 (예: 타이벡 감귤). 4번째 칸이 있으면 그 과일로
+            q, label, mw = x[:3]; qf = x[3] if len(x) > 3 else L["fid"]
+            out.append((q, qf, label, "r", fruits[qf].get("must", [fruits[qf]["name"]]) + [mw], kg_of(q), 1))  # 안내 페이지 가격은 7일마다
     for fid, f in fruits.items():
         pr = 0 if fid in hot else 1
         must = f.get("must", [f["name"]])
@@ -107,7 +108,7 @@ def tasks(fruits, months, landings, today):
         elif L.get("type") == "query":
             top.add(L["q"])
         elif L.get("type") == "guide":
-            top.update(q for q, _, _ in L.get("qs", []))
+            pass  # 안내 페이지 검색어는 7일마다(맨 앞 자리는 검색량 큰 페이지용)
         else:
             top.update(f'{f["kw"]} {w}' for w in f.get("weights", []))
     return [t[:6] + (-1 if t[0] in top else t[6],) for t in out]
@@ -136,7 +137,8 @@ def main():
         old = Q.get(t[0], {}).get("ts")
         return (today - datetime.date.fromisoformat(old)).days if old else 999
     todo = [t for t in todo if age(t) >= (1 if t[6] <= 0 else 7)]
-    todo.sort(key=lambda t: (t[6], -age(t)))
+    # 검색량 큰 페이지 먼저, 나머지는 '갱신할 때가 얼마나 지났나' 순 (처음 받는 건 맨 앞)
+    todo.sort(key=lambda t: (0 if t[6] < 0 else 1, -age(t) / (1 if t[6] <= 0 else 7)))
     calls = 0; fails = 0
     for q, fid, label, kind, must, want, _ in todo:
         if calls >= MAX_CALLS or fails >= 2:

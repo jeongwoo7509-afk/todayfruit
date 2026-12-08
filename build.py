@@ -467,7 +467,7 @@ def shell(title, descr, canon, body, now, ld=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>{CSS}</style>{ldj}{GA}</head><body>
 <header><div class="w"><a class="logo" href="/">오늘<b>제철</b></a>
-<nav><a href="/month-{now.month}.html">이번 달 제철</a><a href="/fruits.html">과일별 시세</a><a href="/fruits.html#how">고르는 법</a><a href="/#seol">설 선물</a></nav></div></header>
+<nav><a href="/month-{now.month}.html">이번 달 제철</a><a href="/fruits.html">과일별 시세</a><a href="/fruits.html#how">고르는 법</a><a href="/p/seol-gift.html">설 선물</a></nav></div></header>
 {body}
 <footer><div class="w"><nav><a href="/fruits.html">과일 전체</a><a href="/about.html">사이트 소개</a><a href="/privacy.html">개인정보처리방침</a><a href="/contact.html">연락처</a></nav>
 {NAME} · 가락시장 공개 자료 기반 과일 시세 · 가격은 참고용이며 실제 판매가와 다를 수 있어요.<br>{DISCLOSURE}</div></footer>
@@ -614,7 +614,7 @@ def home(now):
 <p class="note">변화율·흐름·판정은 가락시장 정산 자료(5거래일 평균)로 계산하고, 쿠팡 가격은 매일 받아온 kg당 최저가예요(못난이·가정용 등은 제외).</p></div></section>
 {my_sec}{picks_sec}
 <section class="band"><div class="w"><h2>{m}월 제철 과일</h2><p class="h2s">이번 달에 사면 맛있고 실패가 적어요</p><div class="season">{"".join(sc)}</div></div></section>
-<section class="band" style="padding-top:0" id="seol"><div class="w"><div class="seol"><div><h2>설 선물 과일, 언제 사야 쌀까?</h2><p>사과·배·한라봉 선물세트 시세를 1월부터 매일 비교해 드려요.</p></div><a href="/month-1.html">설 선물 시세 보기</a></div></div></section>
+<section class="band" style="padding-top:0" id="seol"><div class="w"><div class="seol"><div><h2>설 선물 과일, 뭘 보내야 할까?</h2><p>사과·배·한라봉·레드향 선물세트 값과 요즘 시세 흐름을 한 번에 비교해요.</p></div><a href="/p/seol-gift.html">설 선물 고르기</a></div></div></section>
 <section class="band" style="padding-top:0"><div class="w"><h2>자주 묻는 질문</h2>{faq_html(qa)}</div></section>"""
     title = f"오늘 과일 시세 {md(now.date().isoformat())} - {title_lead} | {NAME}"
     descr = f"가락시장 도매가로 보는 오늘 과일 시세. {m}월 제철과일({names}) 가격 흐름, 오른 과일·내린 과일, 쿠팡 kg당 최저가와 지금 사도 되는지 판정까지 매일 갱신."
@@ -865,7 +865,7 @@ def guide_gyul(L, now):
 <div class="tps tps2" style="max-width:{760 if sweet else 380}px">{cards}</div></div></div></section>
 <section class="band"><div class="w"><h2>귤 종류별 나오는 달</h2><p class="h2s">주황색이 나오는 달 · 테두리가 이번 달</p>{cal}
 <p class="note">자료: 농촌진흥청(감귤연구소·농사로). 날씨에 따라 출하 시기가 조금씩 달라질 수 있어요.</p></div></section>
-<section class="band" style="padding-top:0"><div class="w"><h2>종류별 특징과 지금 가격</h2><p class="h2s">지금 나오는 종류는 주황 테두리 · 가격은 쿠팡 kg당 최저가(매일 갱신)</p><div class="season">{cmp}</div></div></section>
+<section class="band" style="padding-top:0"><div class="w"><h2>종류별 특징과 지금 가격</h2><p class="h2s">지금 나오는 종류는 주황 테두리 · 가격은 쿠팡 kg당 최저가(주기적으로 갱신)</p><div class="season">{cmp}</div></div></section>
 <section class="band" style="padding-top:0"><div class="w"><div class="box"><h2>귤 고르는 법</h2><ol>{"".join(f"<li>{E(t)}</li>" for t in FRUITS["gyul"].get("tips", []))}</ol>
 <p class="note"><a href="/fruit/gyul.html">귤 시세·보관법 전체 보기 ›</a></p></div></div></section>
 <section class="band" style="padding-top:0"><div class="w"><h2>자주 묻는 질문</h2>{faq_html(qa)}</div></section>"""
@@ -936,7 +936,7 @@ def guide_ttalgi(L, now):
 <div class="date">{today} 업데이트 · 딸기 품종 한눈에 보기</div>
 <h1>{head}</h1><p class="lead">{E(lead)}</p>
 <div class="tps" style="max-width:1100px">{cards}</div></div></div></section>
-<section class="band"><div class="w"><h2>딸기 품종 비교표</h2><p class="h2s">식감·맛·크기와 오늘 쿠팡 kg당 최저가(매일 갱신)</p>{table}
+<section class="band"><div class="w"><h2>딸기 품종 비교표</h2><p class="h2s">식감·맛·크기와 쿠팡 kg당 최저가(주기적으로 갱신)</p>{table}
 <p class="note">자료: 농촌진흥청(농사로·월간 웹진), 한국농촌경제연구원. 재배 비중은 조사 연도에 따라 달라요. 맛은 일반적인 평가이고, 같은 품종도 농가·시기에 따라 달라요.</p></div></section>
 <section class="band" style="padding-top:0"><div class="w"><h2>품종별 한 줄 정리</h2><div class="season">{cmp}</div></div></section>
 <section class="band" style="padding-top:0"><div class="w"><div class="box"><h2>딸기 고르는 법</h2><ol>{"".join(f"<li>{E(t)}</li>" for t in FRUITS["ttalgi"].get("tips", []))}</ol>
@@ -946,10 +946,89 @@ def guide_ttalgi(L, now):
     descr = "딸기 품종별 맛·식감·크기 차이와 오늘 쿠팡 kg당 최저가. 처음이면 설향, 단맛 진하게는 금실, 선물은 킹스베리."
     return shell(title, descr, f"{SITE}/p/{L['slug']}.html", body, now, [faq_ld(qa)])
 
+SEOL = datetime.date(2027, 2, 7)  # 2027년 설날 (우주항공청 월력요항). 연휴 2/6~2/9
+SEOL_KINDS = [  # (fid, 검색어, 카드 설명)
+    ("sagwa", "사과 선물세트", "어른 선물로 가장 무난 · 저장 사과라 오래 둬도 괜찮아요"),
+    ("bae", "배 선물세트", "차례상·어른 선물 단골 · 서늘한 곳에서 오래 가요"),
+    ("hallabong", "한라봉 선물세트", "겨울 제철 만감류 · 1~3월이 출하 중심"),
+    ("redhyang", "레드향 선물세트", "아주 단 만감류 · 1~2월이 출하 중심"),
+]
+
+
+def guide_seol(L, now):
+    m = now.month; today = f"{m}월 {now.day}일"
+    d = (SEOL - now.date()).days
+    g0 = SEOL - datetime.timedelta(days=24); g1 = SEOL + datetime.timedelta(days=5)
+    C = {"sagwa": "#D6453D", "bae": "#C9A54A", "hallabong": "#F28C28", "redhyang": "#E0603A"}
+    items = []
+    for fid, q, why in SEOL_KINDS:
+        a = info(fid)
+        r = (qrows(q) or [None])[0]
+        items.append(dict(fid=fid, q=q, why=why, a=a, r=r, nm=a["name"]))
+    fresh = [x for x in items if x["a"].get("fresh") and x["a"].get("chg") is not None]
+    best = min(fresh, key=lambda x: x["a"]["chg"]) if fresh else items[0]
+    order = [best] + [x for x in items if x is not best]
+
+    def trend(x):
+        ch = x["a"].get("chg")
+        if not x["a"].get("fresh") or ch is None:
+            return "시세 자료 모으는 중"
+        return f"도매가 2주 새 {abs(round(ch))}% {'↓ 내림' if ch < 0 else '↑ 오름'}"
+
+    def card(x):
+        top = (f'<div class="tp"><div class="tp-top" style="background:color-mix(in srgb,{C[x["fid"]]} 14%,var(--bg))">{fruit_svg(C[x["fid"]], 56)}'
+               f'<div><div class="tp-what">{E(x["nm"])} 선물세트</div><span style="font-size:13px;color:var(--sub)">{E(x["why"])}</span></div></div>')
+        qa = f'<dl class="tp-qa"><dt>왜?</dt><dd>{E(trend(x))}</dd>'
+        if x["r"]:
+            r = x["r"]
+            return (top + qa + f'<dt>얼마?</dt><dd><b class="tp-price">{won(int(r["price"]))}</b> <span>kg당 {won(r["per_kg"])}</span></dd>'
+                    f'<dt>어디서?</dt><dd>쿠팡 최저가 <span class="cpn" style="min-height:0">{E(r["name"][:60])}</span></dd></dl>'
+                    f'<a class="go" href="{E(r["url"])}" target="_blank" rel="sponsored noopener">쿠팡에서 바로 보기</a></div>')
+        return top + qa + '</dl><p style="padding:0 16px 14px;margin:0;color:var(--sub);font-size:14px">쿠팡 선물세트 가격을 모으는 중이에요.</p></div>'
+    cards = "".join(card(x) for x in order[:3])
+    if fresh:
+        nm = best["nm"]; ga = "이" if (ord(nm[-1]) - 0xAC00) % 28 else "가"
+        down = best["a"]["chg"] < 0
+        head = f'설 과일 선물, 지금은 <em style="color:var(--or)">{E(nm)}</em>{ga} {"값이 내리는 중" if down else "제일 덜 올랐어요"}'
+        lead = (f"가락시장 도매가 기준으로 최근 2주 동안 {nm}{ga} " + (f"{abs(round(best['a']['chg']))}% 내려" if down else f"가장 적게({round(best['a']['chg'])}%) 올라")
+                + " 사과·배·한라봉·레드향 중 값 부담이 가장 덜해요.")
+    else:
+        head = '설 과일 선물은 <em style="color:var(--or)">사과·배</em>가 무난해요'
+        lead = "어른 선물로 가장 많이 찾는 건 사과·배 세트예요."
+    lead += f" 설날({SEOL.month}월 {SEOL.day}일)까지 {d}일 남았어요." if d > 0 else ""
+
+    rows = ""
+    for x in items:
+        r = x["r"]
+        rows += (f'<tr><td class="f"><a href="/fruit/{x["fid"]}.html" style="color:var(--ink)">{E(x["nm"])}</a></td><td>{E(trend(x))}</td>'
+                 f'<td>{won(int(r["price"])) if r else "-"}</td><td>{won(r["per_kg"]) if r else "-"}</td></tr>')
+    table = f'<div class="scroll"><table><thead><tr><th>과일</th><th>요즘 시세 흐름</th><th>쿠팡 세트 최저가</th><th>kg당</th></tr></thead><tbody>{rows}</tbody></table></div>'
+    tips = ["받는 분 집에 둘 곳을 생각하세요. 사과·배는 서늘한 곳에서 오래 가고, 한라봉·레드향은 껍질이 얇아 빨리 드시는 게 좋아요.",
+            "선물세트는 '몇 kg에 몇 과'를 보세요. 같은 5kg이라도 과 수가 적을수록 알이 커요.",
+            "설 직전 1~2주는 택배가 몰려요. 쇼핑몰마다 설 전 배송 마감일이 다르니 주문 전에 꼭 확인하세요.",
+            "과일은 생물이라 받는 날짜를 맞추는 게 중요해요. 받는 분이 집에 없는 날 도착하지 않게 날짜를 정해 보내세요."]
+    qa = [("2027년 설날은 언제예요?", "2027년 설날은 2월 7일 일요일이에요. 연휴는 2월 6일(토)부터 대체공휴일인 9일(화)까지 나흘이에요(우주항공청 월력요항)."),
+          ("공무원·교사에게 과일 선물, 얼마까지 돼요?", f"청탁금지법상 농수산물 선물은 평소 15만 원, 설·추석 기간(명절 전 24일~후 5일)에는 30만 원까지예요. 2027년 설 기간은 {g0.month}월 {g0.day}일~{g1.month}월 {g1.day}일이에요. 다만 직무와 직접 관련 있는 사람에게는 금액과 상관없이 안 돼요."),
+          ("사과랑 배 중에 뭐가 나아요?", "둘 다 저장성이 좋아 명절 선물로 무난해요. 값은 해마다 작황에 따라 달라서, 위 표의 요즘 시세 흐름을 보고 덜 오른 쪽을 고르면 같은 돈으로 더 좋은 세트를 살 수 있어요."),
+          ("언제 사야 싸요?", "명절 직전에는 수요가 몰려 값이 오르기 쉬워요. 미리 사서 보관하기 어려운 과일은 설 2~3주 전쯤 날짜 지정 배송으로 주문하는 게 무난해요."),
+          ("한라봉·레드향은 설 때 맛있어요?", "농촌진흥청 자료 기준으로 한라봉은 1~3월, 레드향은 1~2월이 출하 중심이라 설 즈음이 제철이에요.")]
+    body = f"""<section class="hero top"><div class="w"><div>
+<p class="crumb"><a href="/">{NAME}</a> › 설 선물 과일</p>
+<div class="date">{today} 업데이트 · 설날 {SEOL.month}월 {SEOL.day}일{f" · D-{d}" if d > 0 else ""}</div>
+<h1>{head}</h1><p class="lead">{E(lead)}</p>
+<div class="tps" style="max-width:1100px">{cards}</div></div></div></section>
+<section class="band"><div class="w"><h2>설 선물 과일 한눈에 비교</h2><p class="h2s">시세 흐름은 가락시장 도매가(최근 2주) · 가격은 쿠팡 선물세트 최저가(주기적으로 갱신)</p>{table}
+<p class="note">선물세트는 구성(무게·과 수·포장)에 따라 값이 크게 달라요. 표의 값은 검색된 세트 중 가장 싼 값이에요.</p></div></section>
+<section class="band" style="padding-top:0"><div class="w"><div class="box"><h2>과일 선물 보낼 때 이것만 보세요</h2><ol>{"".join(f"<li>{E(t)}</li>" for t in tips)}</ol></div></div></section>
+<section class="band" style="padding-top:0"><div class="w"><h2>자주 묻는 질문</h2>{faq_html(qa)}</div></section>"""
+    title = f"설 선물 과일 추천 - 사과·배·한라봉·레드향 선물세트 가격 비교 | {NAME}"
+    descr = f"2027 설날(2월 7일) 과일 선물, 뭘 보낼까? 사과·배·한라봉·레드향 선물세트 쿠팡 최저가와 요즘 시세 흐름, 보낼 때 주의할 점까지."
+    return shell(title, descr, f"{SITE}/p/{L['slug']}.html", body, now, [faq_ld(qa)])
+
 
 def landing_page(L, now):
     if L.get("type") == "guide":
-        return guide_ttalgi(L, now) if L["fid"] == "ttalgi" else guide_gyul(L, now)
+        return {"ttalgi": guide_ttalgi, "seol": guide_seol}.get(L.get("g", L["fid"]), guide_gyul)(L, now)
     fid = L["fid"]; a = info(fid); f = a["f"]; kw = f["kw"]; nm = a["name"]
     today = f"{now.month}월 {now.day}일"
     t, tc, td, vbox = verdict_box(a, now)
