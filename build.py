@@ -60,18 +60,55 @@ def series(key):
     """5거래일 가중 평균 [(날짜, 원)]"""
     raw = raw_of(key)
     out = []
+    start = 0  # 20일 넘게 거래가 끊기면 새 철로 보고 평균을 새로 시작 (지난 철 값이 섞이지 않게)
     for i in range(len(raw)):
-        w = raw[max(0, i - 4):i + 1]
+        if i and (datetime.date.fromisoformat(raw[i][0]) - datetime.date.fromisoformat(raw[i - 1][0])).days > 20:
+            start = i
+        w = raw[max(start, i - 4):i + 1]
         out.append((raw[i][0], round(sum(x[1][1] for x in w) / sum(x[1][0] for x in w))))
     return out
 
 
+def _d(x):
+    return datetime.date.fromisoformat(x)
+
+
+def chg_period(s):
+    """지금 이어지는 거래 구간(20일 넘게 끊기면 새 구간) 안에서 비교.
+    14일 전 값이 있으면 '2주', 구간이 짧으면 구간 첫 거래일과 비교.
+    반환: (변화%, 기준일, 종류 '2w'|'first'|'since') 또는 (None, None, None)"""
+    if len(s) < 3:
+        return None, None, None
+    i = len(s) - 1
+    while i > 0 and (_d(s[i][0]) - _d(s[i - 1][0])).days <= 20:
+        i -= 1
+    run = s[i:]
+    if len(run) < 3:
+        return None, None, None
+    last = _d(run[-1][0])
+    cand = [x for x in run if (last - _d(x[0])).days >= 14]
+    if cand:
+        base = cand[-1]
+        kind = "2w" if (last - _d(base[0])).days <= 18 else "since"
+    else:
+        base = run[0]
+        # 자료 맨 앞이 아니라 앞에 빈 기간이 있으면 '이번 철 첫 거래'
+        kind = "first" if (i > 0 or (_d(base[0]) - _d(min(HIST))).days > 20) else "since"
+    return round((run[-1][1] / base[1] - 1) * 100, 1), base[0], kind
+
+
 def chg2w(s):
-    """최근 2주(10거래일) 변화 %"""
-    if len(s) < 6:
-        return None
-    base = s[-11][1] if len(s) >= 11 else s[0][1]
-    return round((s[-1][1] / base - 1) * 100, 1)
+    return chg_period(s)[0]
+
+
+def period_words(base, kind):
+    """(…새/이후, …보다, 짧은 표기)"""
+    if not base or kind == "2w":
+        return "2주 새", "2주 전보다", "2주"
+    b = _d(base); t = f"{b.month}월 {b.day}일"
+    if kind == "first":
+        return f"{t} 첫 거래 이후", f"첫 거래일({t})보다", f"{b.month}/{b.day} 첫 거래 이후"
+    return f"{t} 이후", f"{t}보다", f"{b.month}/{b.day} 이후"
 
 
 def seasons(fid):
@@ -244,6 +281,17 @@ def md(d):
     return f"{int(m)}월 {int(dd)}일"
 
 
+def stamp(now, d=None):
+    """업데이트일과 시세 기준일을 같이 표기"""
+    d = d or LAST
+    return f"{now.month}월 {now.day}일 업데이트 · 가락시장 {md(d)} 경매 기준" if d else f"{now.month}월 {now.day}일 업데이트"
+
+
+def pnote(a):
+    """비교 기간이 2주가 아니면 작은 글씨로 표시"""
+    return "" if a.get("kind") in (None, "2w") else f'<small style="display:block;font-weight:400;color:var(--sub);font-size:11px">{E(a["pl"])}</small>'
+
+
 def josa(word, a, b):
     """받침 있으면 a, 없으면 b (이/가, 은/는, 을/를)"""
     c = word[-1]
@@ -252,7 +300,7 @@ def josa(word, a, b):
     return b
 
 
-def verdict(fid, ch, now):
+def verdict(fid, ch, now, ps="2주 새"):
     """(문구, 태그 class, 설명)"""
     if now.month in FRUITS[fid].get("late", []):
         return "끝물", "t-mid", "제철 끝 무렵이라 물량이 줄고 맛·값이 들쭉날쭉할 수 있어요. 고를 때 더 꼼꼼히 보세요."
@@ -261,16 +309,19 @@ def verdict(fid, ch, now):
     if ch is None:
         return "막 나오는 중", "t-mid", "출하 초기라 값이 아직 높을 수 있어요. 물량이 늘면 내려가는 편이에요."
     if ch <= -5:
-        return "지금 사요", "t-buy", f"제철인 데다 최근 2주 도매가가 {abs(ch):g}% 내렸어요."
+        return "지금 사요", "t-buy", f"제철인 데다 {ps} 도매가가 {abs(ch):g}% 내렸어요."
     if ch >= 5:
-        return "조금 기다려요", "t-wait", f"제철이지만 최근 2주 도매가가 {ch:g}% 올랐어요. 급하지 않으면 1~2주 지켜보세요."
-    return "보통이에요", "t-mid", "제철이고 최근 2주 값이 크게 변하지 않았어요. 필요할 때 사도 괜찮아요."
+        return "조금 기다려요", "t-wait", f"제철이지만 {ps} 도매가가 {ch:g}% 올랐어요. 급하지 않으면 1~2주 지켜보세요."
+    return "보통이에요", "t-mid", f"제철이고 {ps} 값이 크게 변하지 않았어요. 필요할 때 사도 괜찮아요."
 
 
 def info(fid):
     f = FRUITS[fid]; key = best_key(f); s = series(key)
+    ch, base, kind = chg_period(s)
+    ps, pv, pl = period_words(base, kind)
     return {"k": fid, "f": f, "name": f["name"], "key": key, "var": key.split("/")[-1] if key else "", "s": s,
-            "cur": s[-1][1] if s else None, "chg": chg2w(s), "color": f["color"], "cp": cp_best(fid),
+            "cur": s[-1][1] if s else None, "chg": ch, "base": base, "kind": kind, "ps": ps, "pv": pv, "pl": pl,
+            "color": f["color"], "cp": cp_best(fid),
             "fresh": bool(s) and LAST is not None and (datetime.date.fromisoformat(LAST) - datetime.date.fromisoformat(s[-1][0])).days <= 10}
 
 
@@ -508,22 +559,22 @@ def home(now):
     if hero:
         dn = hero["chg"] < 0; col = "dn" if dn else "up"
         nm = hero["name"]; s = hero["s"]
-        month_ago = s[-21][1] if len(s) >= 21 else s[0][1]
+        month_ago = s[-21][1] if len(s) >= 21 and (_d(s[-1][0]) - _d(s[-21][0])).days <= 40 else next(x[1] for x in s if x[0] == hero["base"])
         mchg = pct(hero["cur"], month_ago)
         word = "내렸어요" if dn else "올랐어요"
         cpb = hero["cp"]
-        since = "한 달 전보다" if len(s) >= 21 else f"첫 출하({md(s[0][0])})보다"
+        since = "한 달 전보다" if len(s) >= 21 and (_d(s[-1][0]) - _d(s[-21][0])).days <= 40 else hero["pv"]
         lead = (f"가락시장 도매가 기준 {since} {abs(round(mchg))}% {'내렸어요' if mchg < 0 else '올랐어요'}. " if mchg else "") + \
             ("제철이라 지금 사기 좋은 때예요." if dn and m in seasons(hero["k"]) else "급하지 않으면 1~2주 지켜보세요." if not dn else "")
         cp_big = (f'<div><strong>{won(cpb["per_kg"])}</strong><span>쿠팡 kg당 최저</span></div>') if cpb else ""
         hero_html = f"""<section class="band news"><div class="w"><div>
 <div class="date">이번 주 가격 뉴스 (가락시장 도매가)</div>
-<h2 class="nh">{E(nm)} 값, 2주 새<br><em class="{col}">{abs(round(hero['chg']))}% {word}</em></h2>
+<h2 class="nh">{E(nm)} 값, {E(hero["ps"])}<br><em class="{col}">{abs(round(hero['chg']))}% {word}</em></h2>
 <p class="lead">{E(lead)}</p>
-<div class="big"><div><strong class="{col}">{'▼' if dn else '▲'} {abs(hero['chg']):g}%</strong><span>2주 전보다 (도매)</span></div>{cp_big}</div>
+<div class="big"><div><strong class="{col}">{'▼' if dn else '▲'} {abs(hero['chg']):g}%</strong><span>{E(hero["pv"])} (도매)</span></div>{cp_big}</div>
 <a class="btn" href="/fruit/{hero['k']}.html">{E(nm)} 가격·고르는 법 보기</a></div>
 <div class="fig">{big_chart(s[-25:], f"{hero['var']} 도매가 흐름 (가락시장)", col, plain=True)}</div></div></section>"""
-        title_lead = f"{nm} 값 2주 새 {abs(round(hero['chg']))}% {'내림' if dn else '오름'}"
+        title_lead = f"{nm} 값 {hero['ps']} {abs(round(hero['chg']))}% {'내림' if dn else '오름'}"
     else:
         hero_html = ""
         title_lead = "오늘 과일 시세"
@@ -537,15 +588,15 @@ def home(now):
             return f'<p class="empty">{none}</p>'
         mx = max(abs(a["chg"]) for a in lst) or 1
         return "".join(f'<div class="row"><a class="n" href="/fruit/{a["k"]}.html">{E(a["name"])}</a><span class="bar"><i style="width:{abs(a["chg"]) / mx * 100:.0f}%;background:var(--{cls})"></i></span>'
-                       f'<span class="p {cls}">{"▲" if a["chg"] > 0 else "▼"} {abs(a["chg"]):g}%</span></div>' for a in lst)
+                       f'<span class="p {cls}">{"▲" if a["chg"] > 0 else "▼"} {abs(a["chg"]):g}%{pnote(a)}</span></div>' for a in lst)
 
     trs = []
     for a in srt:
-        t, c, _ = verdict(a["k"], a["chg"], now)
+        t, c, _ = verdict(a["k"], a["chg"], now, a["ps"])
         col = "dn" if a["chg"] < 0 else "up"
         cp = won(a["cp"]["per_kg"]) if a["cp"] else "–"
         trs.append(f'<tr><td class="f"><span class="dot" style="background:{a["color"]}"></span><a href="/fruit/{a["k"]}.html">{E(a["name"])}</a></td>'
-                   f'<td class="num {col}">{"▲" if a["chg"] > 0 else "▼" if a["chg"] < 0 else "–"} {abs(a["chg"]):g}%</td>'
+                   f'<td class="num {col}">{"▲" if a["chg"] > 0 else "▼" if a["chg"] < 0 else "–"} {abs(a["chg"]):g}%{pnote(a)}</td>'
                    f'<td class="hide-s">{spark([x[1] for x in a["s"][-20:]], col)}</td><td class="num">{cp}</td><td><span class="tag {c}">{t}</span></td></tr>')
 
     picks = [a for a in srt if m in seasons(a["k"]) and a["chg"] <= -5 and a["cp"]][:3]
@@ -555,14 +606,14 @@ def home(now):
     cards = []
     for n, a in enumerate(picks, 1):
         cp = a["cp"]
-        t, tc, _ = verdict(a["k"], a["chg"], now)
+        t, tc, _ = verdict(a["k"], a["chg"], now, a["ps"])
         wt = f'{cp["kg"]:g}kg' if cp.get("kg") else ""
         if a["chg"] <= -5:
-            why = f'지금 제철 · 도매가 2주 새 {abs(round(a["chg"]))}% 내림'
+            why = f'지금 제철 · 도매가 {a["ps"]} {abs(round(a["chg"]))}% 내림'
         elif a["chg"] < 5:
             why = "지금 제철 · 값이 안정적"
         else:
-            why = f'지금 제철 · 다만 2주 새 {round(a["chg"])}% 오름'
+            why = f'지금 제철 · 다만 {a["ps"]} {round(a["chg"])}% 오름'
         cards.append(f'''<div class="tp"><div class="tp-top" style="background:color-mix(in srgb,{a["color"]} 16%,var(--bg))">{fruit_svg(a["color"], 64)}
 <div><span class="tag {tc}">{n}위 · {E(t)}</span><div class="tp-what"><a href="/fruit/{a["k"]}.html">{E(FRUITS[a["k"]]["kw"])} {E(wt)}</a></div></div></div>
 <dl class="tp-qa"><dt>왜?</dt><dd>{E(why)}</dd>
@@ -571,7 +622,7 @@ def home(now):
 <a class="go" href="{E(cp["url"])}" target="_blank" rel="sponsored noopener">쿠팡에서 바로 보기</a></div>''')
     chips = "".join(f'<a class="chip2" href="/p/{x["slug"]}.html">{E(x["title"].replace(" 가격 최저가", "").replace(" 가격 5kg·10kg 최저가", "").replace(" 언제? 지금 사도 될까", "").replace(" 차이 - 지금 뭘 사야 할까", ""))}</a>' for x in LANDINGS)
     top_html = f'''<section class="hero top"><div class="w"><div>
-<div class="date">{date_short} 시세 기준 · 매일 오전 6시 갱신</div>
+<div class="date">{stamp(now)} · 매일 오전 6시 갱신</div>
 <h1>오늘 뭐 살까?<br><em style="color:var(--or)">지금 사기 좋은 과일 {len(picks)}</em></h1>
 <p class="lead">제철이면서 값이 내려가는 과일을 골라, 쿠팡에서 제일 싼 상품까지 찾아 놨어요.</p>
 <div class="tps">{"".join(cards)}</div>
@@ -593,23 +644,23 @@ def home(now):
 
     # 자주 묻는 질문 (매일 자동)
     names = ", ".join(FRUITS[k]["name"] for k in mm.get("fruits", {}))
-    qa = [(f"{m}월 제철 과일은 뭐가 있나요?", f"{names}예요." + (f" 그중 {hero['name']}{josa(hero['name'], '은', '는')} 2주 새 도매가가 {abs(hero['chg']):g}% {'내렸어요' if hero['chg'] < 0 else '올랐어요'}." if hero else ""))]
+    qa = [(f"{m}월 제철 과일은 뭐가 있나요?", f"{names}예요." + (f" 그중 {hero['name']}{josa(hero['name'], '은', '는')} {hero['ps']} 도매가가 {abs(hero['chg']):g}% {'내렸어요' if hero['chg'] < 0 else '올랐어요'}." if hero else ""))]
     if downs:
         a = downs[0]; ss = seasons(a["k"])
         qa.append((f"{a['name']}{josa(a['name'], '은', '는')} 언제 제일 싸요?",
-                   f"보통 출하량이 많은 제철({', '.join(f'{x}월' for x in ss)})에 값이 내려가요. 지금은 최근 2주 새 kg당 도매가가 {abs(a['chg']):g}% 내렸어요."))
+                   f"보통 출하량이 많은 제철({', '.join(f'{x}월' for x in ss)})에 값이 내려가요. 지금은 {a['ps']} kg당 도매가가 {abs(a['chg']):g}% 내렸어요."))
     qa.append(("도매가랑 마트 가격은 왜 다른가요?", "도매가는 경매에서 상자 단위로 거래되는 값이에요. 소매가는 여기에 포장·배송·유통 비용과 마진이 붙어서 더 비싸요. 그래서 이 사이트는 도매가를 '오르는 중인지, 내리는 중인지' 흐름을 보는 데 쓰고, 실제로 살 수 있는 값은 쿠팡 kg당 가격으로 따로 보여드려요."))
     if ups:
         a = ups[0]
-        qa.append((f"{a['name']} 값이 오르고 있나요?", f"네, 최근 2주 새 kg당 도매가가 약 {a['chg']:g}% 올랐어요. 급하지 않으면 1~2주 지켜보는 것도 방법이에요."))
+        qa.append((f"{a['name']} 값이 오르고 있나요?", f"네, {a['ps']} kg당 도매가가 약 {a['chg']:g}% 올랐어요. 급하지 않으면 1~2주 지켜보는 것도 방법이에요."))
     qa.append(("시세는 어디서 가져오나요?", "한국농수산식품유통공사가 공공데이터포털로 공개하는 가락시장 정산 자료를 매일 오전 6시에 받아와요. 쿠팡 가격은 쿠팡 파트너스로 매일 받아와요."))
 
     body = f"""{top_html}{hero_html}
-<section class="band" style="padding-top:0"><div class="w"><h2>이번 주 많이 움직인 과일</h2><p class="h2s">kg당 도매가, 2주 전과 비교</p>
+<section class="band" style="padding-top:0"><div class="w"><h2>이번 주 많이 움직인 과일</h2><p class="h2s">kg당 도매가, 대부분 2주 전과 비교 (출하 초기 과일은 첫 거래일과 비교)</p>
 <div class="movers"><div class="mv"><h3 class="dn">▼ 내린 과일</h3>{rows(downs, "dn", "크게 내린 과일이 없어요")}</div>
 <div class="mv"><h3 class="up">▲ 오른 과일</h3>{rows(ups, "up", "크게 오른 과일이 없어요")}</div></div></div></section>
-<section class="band" style="padding-top:0"><div class="w"><h2>오늘의 과일 시세표</h2><p class="h2s">2주 변화·흐름은 가락시장 도매가 기준 · 쿠팡 kg당 최저가 · 지금 사도 될까</p>
-<div class="scroll"><table><thead><tr><th>과일</th><th style="text-align:right">2주 변화</th><th class="hide-s">흐름</th><th style="text-align:right">쿠팡 kg당</th><th>판정</th></tr></thead>
+<section class="band" style="padding-top:0"><div class="w"><h2>오늘의 과일 시세표</h2><p class="h2s">변화·흐름은 가락시장 도매가 기준(기본 2주, 출하 초기 과일은 첫 거래일부터) · 쿠팡 kg당 최저가 · 지금 사도 될까</p>
+<div class="scroll"><table><thead><tr><th>과일</th><th style="text-align:right">변화</th><th class="hide-s">흐름</th><th style="text-align:right">쿠팡 kg당</th><th>판정</th></tr></thead>
 <tbody>{"".join(trs)}</tbody></table></div>
 <p class="note">변화율·흐름·판정은 가락시장 정산 자료(5거래일 평균)로 계산하고, 쿠팡 가격은 매일 받아온 kg당 최저가예요(못난이·가정용 등은 제외).</p></div></section>
 {my_sec}{picks_sec}
@@ -693,7 +744,7 @@ def price_block(a, now):
 
 def verdict_box(a, now):
     ss = seasons(a["k"])
-    t, tc, td = verdict(a["k"], a["chg"], now)
+    t, tc, td = verdict(a["k"], a["chg"], now, a["ps"])
     if not a["fresh"]:
         t, tc, td = ("지금은 거의 안 나와요", "t-mid", "도매시장 거래가 거의 없는 때예요. 제철 달에 다시 확인해 보세요.") if now.month not in ss else ("가격 정보를 모으는 중", "t-mid", "제철이라 맛은 좋은 때예요.")
     return t, tc, td, f'<div class="box" style="background:var(--bg)"><span class="tag {tc}">지금 사도 돼?</span><div class="verdict">{E(t)}</div><p style="margin:0;color:var(--sub)">{E(td)}</p></div>'
@@ -758,7 +809,7 @@ def fruit_page(fid, now):
     qa.append((f"{nm} 제철은 언제예요?", f"{season_txt}에 제일 맛있어요." if ss else "제철 정보를 정리하는 중이에요."))
     if a["fresh"] and a["cur"]:
         qa.append((f"{nm} 오늘 도매가는 얼마예요?", f"{md(a['s'][-1][0])} 가락시장 기준 {a['var']} kg당 {won(a['cur'])}(5거래일 평균)이에요."
-                   + (f" 2주 전보다 {abs(a['chg']):g}% {'내렸어요' if a['chg'] < 0 else '올랐어요'}." if a["chg"] else "")))
+                   + (f" {a['pv']} {abs(a['chg']):g}% {'내렸어요' if a['chg'] < 0 else '올랐어요'}." if a["chg"] else "")))
     if f.get("origin"):
         qa.append((f"{nm} 주산지는 어디예요?", f["origin"]))
     if f.get("tips"):
@@ -772,11 +823,11 @@ def fruit_page(fid, now):
                    f'<p class="h2s">{E(a["var"] or nm)} 도매가 · 경매에서 상자 단위로 거래되는 값이라 소비자 가격과 달라요</p>{stats}{chart}</div></section>') if stats else ""
     body = f"""<section class="hero one"><div class="w"><div>
 <p class="crumb"><a href="/">{NAME}</a> › <a href="/fruits.html">과일별 시세</a> › {E(nm)}</p>
-<div class="date">{today} 업데이트 · 매일 오전 6시 갱신</div>
+<div class="date">{stamp(now, a["s"][-1][0] if a["s"] else None)}</div>
 <h1>{E(kw)} {E(ws[0]) if ws else ""} 가격{f", {E(ws[1])} 최저가" if len(ws) > 1 else ""}<br><em style="color:var(--or)">{today} 오늘 시세</em></h1>
 <p class="lead">{E(lead)}</p>{"".join(f'<a class="chip2" style="margin-right:8px" href="/p/{x["slug"]}.html">{E(x["title"].split(" - ")[0])} ›</a>' for x in LANDINGS if x["fid"] == fid)}</div></div></section>
 <section class="band"><div class="w"><h2>중량별 {E(kw)} 쿠팡 최저가</h2><p class="h2s">{E(kw)} {E(wtxt)} · kg당 값이 싼 상품 기준 · 매일 갱신</p>{weight_cards(fid)}</div></section>
-<section class="band" style="padding-top:0"><div class="w"><h2>{E(nm)} 지금 사도 돼?</h2><p class="h2s">가락시장 도매가 흐름으로 판단해요{f" · 2주 변화 {abs(a['chg']):g}% {'내림' if a['chg'] < 0 else '오름'}" if a["chg"] else ""}</p>
+<section class="band" style="padding-top:0"><div class="w"><h2>{E(nm)} 지금 사도 돼?</h2><p class="h2s">가락시장 도매가 흐름으로 판단해요{f" · {a['ps']} {abs(a['chg']):g}% {'내림' if a['chg'] < 0 else '오름'}" if a["chg"] else ""}</p>
 {vbox}</div></section>
 {reg_html}{nut_html}
 <section class="band" style="padding-top:0"><div class="w"><div class="cols">
@@ -826,7 +877,7 @@ def guide_gyul(L, now):
         cards += buy("타이벡 감귤 5kg", "더 단 걸 원하면 (조금 더 비쌈)", tb, "타이벡 감귤 5kg")
     head = f"{m}월엔 <em style=\"color:var(--or)\">{E(main['n'].split(' ')[0])} 귤</em>을 사세요"
     lead = (f"지금은 {main['n']}이 가장 많이 나오는 때예요." + (" 더 달게 먹고 싶으면 같은 시기에 나오는 타이벡 감귤을 고르세요." if sweet else "")
-            + (f" 가락시장 귤 도매가는 2주 새 {abs(round(a['chg']))}% {'내렸어요' if a['chg'] < 0 else '올랐어요'}." if a.get("fresh") and a.get("chg") else ""))
+            + (f" 가락시장 귤 도매가는 {a['ps']} {abs(round(a['chg']))}% {'내렸어요' if a['chg'] < 0 else '올랐어요'}." if a.get("fresh") and a.get("chg") else ""))
 
     # 달력표
     th = "".join(f'<th style="text-align:center;padding:6px 2px">{x}</th>' for x in range(1, 13))
@@ -860,7 +911,7 @@ def guide_gyul(L, now):
           (f"귤 10kg은 지금 얼마예요?", f"{today} 쿠팡 기준 최저 {won(int(b10['price']))}(kg당 {won(b10['per_kg'])})이에요." if b10 else "쿠팡 가격을 모으는 중이에요.")]
     body = f"""<section class="hero top"><div class="w"><div>
 <p class="crumb"><a href="/">{NAME}</a> › <a href="/fruit/gyul.html">귤 시세</a> › 귤 종류</p>
-<div class="date">{today} 업데이트 · 귤 종류 한눈에 보기</div>
+<div class="date">{stamp(now, a["s"][-1][0] if a["s"] else None)} · 귤 종류 한눈에 보기</div>
 <h1>{head}</h1><p class="lead">{E(lead)}</p>
 <div class="tps tps2" style="max-width:{760 if sweet else 380}px">{cards}</div></div></div></section>
 <section class="band"><div class="w"><h2>귤 종류별 나오는 달</h2><p class="h2s">주황색이 나오는 달 · 테두리가 이번 달</p>{cal}
@@ -916,7 +967,7 @@ def guide_ttalgi(L, now):
         head = '지금은 <em style="color:#E5484D">딸기 철이 아니에요</em>'
         lead = "국산 생딸기는 겨울 하우스 딸기라 12월부터 5월까지 나와요. 품종별 맛 차이는 아래에서 미리 보세요."
     if a.get("fresh") and a.get("chg"):
-        lead += f" 가락시장 딸기 도매가는 2주 새 {abs(round(a['chg']))}% {'내렸어요' if a['chg'] < 0 else '올랐어요'}."
+        lead += f" 가락시장 딸기 도매가는 {a['ps']} {abs(round(a['chg']))}% {'내렸어요' if a['chg'] < 0 else '올랐어요'}."
 
     th = "".join(f"<th>{x}</th>" for x in ("품종", "식감", "맛", "크기", "재배 비중", "쿠팡 kg당"))
     rows = ""
@@ -935,7 +986,7 @@ def guide_ttalgi(L, now):
           ("딸기 1kg은 지금 얼마예요?", f"{today} 쿠팡 기준 설향 딸기 최저 {won(int(s['price']))}(kg당 {won(s['per_kg'])})이에요." if s else "쿠팡 가격을 모으는 중이에요.")]
     body = f"""<section class="hero top"><div class="w"><div>
 <p class="crumb"><a href="/">{NAME}</a> › <a href="/fruit/ttalgi.html">딸기 시세</a> › 딸기 품종</p>
-<div class="date">{today} 업데이트 · 딸기 품종 한눈에 보기</div>
+<div class="date">{stamp(now, a["s"][-1][0] if a["s"] else None)} · 딸기 품종 한눈에 보기</div>
 <h1>{head}</h1><p class="lead">{E(lead)}</p>
 <div class="tps" style="max-width:1100px">{cards}</div></div></div></section>
 <section class="band"><div class="w"><h2>딸기 품종 비교표</h2><p class="h2s">식감·맛·크기와 쿠팡 kg당 최저가(주기적으로 갱신)</p>{table}
@@ -975,7 +1026,7 @@ def guide_seol(L, now):
         ch = x["a"].get("chg")
         if not x["a"].get("fresh") or ch is None:
             return "시세 자료 모으는 중"
-        return f"도매가 2주 새 {abs(round(ch))}% {'↓ 내림' if ch < 0 else '↑ 오름'}"
+        return f"도매가 {x['a']['ps']} {abs(round(ch))}% {'↓ 내림' if ch < 0 else '↑ 오름'}"
 
     def card(x):
         top = (f'<div class="tp"><div class="tp-top" style="background:color-mix(in srgb,{C[x["fid"]]} 14%,var(--bg))">{fruit_svg(C[x["fid"]], 56)}'
@@ -992,7 +1043,7 @@ def guide_seol(L, now):
         nm = best["nm"]; ga = "이" if (ord(nm[-1]) - 0xAC00) % 28 else "가"
         down = best["a"]["chg"] < 0
         head = f'설 과일 선물, 지금은 <em style="color:var(--or)">{E(nm)}</em>{ga} {"값이 내리는 중" if down else "제일 덜 올랐어요"}'
-        lead = (f"가락시장 도매가 기준으로 최근 2주 동안 {nm}{ga} " + (f"{abs(round(best['a']['chg']))}% 내려" if down else f"가장 적게({round(best['a']['chg'])}%) 올라")
+        lead = (f"가락시장 도매가 기준으로 {best['a']['ps']} {nm}{ga} " + (f"{abs(round(best['a']['chg']))}% 내려" if down else f"가장 적게({round(best['a']['chg'])}%) 올라")
                 + " 사과·배·한라봉·레드향 중 값 부담이 가장 덜해요.")
     else:
         head = '설 과일 선물은 <em style="color:var(--or)">사과·배</em>가 무난해요'
@@ -1016,10 +1067,10 @@ def guide_seol(L, now):
           ("한라봉·레드향은 설 때 맛있어요?", "농촌진흥청 자료 기준으로 한라봉은 1~3월, 레드향은 1~2월이 출하 중심이라 설 즈음이 제철이에요.")]
     body = f"""<section class="hero top"><div class="w"><div>
 <p class="crumb"><a href="/">{NAME}</a> › 설 선물 과일</p>
-<div class="date">{today} 업데이트 · 설날 {SEOL.month}월 {SEOL.day}일{f" · D-{d}" if d > 0 else ""}</div>
+<div class="date">{stamp(now)} · 설날 {SEOL.month}월 {SEOL.day}일{f" · D-{d}" if d > 0 else ""}</div>
 <h1>{head}</h1><p class="lead">{E(lead)}</p>
 <div class="tps" style="max-width:1100px">{cards}</div></div></div></section>
-<section class="band"><div class="w"><h2>설 선물 과일 한눈에 비교</h2><p class="h2s">시세 흐름은 가락시장 도매가(최근 2주) · 가격은 쿠팡 선물세트 최저가(주기적으로 갱신)</p>{table}
+<section class="band"><div class="w"><h2>설 선물 과일 한눈에 비교</h2><p class="h2s">시세 흐름은 가락시장 도매가(기본 2주, 출하 초기 과일은 첫 거래일부터) · 가격은 쿠팡 선물세트 최저가(주기적으로 갱신)</p>{table}
 <p class="note">선물세트는 구성(무게·과 수·포장)에 따라 값이 크게 달라요. 표의 값은 검색된 세트 중 가장 싼 값이에요.</p></div></section>
 <section class="band" style="padding-top:0"><div class="w"><div class="box"><h2>과일 선물 보낼 때 이것만 보세요</h2><ol>{"".join(f"<li>{E(t)}</li>" for t in tips)}</ol></div></div></section>
 <section class="band" style="padding-top:0"><div class="w"><h2>자주 묻는 질문</h2>{faq_html(qa)}</div></section>"""
@@ -1067,7 +1118,7 @@ def landing_page(L, now):
         qa.append((f"{nm} 고르는 법은?", " / ".join(f["tips"])))
     body = f"""<section class="hero one"><div class="w"><div>
 <p class="crumb"><a href="/">{NAME}</a> › <a href="/fruit/{fid}.html">{E(nm)} 시세</a> › {E(label)}</p>
-<div class="date">{today} 업데이트 · 매일 오전 6시 갱신</div><h1>{L["h1"]}</h1><p class="lead">{E(lead)}</p></div></div></section>
+<div class="date">{stamp(now, a["s"][-1][0] if a["s"] else None)}</div><h1>{L["h1"]}</h1><p class="lead">{E(lead)}</p></div></div></section>
 {sec_prod}
 <section class="band" style="padding-top:0"><div class="w"><h2>{E(nm)} 지금 사도 돼?</h2>{vbox}{stats}{chart}
 <p class="note"><a href="/fruit/{fid}.html">{E(nm)} 시세·산지·고르는 법·보관법 전체 보기 ›</a></p></div></section>
@@ -1114,8 +1165,46 @@ def static_pages(now):
             "contact.html": shell(f"연락처 | {NAME}", f"{NAME} 문의 연락처", f"{SITE}/contact.html", contact, now)}
 
 
+def consistency_check(now):
+    """문구와 데이터가 어긋나면 빌드 로그에 경고 (빌드는 계속)"""
+    warns = []
+    mon = {"초": 1, "중순": 11, "말": 21}
+    for m, v in MONTHS.items():
+        for fid, txt in v.get("fruits", {}).items():
+            if fid not in FRUITS:
+                continue
+            a = info(fid)
+            if not a["s"]:
+                continue
+            # 지금 이어지는 거래 구간의 첫 거래일
+            s = a["s"]; i = len(s) - 1
+            while i > 0 and (_d(s[i][0]) - _d(s[i - 1][0])).days <= 20:
+                i -= 1
+            first = _d(s[i][0])
+            mm = re.search(r"(\d+)월 ?(초|중순|말)?부터", txt)
+            if mm and int(mm.group(1)) == now.month or (mm and int(mm.group(1)) == now.month % 12 + 1):
+                y = now.year + (1 if int(mm.group(1)) < now.month else 0)
+                claim = datetime.date(y, int(mm.group(1)), mon.get(mm.group(2) or "초", 1))
+                if first < claim - datetime.timedelta(days=7):
+                    warns.append(f"[출하 시기] {m}월 {a['name']}: '{txt}' 인데 가락시장 첫 거래는 {first}")
+            if int(m) == now.month and "시작" in txt and (now.date() - first).days > 45:
+                warns.append(f"[출하 시기] {m}월 {a['name']}: '{txt}' 인데 거래는 {first}부터 이어짐")
+    for fid in FRUITS:
+        a = info(fid)
+        if a["chg"] is None or not a["base"]:
+            continue
+        gap = (_d(a["s"][-1][0]) - _d(a["base"])).days
+        if (a["kind"] == "2w") != (14 <= gap <= 18):
+            warns.append(f"[기간 문구] {a['name']}: '{a['ps']}' 인데 실제 비교 간격 {gap}일")
+    for x in warns:
+        print("경고:", x)
+    print(f"모순 점검: 경고 {len(warns)}건")
+    return warns
+
+
 def main():
     now = datetime.datetime.now(KST)
+    consistency_check(now)
     record_cp()
     os.makedirs(os.path.join(DOCS, "fruit"), exist_ok=True)
     urls = []
