@@ -892,7 +892,9 @@ def guide_ttalgi(L, now):
     a = info("ttalgi")
     season = m in (12, 1, 2, 3, 4, 5)
     C = "#E5484D"
-    pr = {k["n"]: (qrows(k["q"]) or [None])[0] for k in TTALGI_KINDS}
+    names = [k["n"] for k in TTALGI_KINDS]
+    # 여러 품종을 한 상품에 섞어 파는 건(예: '설향 금실' 옵션 상품) 그 품종 가격으로 안 씀
+    pr = {k["n"]: next((r for r in qrows(k["q"]) if not any(o in r["name"] for o in names if o != k["n"])), None) for k in TTALGI_KINDS}
 
     def buy(k, sub):
         r = pr.get(k["n"])
