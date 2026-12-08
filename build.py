@@ -544,7 +544,7 @@ def shell(title, descr, canon, body, now, ld=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>{CSS}</style>{ldj}{GA}</head><body>
 <header><div class="w"><a class="logo" href="/">오늘<b>제철</b></a>
-<nav><a href="/month-{now.month}.html">이번 달 제철</a><a href="/fruits.html">과일별 시세</a><a href="/fruits.html#how">고르는 법</a><a href="/p/seol-gift.html">설 선물</a></nav></div></header>
+<nav><a href="/month-{now.month}.html">이번 달 제철</a><a href="/fruits.html">과일별 시세</a><a href="/fruits.html#how">고르는 법</a><a href="/p/seol-gift.html">설 선물</a><a href="/note/">제철 노트</a></nav></div></header>
 {body}
 <footer><div class="w"><nav><a href="/fruits.html">과일 전체</a><a href="/about.html">사이트 소개</a><a href="/privacy.html">개인정보처리방침</a><a href="/contact.html">연락처</a></nav>
 {NAME} · 가락시장 공개 자료 기반 과일 시세 · 가격은 참고용이며 실제 판매가와 다를 수 있어요.<br>{DISCLOSURE}</div></footer>
@@ -1302,6 +1302,145 @@ def fruits_index(now):
     return shell(f"과일별 시세·제철·고르는 법 모음 | {NAME}", "감귤·딸기·사과·배·한라봉 등 20가지 과일의 오늘 시세, 제철, 고르는 법, 보관법을 모았어요.", f"{SITE}/fruits.html", body, now)
 
 
+# ---------------- 제철 노트 (질문형 정보 글) ----------------
+def _wavg(key, lo, hi, base):
+    xs = [v for d, v in raw_of(key) if lo <= (_d(d) - base).days <= hi]
+    q = sum(x[0] for x in xs); t = sum(x[1] for x in xs)
+    return round(t / q) if q else None
+
+
+def note_mangam(now):
+    ks = [("redhyang", "레드향"), ("hallabong", "한라봉"), ("cheonhyehyang", "천혜향")]
+    rows = ""
+    for fid, nm in ks:
+        a = info(fid); cp = a["cp"]
+        tr = f"{a['ps']} {abs(round(a['chg']))}% {'↓' if a['chg'] < 0 else '↑'}" if a["fresh"] and a["chg"] is not None else "거래 적음"
+        rows += f'<tr><td class="f"><a href="/fruit/{fid}.html" style="color:var(--ink)">{nm}</a></td><td>{won(cp["per_kg"]) if cp and a["fresh"] else "-"}</td><td>{E(tr)}</td></tr>'
+    cheap = sorted([(info(f)["cp"]["per_kg"], n) for f, n in ks if info(f)["cp"] and info(f)["fresh"]])
+    cheap_txt = f"오늘 쿠팡 kg당 최저가로는 {cheap[0][1]}{josa(cheap[0][1], '이', '가')} 가장 싸요." if cheap else "오늘은 비교할 가격 자료가 부족해요."
+    secs = [
+        ("레드향·천혜향·한라봉은 뭐예요?", "셋 다 일반 감귤과 오렌지류를 교배해 만든 '만감류'예요. 일반 귤보다 크고 늦게(주로 1~3월) 나와요.",
+         "", "농촌진흥청 국립원예특작과학원 감귤연구소"),
+        ("언제 나와요?", "황금향 11~12월, 레드향 1~2월, 한라봉 1~3월, 천혜향 2~3월이 출하 중심이에요.",
+         '<div class="scroll"><table><thead><tr><th>종류</th><th>출하 중심</th><th>생김새</th></tr></thead><tbody>'
+         '<tr><td class="f">레드향</td><td>1~2월</td><td>껍질이 붉고 얇음</td></tr><tr><td class="f">한라봉</td><td>1~3월</td><td>꼭지가 볼록 튀어나옴</td></tr>'
+         '<tr><td class="f">천혜향</td><td>2~3월</td><td>향이 진함</td></tr><tr><td class="f">황금향</td><td>11~12월</td><td>만감류 중 일찍 나옴</td></tr></tbody></table></div>',
+         "농촌진흥청 국립원예특작과학원 감귤연구소"),
+        ("뭐가 제일 달아요?", "제주 상품 기준 당도는 한라봉 12.0브릭스 이상, 레드향·천혜향 11.0브릭스 이상이에요. 다만 실제 당도는 농가와 수확 시기에 따라 더 크게 달라져요.",
+         '<p style="color:var(--sub);font-size:14px">상품 기준은 "이 정도는 넘어야 상품으로 판다"는 최소선이에요. 브릭스 표기가 있는 상품이면 그 숫자를 보는 게 더 정확해요.</p>',
+         "제주특별자치도농업기술원"),
+        ("크기는 얼마나 달라요?", "제주 상품 기준 무게는 한라봉 200g 이상, 레드향·천혜향 150g 이상이에요. 한라봉이 가장 큰 편이에요.",
+         "", "제주특별자치도농업기술원"),
+        ("지금 뭐가 제일 싸요?", E(cheap_txt),
+         f'<div class="scroll"><table><thead><tr><th>종류</th><th>쿠팡 kg당 최저가</th><th>도매가 흐름</th></tr></thead><tbody>{rows}</tbody></table></div>',
+         f"쿠팡 검색 결과(매일 갱신), 한국농수산식품유통공사 가락시장 정산정보 · {E(stamp(now))}"),
+        ("설 선물로는 뭐가 좋아요?", "설 직전 물량으로는 레드향이 많아요. 제주 레드향은 설날 전 15~20일 사이에 출하량이 많아요.",
+         '<p><a class="chip2" href="/p/seol-gift.html">설 선물 과일 가격 비교 ›</a></p>', "제주특별자치도농업기술원 레드향 재배기술(2021)"),
+    ]
+    faq = [("레드향이랑 천혜향 중 뭐가 먼저 나와요?", "레드향이 먼저예요. 레드향은 1~2월, 천혜향은 2~3월이 출하 중심이에요(농촌진흥청)."),
+           ("한라봉은 왜 꼭지가 튀어나와 있어요?", "한라봉 품종의 생김새 특징이에요. 그래서 한라산 봉우리를 닮았다는 뜻의 이름이 붙었어요."),
+           ("12월에도 살 수 있어요?", "레드향·한라봉은 12월에 이른 물량이 나오고, 천혜향은 2월 전엔 거의 없어요.")]
+    return dict(slug="redhyang-cheonhyehyang-hallabong", title="레드향 천혜향 한라봉 차이 - 뭐가 더 달고 언제 나올까",
+                h1="레드향·천혜향·한라봉,<br>뭐가 달라요?", pub="2026-12-08",
+                lead="셋 다 감귤과 오렌지를 교배한 만감류예요. 나오는 때(레드향 1~2월, 한라봉 1~3월, 천혜향 2~3월)와 크기, 당도 기준이 달라요.",
+                secs=secs, faq=faq, rel=[("레드향 시세", "/fruit/redhyang.html"), ("한라봉 시세", "/fruit/hallabong.html"), ("천혜향 시세", "/fruit/cheonhyehyang.html"), ("귤 종류 차이", "/p/gyul-kinds.html")])
+
+
+GYUL_SIZE = [("2S", "49~54mm", 53, 63), ("S", "54~59mm", 63, 83), ("M", "59~63mm", 83, 107), ("L", "63~67mm", 107, 124)]
+
+
+def note_gyul10(now):
+    rows = "".join(f'<tr><td class="f">{s}</td><td>{mm}</td><td>{lo}~{hi}g</td><td>약 {round(10000 / hi)}~{round(10000 / lo)}개</td></tr>' for s, mm, lo, hi in GYUL_SIZE)
+    m_lo, m_hi = round(10000 / 107), round(10000 / 83)
+    mid = (m_lo + m_hi) // 2
+    days = "".join(f"<tr><td>하루 {n}개</td><td>약 {mid // n}일</td></tr>" for n in (3, 5, 10))
+    b = (qrows(wq("gyul", "10kg")) or [None])[0]
+    price = f"{cp_date(wq('gyul', '10kg')) or md(now.date().isoformat())} 쿠팡 기준 귤 10kg 최저가는 {won(int(b['price']))}(kg당 {won(b['per_kg'])})이에요." if b else "쿠팡 가격을 모으는 중이에요."
+    secs = [
+        ("귤 10kg은 몇 개예요?", f"크기에 따라 약 80~190개예요. 많이 파는 M 크기면 약 {m_lo}~{m_hi}개예요.",
+         f'<div class="scroll"><table><thead><tr><th>크기</th><th>지름</th><th>한 개 무게</th><th>10kg 개수(계산)</th></tr></thead><tbody>{rows}</tbody></table></div>'
+         '<p style="color:var(--sub);font-size:14px">개수는 한 개 무게 범위로 10kg을 나눈 계산값이에요. 실제 상자는 크기가 섞이거나 무게가 조금 넘게 담기기도 해요.</p>',
+         "제주 노지 온주밀감 상품 규격(서귀포시 2026 입점 기준 자료), 2026 감귤 출하 기준 보도"),
+        ("귤 10kg이면 며칠 먹어요?", f"M 크기(약 {mid}개) 기준으로 하루 5개씩 먹으면 약 {mid // 5}일이에요.",
+         f'<div class="scroll"><table><thead><tr><th>먹는 양</th><th>M 크기 10kg</th></tr></thead><tbody>{days}</tbody></table></div>',
+         "오늘제철 계산 (M 크기 개수 기준)"),
+        ("어떤 크기를 사야 해요?", "2S·S·M이 한 입에 먹기 좋아 많이 찾는 크기예요. 상품 기준은 지름 49~70mm(2S~2L)예요.",
+         "", "2026 감귤 출하 기준 보도, 제주 감귤 업계 보도"),
+        ("10kg 사면 다 먹기 전에 상하지 않아요?", "받자마자 상자를 열어 무른 귤을 골라내고, 조금씩 나눠 담아 10℃ 정도 서늘한 곳에 두세요. 하나가 상하면 옆 귤도 빨리 상해요.",
+         "<ol><li>상자에 둘 땐 키친타월을 깔고 꼭지가 아래로 가게</li><li>너무 습하면 환기, 너무 마르면 신문지로 덮기</li><li>정해진 보관 날수는 공식 자료에 없어서 자주 확인하는 게 가장 중요</li></ol>",
+         "농촌진흥청 웹진(2023.1)"),
+        ("지금 귤 10kg 얼마예요?", E(price), '<p><a class="chip2" href="/p/gyul-10kg.html">귤 10kg 최저가 보기 ›</a></p>', "쿠팡 검색 결과(매일 갱신)"),
+    ]
+    faq = [("귤 10kg 몇 개 들어 있어요?", f"크기에 따라 약 80~190개예요. M 크기면 약 {m_lo}~{m_hi}개예요(한 개 무게 기준 계산)."),
+           ("귤 2S·S·M·L은 뭐예요?", "귤 지름에 따른 크기 등급이에요. 2S가 가장 작고(49~54mm) L은 63~67mm예요."),
+           ("귤 10kg 사면 몇 명이 먹기 좋아요?", f"M 크기 약 {mid}개라 3~4인 가족이 하루 5개씩 먹으면 3주쯤 가요(계산값).")]
+    return dict(slug="gyul-10kg-count", title="귤 10kg 몇 개? 크기별 개수와 며칠 먹는지 계산",
+                h1="귤 10kg은 몇 개고,<br>며칠 먹을까?", pub="2026-12-08",
+                lead=f"크기에 따라 약 80~190개, 많이 파는 M 크기면 {m_lo}~{m_hi}개예요. 하루 5개씩 먹으면 약 {mid // 5}일 가요.",
+                secs=secs, faq=faq, rel=[("귤 10kg 최저가", "/p/gyul-10kg.html"), ("귤 5kg 최저가", "/p/gyul-5kg.html"), ("귤 종류 차이", "/p/gyul-kinds.html"), ("귤 시세", "/fruit/gyul.html")])
+
+
+def note_seol_when(now):
+    base = datetime.date(2026, 2, 17)  # 2026년 설날
+    ks = [("sagwa", "사과"), ("bae", "배"), ("hallabong", "한라봉"), ("redhyang", "레드향"), ("cheonhyehyang", "천혜향")]
+    rows = ""; cheaper3 = []
+    for fid, nm in ks:
+        key = best_key(FRUITS[fid])
+        v = [_wavg(key, lo, hi, base) for lo, hi in ((-21, -15), (-14, -8), (-7, -1), (1, 14))]
+        if not all(v):
+            continue
+        if v[0] < min(v[1], v[2]):
+            cheaper3.append(nm)
+        rows += f'<tr><td class="f">{nm}</td>' + "".join(f"<td>{won(x)}</td>" for x in v) + f"<td>{round((v[3] / max(v[:3]) - 1) * 100)}%</td></tr>"
+    g0 = SEOL - datetime.timedelta(days=24)
+    secs = [
+        ("설 선물 과일은 언제 사야 싸요?", f"올해(2026년) 설 기준으로는 설 3주 전이 2주 전·1주 전보다 쌌어요({', '.join(cheaper3)}). 설이 지나면 다섯 과일 모두 더 내려갔어요.",
+         f'<div class="scroll"><table><thead><tr><th>과일</th><th>설 3주 전</th><th>2주 전</th><th>1주 전</th><th>설 지난 2주</th><th>설 뒤 vs 설 전 최고</th></tr></thead><tbody>{rows}</tbody></table></div>'
+         '<p style="color:var(--sub);font-size:14px">2026년 설날(2월 17일) 앞뒤 가락시장 kg당 도매가(거래량 가중 평균)예요. 한 해 자료라 해마다 다를 수 있고, 소비자 가격이 아니라 흐름을 보는 참고용이에요.</p>',
+         "한국농수산식품유통공사 가락시장 정산정보, 오늘제철 계산"),
+        ("2027년 설은 언제예요?", "2027년 설날은 2월 7일(일)이고, 연휴는 2월 6일~9일이에요.", "", "우주항공청 2027년 월력요항"),
+        ("그럼 2027년엔 언제 사면 돼요?", f"작년 흐름대로라면 설 3주 전쯤인 1월 중순({g0.month}월 {g0.day}일 무렵부터)에 주문해 날짜 지정 배송으로 받는 게 무난해요.",
+         '<p style="color:var(--sub);font-size:14px">설 직전 1~2주는 값이 오르고 택배도 몰리기 쉬워요. 다만 과일은 생물이라 너무 일찍 받으면 보관이 문제예요.</p>',
+         "오늘제철 정리"),
+        ("공무원에게 보내도 돼요?", f"청탁금지법상 농수산물 선물은 설 기간(명절 전 24일~후 5일)에 30만 원까지예요. 2027년 설 기간은 {g0.month}월 {g0.day}일부터예요.",
+         "", "국민권익위원회, 청탁금지법 시행령"),
+    ]
+    faq = [("설 과일 선물 미리 사도 돼요?", "사과·배는 저온에 강해 0℃ 전후(김치냉장고 등)에 두면 비교적 오래 가요(농촌진흥청). 만감류는 받는 날짜를 맞춰 보내는 게 좋아요."),
+           ("설 지나면 과일 값이 내려가요?", "2026년엔 설이 지난 2주 동안 사과·배·한라봉·레드향·천혜향 도매가가 모두 설 전보다 낮았어요(가락시장 자료).")]
+    return dict(slug="seol-fruit-when-to-buy", title="설 선물 과일 언제 사야 쌀까 - 작년 설 앞뒤 시세로 본 답",
+                h1="설 선물 과일,<br>언제 사야 쌀까?", pub="2026-12-08",
+                lead=f"2026년 설 가락시장 시세로 보면 설 3주 전이 1~2주 전보다 쌌어요({', '.join(cheaper3)}). 2027년 설(2월 7일)이라면 1월 중순 주문이 무난해요.",
+                secs=secs, faq=faq, rel=[("설 선물 과일 고르기", "/p/seol-gift.html"), ("사과 시세", "/fruit/sagwa.html"), ("배 시세", "/fruit/bae.html"), ("레드향·천혜향·한라봉 차이", "/note/redhyang-cheonhyehyang-hallabong.html")])
+
+
+NOTE_FUNCS = [note_seol_when, note_mangam, note_gyul10]
+
+
+def note_page(n, now):
+    secs = "".join(sec(q, E(a) if "<" not in a else a, b, s) for q, a, b, s in n["secs"])
+    rel = "".join(f'<a class="chip2" style="margin:0 8px 8px 0" href="{E(u)}">{E(x)} ›</a>' for x, u in n["rel"])
+    mod = now.strftime("%Y-%m-%d")
+    body = f"""<section class="hero one"><div class="w"><div>
+<p class="crumb"><a href="/">{NAME}</a> › <a href="/note/">제철 노트</a> › {E(n["title"].split(" - ")[0])}</p>
+<div class="date">작성 {md(n["pub"])} · 수정 {md(mod)} · 가격·시세는 매일 갱신</div>
+<h1>{n["h1"]}</h1><p class="lead">{E(n["lead"])}</p></div></div></section><div style="height:28px"></div>
+{secs}
+<section class="band" style="padding-top:0"><div class="w"><h2>자주 묻는 질문</h2>{faq_html(n["faq"])}</div></section>
+<section class="band" style="padding-top:0"><div class="w"><h2>같이 보면 좋은 페이지</h2>{rel}</div></section>"""
+    url = f"{SITE}/note/{n['slug']}.html"
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": n["title"], "description": n["lead"], "datePublished": n["pub"], "dateModified": mod,
+           "author": {"@type": "Organization", "name": NAME, "url": SITE + "/"}, "publisher": {"@type": "Organization", "name": NAME}, "mainEntityOfPage": url, "inLanguage": "ko-KR"}
+    return shell(f"{n['title']} | {NAME}", n["lead"][:155], url, body, now, [art, faq_ld(n["faq"])])
+
+
+def notes_index(notes, now):
+    cards = "".join(f'<a class="sc" href="/note/{n["slug"]}.html" style="text-decoration:none;color:inherit"><h3>{E(n["title"].split(" - ")[0])}</h3><p>{E(n["lead"])}</p><p class="note">작성 {md(n["pub"])}</p></a>' for n in notes)
+    body = f"""<section class="hero one"><div class="w"><div><p class="crumb"><a href="/">{NAME}</a> › 제철 노트</p><h1>제철 노트</h1>
+<p class="lead">과일 살 때 궁금한 것을 질문 하나에 답 하나로 정리해요. 숫자는 가락시장·농촌진흥청 등 출처를 함께 적어요.</p></div></div></section>
+<section class="band"><div class="w"><div class="season">{cards}</div></div></section>"""
+    return shell(f"제철 노트 - 과일 고르기·가격 궁금증 정리 | {NAME}", "레드향 천혜향 한라봉 차이, 귤 10kg 몇 개, 설 선물 과일 언제 사야 싸나 등 과일 살 때 궁금한 것을 정리했어요.", f"{SITE}/note/", body, now)
+
+
 def static_pages(now):
     biz = CFG.get("business_name", "송강컴퍼니")
     mail = CFG.get("contact_email", "")
@@ -1378,6 +1517,11 @@ def main():
     for L in LANDINGS:
         w(os.path.join("p", L["slug"] + ".html"), landing_page(L, now)); urls.append(f'{SITE}/p/{L["slug"]}.html')
     w("fruits.html", fruits_index(now)); urls.append(SITE + "/fruits.html")
+    os.makedirs(os.path.join(DOCS, "note"), exist_ok=True)
+    notes = [f(now) for f in NOTE_FUNCS]
+    for n in notes:
+        w(os.path.join("note", n["slug"] + ".html"), note_page(n, now)); urls.append(f"{SITE}/note/{n['slug']}.html")
+    w(os.path.join("note", "index.html"), notes_index(notes, now)); urls.append(f"{SITE}/note/")
     for name, s in static_pages(now).items():
         w(name, s); urls.append(f"{SITE}/{name}")
     d = now.strftime("%Y-%m-%d")
@@ -1388,9 +1532,11 @@ def main():
     # 네이버 서치어드바이저용 RSS (주요 페이지, 매일 갱신)
     import email.utils
     pub = email.utils.format_datetime(now)
-    feed = [u for u in urls if "/fruit/" in u or "/p/" in u or u.endswith("/")]
+    feed = [u for u in urls if "/fruit/" in u or "/p/" in u or "/note/" in u or u.endswith("/")]
     def ttl(u):
         rel = u[len(SITE) + 1:] or "index.html"
+        if rel.endswith("/"):
+            rel += "index.html"
         try:
             t = open(os.path.join(DOCS, rel), encoding="utf-8").read()
         except Exception:
