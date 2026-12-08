@@ -87,6 +87,8 @@ def tasks(fruits, months, landings, today):
     for L in landings:
         if L.get("type") == "query":
             out.append((L["q"], L["fid"], L["label"], "q", [L.get("must", fruits[L["fid"]]["name"])], None, 0))
+        for q, label, mw in L.get("qs", []):  # 안내 페이지용 추가 검색어 (예: 타이벡 감귤)
+            out.append((q, L["fid"], label, "r", fruits[L["fid"]].get("must", [fruits[L["fid"]]["name"]]) + [mw], kg_of(q), 0))
     for fid, f in fruits.items():
         pr = 0 if fid in hot else 1
         must = f.get("must", [f["name"]])
@@ -104,6 +106,8 @@ def tasks(fruits, months, landings, today):
             top.update(r["q"] for r in f.get("regions", []) if r["name"] == L["name"])
         elif L.get("type") == "query":
             top.add(L["q"])
+        elif L.get("type") == "guide":
+            top.update(q for q, _, _ in L.get("qs", []))
         else:
             top.update(f'{f["kw"]} {w}' for w in f.get("weights", []))
     return [t[:6] + (-1 if t[0] in top else t[6],) for t in out]

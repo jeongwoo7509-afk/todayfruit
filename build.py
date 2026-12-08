@@ -435,14 +435,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}footer na
 .tp-qa dt{font-size:13px;font-weight:700;color:var(--or);padding-top:2px}.tp-qa dd{margin:0;font-size:14px}
 .tp-price{font-size:22px;font-weight:900}.dl{font-size:13px;font-weight:700;white-space:nowrap;color:var(--sub)}.dl.dn{color:var(--dn)}.dl.up{color:var(--up)}.wprice .dl{vertical-align:middle}.tp-qa dd span{color:var(--sub);font-size:13px}
 .tp .go{display:block;margin:12px 16px 16px;text-align:center;background:var(--or);color:#fff;border-radius:12px;padding:11px;font-weight:700;text-decoration:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}.chips span{font-size:13px;color:var(--sub);margin-right:4px}
+.tps2{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}.chips span{font-size:13px;color:var(--sub);margin-right:4px}
 .chip2{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none}
 .news .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px}.nh{font-size:30px;line-height:1.2;margin:6px 0 12px}.nh em{font-style:normal}
 .pk{display:flex;flex-direction:column}.pk .b{flex:1;display:flex;flex-direction:column}.pk .why{flex:1}
 .cpn,.wc .wsub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cpn{color:var(--sub);font-size:13px;min-height:2.9em;line-height:1.45;margin-top:2px}
 .wc{display:flex;flex-direction:column}.wc .wsub{flex:1;min-height:2.9em;line-height:1.45}.wc .go{margin-top:12px}
-@media(max-width:820px){.hero .w{grid-template-columns:1fr}.tps{grid-template-columns:1fr}.news .w{grid-template-columns:1fr}.picks{grid-template-columns:1fr}.movers{grid-template-columns:1fr}.seol{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.hero .w{grid-template-columns:1fr}.tps,.tps2{grid-template-columns:1fr}.news .w{grid-template-columns:1fr}.picks{grid-template-columns:1fr}.movers{grid-template-columns:1fr}.seol{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){header nav{display:none}table{font-size:13px}th,td{padding:8px 5px}.hide-s{display:none}}
 """
 
@@ -566,7 +566,7 @@ def home(now):
 <dt>얼마?</dt><dd><b class="tp-price">{won(int(cp["price"]))}</b> <span>kg당 {won(cp["per_kg"])}</span> {cp_delta(cp.get("q"))}</dd>
 <dt>어디서?</dt><dd>쿠팡 최저가 <span class="cpn" style="min-height:0">{E(cp["name"][:60])}</span></dd></dl>
 <a class="go" href="{E(cp["url"])}" target="_blank" rel="sponsored noopener">쿠팡에서 바로 보기</a></div>''')
-    chips = "".join(f'<a class="chip2" href="/p/{x["slug"]}.html">{E(x["title"].replace(" 가격 최저가", "").replace(" 가격 5kg·10kg 최저가", "").replace(" 언제? 지금 사도 될까", ""))}</a>' for x in LANDINGS)
+    chips = "".join(f'<a class="chip2" href="/p/{x["slug"]}.html">{E(x["title"].replace(" 가격 최저가", "").replace(" 가격 5kg·10kg 최저가", "").replace(" 언제? 지금 사도 될까", "").replace(" 차이 - 지금 뭘 사야 할까", ""))}</a>' for x in LANDINGS)
     top_html = f'''<section class="hero top"><div class="w"><div>
 <div class="date">{date_short} 시세 기준 · 매일 오전 6시 갱신</div>
 <h1>오늘 뭐 살까?<br><em style="color:var(--or)">지금 사기 좋은 과일 {len(picks)}</em></h1>
@@ -771,7 +771,7 @@ def fruit_page(fid, now):
 <p class="crumb"><a href="/">{NAME}</a> › <a href="/fruits.html">과일별 시세</a> › {E(nm)}</p>
 <div class="date">{today} 업데이트 · 매일 오전 6시 갱신</div>
 <h1>{E(kw)} {E(ws[0]) if ws else ""} 가격{f", {E(ws[1])} 최저가" if len(ws) > 1 else ""}<br><em style="color:var(--or)">{today} 오늘 시세</em></h1>
-<p class="lead">{E(lead)}</p></div></div></section>
+<p class="lead">{E(lead)}</p>{"".join(f'<a class="chip2" style="margin-right:8px" href="/p/{x["slug"]}.html">{E(x["title"].split(" - ")[0])} ›</a>' for x in LANDINGS if x["fid"] == fid)}</div></div></section>
 <section class="band"><div class="w"><h2>중량별 {E(kw)} 쿠팡 최저가</h2><p class="h2s">{E(kw)} {E(wtxt)} · kg당 값이 싼 상품 기준 · 매일 갱신</p>{weight_cards(fid)}</div></section>
 <section class="band" style="padding-top:0"><div class="w"><h2>{E(nm)} 지금 사도 돼?</h2><p class="h2s">가락시장 도매가 흐름으로 판단해요{f" · 2주 변화 {abs(a['chg']):g}% {'내림' if a['chg'] < 0 else '오름'}" if a["chg"] else ""}</p>
 {vbox}</div></section>
@@ -787,7 +787,93 @@ def fruit_page(fid, now):
     return shell(title, descr, f"{SITE}/fruit/{fid}.html", body, now, [faq_ld(qa)])
 
 
+GYUL_KINDS = [  # 출처: 농촌진흥청(감귤연구소·농사로) 자료. 시기는 날씨에 따라 조금씩 달라짐
+    {"n": "극조생 귤", "m": [10, 11], "fid": "gyul", "t": "가장 먼저 나오는 귤. 껍질에 초록빛이 남은 것도 있고 새콤한 편"},
+    {"n": "조생 귤 (노지)", "m": [11, 12, 1, 2, 3], "fid": "gyul", "q": "귤 10kg", "t": "겨울 귤의 주력. 11월 중순부터 본격 출하, 새콤달콤 균형"},
+    {"n": "타이벡 감귤", "m": [11, 12, 1], "fid": "gyul", "q": "타이벡 감귤 5kg", "t": "품종이 아니라 재배 방식. 일반 귤보다 당도가 3브릭스 이상 높았다는 연구 결과가 있어요"},
+    {"n": "하우스 귤", "m": [5, 6, 7, 8, 9], "fid": "gyul", "t": "비닐하우스에서 키워 여름에 나오는 귤. 겨울엔 거의 없어요"},
+    {"n": "황금향", "m": [11, 12], "fid": None, "t": "만감류 중 일찍 나오는 편. 과즙이 많아요"},
+    {"n": "레드향", "m": [12, 1, 2], "fid": "redhyang", "t": "껍질이 붉고 얇으며 아주 단 편. 출하 중심은 1~2월, 12월엔 이른 물량이 나와요"},
+    {"n": "한라봉", "m": [1, 2, 3], "fid": "hallabong", "t": "꼭지가 볼록 튀어나온 만감류. 1~3월이 출하 중심"},
+    {"n": "천혜향", "m": [2, 3], "fid": "cheonhyehyang", "t": "향이 진하고 껍질이 얇은 만감류. 2~3월이 출하 중심"},
+]
+
+
+def guide_gyul(L, now):
+    m = now.month; today = f"{m}월 {now.day}일"
+    a = info("gyul")
+    on = [k for k in GYUL_KINDS if m in k["m"]]
+    main = next((k for k in on if k["n"].startswith("조생")), on[0] if on else GYUL_KINDS[1])
+    sweet = next((k for k in on if k["n"].startswith("타이벡")), None)
+    b10 = (qrows(wq("gyul", "10kg")) or [None])[0]
+    tb = (qrows("타이벡 감귤 5kg") or [None])[0]
+
+    def buy(title, sub, r, q):
+        if r:
+            return (f'<div class="tp"><div class="tp-top" style="background:color-mix(in srgb,#F28C28 16%,var(--bg))">{fruit_svg("#F28C28", 56)}'
+                    f'<div><div class="tp-what">{E(title)}</div><span style="font-size:13px;color:var(--sub)">{E(sub)}</span></div></div>'
+                    f'<dl class="tp-qa"><dt>얼마?</dt><dd><b class="tp-price">{won(int(r["price"]))}</b> <span>kg당 {won(r["per_kg"])}</span> {cp_delta(q)}</dd>'
+                    f'<dt>어디서?</dt><dd>쿠팡 최저가 <span class="cpn" style="min-height:0">{E(r["name"][:60])}</span></dd></dl>'
+                    f'<a class="go" href="{E(r["url"])}" target="_blank" rel="sponsored noopener">쿠팡에서 바로 보기</a></div>')
+        return (f'<div class="tp"><div class="tp-top" style="background:color-mix(in srgb,#F28C28 16%,var(--bg))">{fruit_svg("#F28C28", 56)}'
+                f'<div><div class="tp-what">{E(title)}</div><span style="font-size:13px;color:var(--sub)">{E(sub)}</span></div></div>'
+                f'<p style="padding:14px 16px;margin:0;color:var(--sub);font-size:14px">쿠팡 가격을 모으는 중이에요. 내일 아침에 채워져요.</p></div>')
+    cards = buy("조생 귤 10kg", "지금 제일 많이 나오는 기본 귤", b10, wq("gyul", "10kg"))
+    if sweet:
+        cards += buy("타이벡 감귤 5kg", "더 단 걸 원하면 (조금 더 비쌈)", tb, "타이벡 감귤 5kg")
+    head = f"{m}월엔 <em style=\"color:var(--or)\">{E(main['n'].split(' ')[0])} 귤</em>을 사세요"
+    lead = (f"지금은 {main['n']}이 가장 많이 나오는 때예요." + (" 더 달게 먹고 싶으면 같은 시기에 나오는 타이벡 감귤을 고르세요." if sweet else "")
+            + (f" 가락시장 귤 도매가는 2주 새 {abs(round(a['chg']))}% {'내렸어요' if a['chg'] < 0 else '올랐어요'}." if a.get("fresh") and a.get("chg") else ""))
+
+    # 달력표
+    th = "".join(f'<th style="text-align:center;padding:6px 2px">{x}</th>' for x in range(1, 13))
+    rows = ""
+    for k in GYUL_KINDS:
+        cells = "".join(f'<td style="padding:6px 2px;text-align:center"><span style="display:block;height:14px;border-radius:4px;background:{"var(--or)" if x in k["m"] else "var(--line)"};{"outline:2px solid var(--ink);" if x == m and x in k["m"] else ""}"></span></td>' for x in range(1, 13))
+        nm = f'<a href="/fruit/{k["fid"]}.html" style="color:var(--ink)">{E(k["n"])}</a>' if k["fid"] and k["fid"] != "gyul" else E(k["n"])
+        rows += f'<tr><td class="f" style="padding:6px 8px">{nm}</td>{cells}</tr>'
+    cal = f'<div class="scroll"><table><thead><tr><th>종류</th>{th}</tr></thead><tbody>{rows}</tbody></table></div>'
+
+    # 비교 카드 (지금 가격은 데이터로)
+    cmp = ""
+    for k in GYUL_KINDS:
+        now_on = m in k["m"]
+        price = ""
+        if k.get("q"):
+            r = (qrows(k["q"]) or [None])[0]
+            price = f'쿠팡 kg당 {won(r["per_kg"])}' if r else ""
+        elif k["fid"] and now_on:
+            cp = cp_best(k["fid"])
+            price = f'쿠팡 kg당 {won(cp["per_kg"])}' if cp else ""
+        cmp += (f'<div class="sc" style="{"border-color:var(--or)" if now_on else "opacity:.75"}"><h3>{E(k["n"])} '
+                f'<span class="tag {"t-buy" if now_on else "t-mid"}" style="font-size:12px">{"지금 나옴" if now_on else "제철 아님"}</span></h3>'
+                f'<p>{E(k["t"])}</p><p style="margin-top:6px">{", ".join(f"{x}월" for x in k["m"])}</p>'
+                + (f'<div class="pr">{price}</div>' if price else "") + '</div>')
+
+    qa = [("타이벡 감귤은 품종이에요?", "아니에요. 땅에 '타이벡'이라는 흰 피복 자재를 깔아 키운 재배 방식이에요. 농촌진흥청 감귤연구소 자료에서는 일반 감귤보다 당도가 3브릭스 이상 높게 나왔어요. 다만 모든 타이벡 감귤이 똑같이 단 건 아니에요."),
+          ("극조생과 조생은 뭐가 달라요?", "수확 시기 차이예요. 극조생은 10월부터, 조생은 11월 중순부터 본격적으로 나와요. 극조생은 초록빛이 남아 새콤한 편이고, 조생이 겨울 귤의 주력이에요."),
+          ("하우스 귤은 언제 나와요?", "비닐하우스에서 키워 주로 여름(5~9월)에 나와요. 겨울에 사는 귤은 대부분 노지 귤이에요."),
+          ("한라봉·천혜향은 지금 사도 돼요?", "농촌진흥청 자료 기준으로 한라봉은 1~3월, 천혜향은 2~3월이 출하 중심이에요. 지금 나오는 건 이른 물량이라 값이 비싸거나 신맛이 남아 있을 수 있어요."),
+          (f"귤 10kg은 지금 얼마예요?", f"{today} 쿠팡 기준 최저 {won(int(b10['price']))}(kg당 {won(b10['per_kg'])})이에요." if b10 else "쿠팡 가격을 모으는 중이에요.")]
+    body = f"""<section class="hero top"><div class="w"><div>
+<p class="crumb"><a href="/">{NAME}</a> › <a href="/fruit/gyul.html">귤 시세</a> › 귤 종류</p>
+<div class="date">{today} 업데이트 · 귤 종류 한눈에 보기</div>
+<h1>{head}</h1><p class="lead">{E(lead)}</p>
+<div class="tps tps2" style="max-width:{760 if sweet else 380}px">{cards}</div></div></div></section>
+<section class="band"><div class="w"><h2>귤 종류별 나오는 달</h2><p class="h2s">주황색이 나오는 달 · 테두리가 이번 달</p>{cal}
+<p class="note">자료: 농촌진흥청(감귤연구소·농사로). 날씨에 따라 출하 시기가 조금씩 달라질 수 있어요.</p></div></section>
+<section class="band" style="padding-top:0"><div class="w"><h2>종류별 특징과 지금 가격</h2><p class="h2s">지금 나오는 종류는 주황 테두리 · 가격은 쿠팡 kg당 최저가(매일 갱신)</p><div class="season">{cmp}</div></div></section>
+<section class="band" style="padding-top:0"><div class="w"><div class="box"><h2>귤 고르는 법</h2><ol>{"".join(f"<li>{E(t)}</li>" for t in FRUITS["gyul"].get("tips", []))}</ol>
+<p class="note"><a href="/fruit/gyul.html">귤 시세·보관법 전체 보기 ›</a></p></div></div></section>
+<section class="band" style="padding-top:0"><div class="w"><h2>자주 묻는 질문</h2>{faq_html(qa)}</div></section>"""
+    title = f"귤 종류 차이 - {m}월엔 어떤 귤? 극조생·조생·타이벡·하우스 | {NAME}"
+    descr = f"{m}월에 사야 할 귤은? 극조생·조생·타이벡·하우스 귤과 레드향·한라봉·천혜향이 나오는 달, 맛 차이, 오늘 쿠팡 kg당 최저가까지 한눈에."
+    return shell(title, descr, f"{SITE}/p/{L['slug']}.html", body, now, [faq_ld(qa)])
+
+
 def landing_page(L, now):
+    if L.get("type") == "guide":
+        return guide_gyul(L, now)
     fid = L["fid"]; a = info(fid); f = a["f"]; kw = f["kw"]; nm = a["name"]
     today = f"{now.month}월 {now.day}일"
     t, tc, td, vbox = verdict_box(a, now)
