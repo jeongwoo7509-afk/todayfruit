@@ -138,6 +138,7 @@ def kg_of(name):
     allw = _kgs(name)
     return allw.pop() if len(allw) == 1 else None
 
+PROC = re.compile(r"냉동|잼|주스|원액|퓨레|퓌레|건조|말린|말랭이|갈아만든|갈아 만든|분말|가루|시럽|동결|통조림|젤리|스무디|요거트|빙수|디저트|케이크|음료|착즙|과즙")  # 생과가 아닌 가공품
 UGLY = re.compile(r"못난이|파지|가정용|B급|b급|비품|흠과|소과|꼬마|못생긴|상처|혼합과|랜덤")
 
 
@@ -154,6 +155,8 @@ def clean(rows, fid, ugly=False):
     out, seen = [], set()
     for r in rows:
         if not r.get("url") or r["name"] in seen:
+            continue
+        if PROC.search(r["name"]):
             continue
         is_ugly = bool(UGLY.search(r["name"]))
         if is_ugly != ugly:
@@ -870,10 +873,83 @@ def guide_gyul(L, now):
     descr = f"{m}월에 사야 할 귤은? 극조생·조생·타이벡·하우스 귤과 레드향·한라봉·천혜향이 나오는 달, 맛 차이, 오늘 쿠팡 kg당 최저가까지 한눈에."
     return shell(title, descr, f"{SITE}/p/{L['slug']}.html", body, now, [faq_ld(qa)])
 
+TTALGI_KINDS = [  # 출처: 농촌진흥청(농사로·월간 웹진), 한국농촌경제연구원. 점유율은 재배면적 기준
+    {"n": "설향", "q": "설향 딸기", "share": "약 82~85%", "feel": "부드러움", "taste": "새콤달콤, 과즙 많음", "size": "보통(한 알 20g 안팎)",
+     "t": "2005년 충남농업기술원이 만든 국산 대표 품종. 마트·쿠팡 딸기 대부분이 설향이에요"},
+    {"n": "금실", "q": "금실 딸기", "share": "약 4~8%", "feel": "단단함", "taste": "진한 단맛",
+     "size": "보통", "t": "과육이 단단해 잘 안 무르고 단맛이 진한 편. 수출을 가장 많이 하는 품종이에요"},
+    {"n": "킹스베리", "q": "킹스베리 딸기", "share": "약 1%", "feel": "부드러움", "taste": "달콤, 향 좋음",
+     "size": "아주 큼(한 알 40g 안팎)", "t": "설향보다 2배쯤 큰 대과 품종. 선물용으로 많이 찾고 값이 비싼 편"},
+    {"n": "죽향", "q": "죽향 딸기", "share": "약 3%", "feel": "단단한 편", "taste": "당도 높은 편",
+     "size": "보통", "t": "담양에서 만든 품종. 주요 품종 중 당도가 높기로 알려져 있어요"},
+    {"n": "장희", "q": "장희 딸기", "share": "약 2%", "feel": "아주 부드러움", "taste": "달고 산미 적음",
+     "size": "길쭉한 모양", "t": "일본 품종(아키히메). 수분이 많고 물러서 빨리 먹어야 해요"},
+]
+
+
+def guide_ttalgi(L, now):
+    m = now.month; today = f"{m}월 {now.day}일"
+    a = info("ttalgi")
+    season = m in (12, 1, 2, 3, 4, 5)
+    C = "#E5484D"
+    pr = {k["n"]: (qrows(k["q"]) or [None])[0] for k in TTALGI_KINDS}
+
+    def buy(k, sub):
+        r = pr.get(k["n"])
+        top = (f'<div class="tp"><div class="tp-top" style="background:color-mix(in srgb,{C} 14%,var(--bg))">{fruit_svg(C, 56)}'
+               f'<div><div class="tp-what">{E(k["n"])} 딸기</div><span style="font-size:13px;color:var(--sub)">{E(sub)}</span></div></div>')
+        if r:
+            return (top + f'<dl class="tp-qa"><dt>왜?</dt><dd>{E(k["feel"])} · {E(k["taste"])}</dd>'
+                    f'<dt>얼마?</dt><dd><b class="tp-price">{won(int(r["price"]))}</b> <span>kg당 {won(r["per_kg"])}</span> {cp_delta(k["q"])}</dd>'
+                    f'<dt>어디서?</dt><dd>쿠팡 최저가 <span class="cpn" style="min-height:0">{E(r["name"][:60])}</span></dd></dl>'
+                    f'<a class="go" href="{E(r["url"])}" target="_blank" rel="sponsored noopener">쿠팡에서 바로 보기</a></div>')
+        return (top + f'<dl class="tp-qa"><dt>왜?</dt><dd>{E(k["feel"])} · {E(k["taste"])}</dd></dl>'
+                f'<p style="padding:0 16px 14px;margin:0;color:var(--sub);font-size:14px">쿠팡 가격을 모으는 중이에요. 내일 아침에 채워져요.</p></div>')
+    K = {k["n"]: k for k in TTALGI_KINDS}
+    cards = buy(K["설향"], "처음이면 이거 · 가장 흔하고 무난") + buy(K["금실"], "단단하고 진하게 단 걸 원하면") + buy(K["킹스베리"], "선물용 · 크고 화려하게")
+    if season:
+        head = '딸기는 <em style="color:#E5484D">설향</em>이 무난해요'
+        lead = "국내 딸기밭 10곳 중 8곳 이상이 설향이라 마트 딸기는 대부분 설향이에요. 단단하고 진한 단맛을 원하면 금실, 선물이면 알이 큰 킹스베리를 고르세요."
+    else:
+        head = '지금은 <em style="color:#E5484D">딸기 철이 아니에요</em>'
+        lead = "국산 생딸기는 겨울 하우스 딸기라 12월부터 5월까지 나와요. 품종별 맛 차이는 아래에서 미리 보세요."
+    if a.get("fresh") and a.get("chg"):
+        lead += f" 가락시장 딸기 도매가는 2주 새 {abs(round(a['chg']))}% {'내렸어요' if a['chg'] < 0 else '올랐어요'}."
+
+    th = "".join(f"<th>{x}</th>" for x in ("품종", "식감", "맛", "크기", "재배 비중", "쿠팡 kg당"))
+    rows = ""
+    for k in TTALGI_KINDS:
+        r = pr.get(k["n"])
+        rows += (f'<tr><td class="f">{E(k["n"])}</td><td>{E(k["feel"])}</td><td>{E(k["taste"])}</td><td>{E(k["size"])}</td>'
+                 f'<td>{E(k["share"])}</td><td>{won(r["per_kg"]) if r else "-"}</td></tr>')
+    table = f'<div class="scroll"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>'
+    cmp = "".join(f'<div class="sc"><h3>{E(k["n"])}</h3><p>{E(k["t"])}</p>'
+                  + (f'<div class="pr">쿠팡 kg당 {won(pr[k["n"]]["per_kg"])}</div>' if pr.get(k["n"]) else "") + "</div>" for k in TTALGI_KINDS)
+    s = pr.get("설향")
+    qa = [("설향·금실·킹스베리 중 뭐가 제일 달아요?", "품종보다 수확 시기와 숙성 정도에 따라 더 크게 달라져요. 일반적으로 금실과 죽향은 단맛이 진한 편, 설향은 새콤달콤, 킹스베리는 부드럽고 향이 좋은 편으로 알려져 있어요."),
+          ("마트 딸기는 대부분 무슨 품종이에요?", "설향이에요. 국내 딸기 재배면적의 80% 이상이 설향이에요(농촌진흥청·한국농촌경제연구원 자료)."),
+          ("딸기 제철은 언제예요?", "국산 생딸기는 대부분 겨울 하우스 딸기라 12월부터 5월까지 나와요. 한겨울~이른 봄에 맛이 좋다는 평이 많아요."),
+          ("킹스베리는 왜 비싸요?", "알이 설향의 2배쯤(한 알 40g 안팎)으로 크고 재배 물량이 적어서예요. 주로 선물용으로 팔려요."),
+          ("딸기 1kg은 지금 얼마예요?", f"{today} 쿠팡 기준 설향 딸기 최저 {won(int(s['price']))}(kg당 {won(s['per_kg'])})이에요." if s else "쿠팡 가격을 모으는 중이에요.")]
+    body = f"""<section class="hero top"><div class="w"><div>
+<p class="crumb"><a href="/">{NAME}</a> › <a href="/fruit/ttalgi.html">딸기 시세</a> › 딸기 품종</p>
+<div class="date">{today} 업데이트 · 딸기 품종 한눈에 보기</div>
+<h1>{head}</h1><p class="lead">{E(lead)}</p>
+<div class="tps" style="max-width:1100px">{cards}</div></div></div></section>
+<section class="band"><div class="w"><h2>딸기 품종 비교표</h2><p class="h2s">식감·맛·크기와 오늘 쿠팡 kg당 최저가(매일 갱신)</p>{table}
+<p class="note">자료: 농촌진흥청(농사로·월간 웹진), 한국농촌경제연구원. 재배 비중은 조사 연도에 따라 달라요. 맛은 일반적인 평가이고, 같은 품종도 농가·시기에 따라 달라요.</p></div></section>
+<section class="band" style="padding-top:0"><div class="w"><h2>품종별 한 줄 정리</h2><div class="season">{cmp}</div></div></section>
+<section class="band" style="padding-top:0"><div class="w"><div class="box"><h2>딸기 고르는 법</h2><ol>{"".join(f"<li>{E(t)}</li>" for t in FRUITS["ttalgi"].get("tips", []))}</ol>
+<p class="note"><a href="/fruit/ttalgi.html">딸기 시세·보관법 전체 보기 ›</a></p></div></div></section>
+<section class="band" style="padding-top:0"><div class="w"><h2>자주 묻는 질문</h2>{faq_html(qa)}</div></section>"""
+    title = f"딸기 품종 차이 - 설향·금실·킹스베리·죽향·장희 뭐가 맛있을까 | {NAME}"
+    descr = "딸기 품종별 맛·식감·크기 차이와 오늘 쿠팡 kg당 최저가. 처음이면 설향, 단맛 진하게는 금실, 선물은 킹스베리."
+    return shell(title, descr, f"{SITE}/p/{L['slug']}.html", body, now, [faq_ld(qa)])
+
 
 def landing_page(L, now):
     if L.get("type") == "guide":
-        return guide_gyul(L, now)
+        return guide_ttalgi(L, now) if L["fid"] == "ttalgi" else guide_gyul(L, now)
     fid = L["fid"]; a = info(fid); f = a["f"]; kw = f["kw"]; nm = a["name"]
     today = f"{now.month}월 {now.day}일"
     t, tc, td, vbox = verdict_box(a, now)
