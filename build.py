@@ -890,7 +890,7 @@ def fruit_page_geo(fid, now):
     lead = f"{t}. {td}" + (f" 오늘 쿠팡 최저가는 " + ", ".join(parts) + "이에요." if parts else "")
 
     # 1) 지금 사도 돼요?
-    s_buy = sec(f"{nm} 지금 사도 돼요?", f"<b>{E(t)}.</b> {E(td)}", vbox.replace('class="box"', 'class="box" style="margin-top:12px"', 1),
+    s_buy = sec(f"{nm} 지금 사도 돼요?", f'<span class="tag {tc}" style="font-size:15px;margin-right:6px">{E(t)}</span> {E(td)}', "",
                 "한국농수산식품유통공사 가락시장 정산정보, " + E(asof))
     # 2) 얼마예요?
     cheap = min((b for _, b in best_w if b), key=lambda b: b["per_kg"], default=None)
@@ -904,11 +904,11 @@ def fruit_page_geo(fid, now):
         sx = a["s"]; i = len(sx) - 1
         while i > 0 and (_d(sx[i][0]) - _d(sx[i - 1][0])).days <= 20:
             i -= 1
-        if i > 0 and (now.date() - _d(sx[i][0])).days <= 90:
+        if i > 0 and len(sx) - i >= 5 and (now.date() - _d(sx[i][0])).days <= 90:
             first_txt = f" 가락시장에서 이번 철 첫 거래는 {md(sx[i][0])}이었어요."
     s_season = sec(f"{nm} 제철은 언제예요?",
-                   E(g["season"]) + E(first_txt) + (" " + E(trend) if trend else ""),
-                   "", E(g.get("season_src", "농촌진흥청")))
+                   E(g.get("season") or (f"{nm} 제철은 {season_txt}이에요." if ss else "")) + E(first_txt) + (" " + E(trend) if trend else ""),
+                   "", E(g.get("season_src", "오늘제철 월별 제철 달력, 한국농수산식품유통공사 가락시장 정산정보")))
     # 4) 고르는 법
     s_pick = sec(f"맛있는 {nm}{josa(nm, '은', '는')} 어떻게 골라요?", E(g["pick"][0]),
                  f'<ol>{"".join(f"<li>{E(x)}</li>" for x in g["pick"][1:])}</ol>', E(g.get("pick_src", "")))
