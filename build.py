@@ -507,7 +507,11 @@ DISCLOSURE = "이 사이트의 일부 링크는 쿠팡 파트너스 활동의 �
 
 _ga = (CFG.get("ga_id") or "").strip()
 GA = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={_ga}"></script>'
-      f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{_ga}');</script>") if _ga.startswith(("G-", "GT-", "GTM-")) else ""
+      f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{_ga}');"
+      # 쿠팡 버튼 클릭 기록 (주요 이벤트용): 어느 페이지에서 어떤 상품을 눌렀는지
+      "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*=\"coupang.com\"]');if(!a)return;"
+      "var c=a.closest('.tp,.wc,.prod,li,tr,.box,section');var t=(c&&c.innerText||a.innerText||'').replace(/\\s+/g,' ').slice(0,80);"
+      "gtag('event','coupang_click',{page_path:location.pathname,link_text:t,transport_type:'beacon'});},true);</script>") if _ga.startswith(("G-", "GT-", "GTM-")) else ""
 
 
 def base_ld(title, descr, canon, body, now):
