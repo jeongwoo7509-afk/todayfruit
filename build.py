@@ -584,7 +584,7 @@ def home(now):
     inseason = [a for a in act if m in seasons(a["k"])]
     pool = inseason or act
     hero = max(pool, key=lambda a: abs(a["chg"])) if pool else None
-    date_txt = f"{md(LAST)} 가락시장 경매 기준 · 매일 오전 6시 갱신" if LAST else "매일 오전 6시 갱신"
+    date_txt = f"{md(LAST)} 가락시장 경매 기준 · 매일 아침 갱신" if LAST else "매일 아침 갱신"
 
     if hero:
         dn = hero["chg"] < 0; col = "dn" if dn else "up"
@@ -652,7 +652,7 @@ def home(now):
 <a class="go" href="{E(cp["url"])}" target="_blank" rel="sponsored noopener">쿠팡에서 바로 보기</a></div>''')
     chips = "".join(f'<a class="chip2" href="/p/{x["slug"]}.html">{E(x["title"].replace(" 가격 최저가", "").replace(" 가격 5kg·10kg 최저가", "").replace(" 언제? 지금 사도 될까", "").replace(" 차이 - 지금 뭘 사야 할까", ""))}</a>' for x in LANDINGS)
     top_html = f'''<section class="hero top"><div class="w"><div>
-<div class="date">{stamp(now)} · 매일 오전 6시 갱신</div>
+<div class="date">{stamp(now)} · 매일 아침 갱신</div>
 <h1>오늘 뭐 살까?<br><em style="color:var(--or)">지금 사기 좋은 과일 {len(picks)}</em></h1>
 <p class="lead">제철이면서 값이 내려가는 과일을 골라, 쿠팡에서 제일 싼 상품까지 찾아 놨어요.</p>
 <div class="tps">{"".join(cards)}</div>
@@ -683,7 +683,7 @@ def home(now):
     if ups:
         a = ups[0]
         qa.append((f"{a['name']} 값이 오르고 있나요?", f"네, {a['ps']} kg당 도매가가 약 {a['chg']:g}% 올랐어요. 급하지 않으면 1~2주 지켜보는 것도 방법이에요."))
-    qa.append(("시세는 어디서 가져오나요?", "한국농수산식품유통공사가 공공데이터포털로 공개하는 가락시장 정산 자료를 매일 오전 6시에 받아와요. 쿠팡 가격은 쿠팡 파트너스로 매일 받아와요."))
+    qa.append(("시세는 어디서 가져오나요?", "한국농수산식품유통공사가 공공데이터포털로 공개하는 가락시장 정산 자료를 매일 아침 받아와요. 쿠팡 가격은 쿠팡 파트너스로 매일 받아와요."))
 
     body = f"""{top_html}{hero_html}
 <section class="band" style="padding-top:0"><div class="w"><h2>이번 주 많이 움직인 과일</h2><p class="h2s">kg당 도매가, 대부분 2주 전과 비교 (출하 초기 과일은 첫 거래일과 비교)</p>
@@ -1626,7 +1626,7 @@ def static_pages(now):
     wrap = lambda h, inner: f'<section class="hero one"><div class="w"><div><h1>{h}</h1></div></div></section><section class="band"><div class="w txt">{inner}</div></section>'
     about = wrap(f"{NAME} 소개", f"""<p>{NAME}은 매일 아침 과일 발주를 넣는 온라인 과일 셀러가 운영하는 사이트예요. "지금 무슨 과일을 사야 맛있고 쌀까?"에 답하려고 만들었어요. 매일 아침 과일 도매 시세를 정리하고, 과일마다 제철·고르는 법·보관법을 모았어요.</p>
 <h2>어떤 자료를 쓰나요?</h2><p>시세는 가락시장 정산 자료, 영양 성분은 식품의약품안전처 식품영양성분 데이터베이스, 제철·고르는 법·보관법은 농촌진흥청 등 공공기관 자료를 쓰고 페이지마다 출처를 적어요. 출처를 확인하지 못한 내용은 넣지 않아요.</p>
-<h2>가격 정보는 어디서 오나요?</h2><p>한국농수산식품유통공사가 공공데이터포털로 공개하는 공영도매시장(서울 가락시장) 정산 자료를 매일 오전 6시에 받아 kg당 값으로 정리해요. 도매가라서 소비자 판매가와 다르며, "오르는 중인지, 내리는 중인지" 흐름을 보는 참고용이에요.</p>
+<h2>가격 정보는 어디서 오나요?</h2><p>한국농수산식품유통공사가 공공데이터포털로 공개하는 공영도매시장(서울 가락시장) 정산 자료를 매일 아침 받아 kg당 값으로 정리해요. 도매가라서 소비자 판매가와 다르며, "오르는 중인지, 내리는 중인지" 흐름을 보는 참고용이에요.</p>
 <h2>쿠팡 링크에 대해</h2><p>{DISCLOSURE} 상품 가격은 받아 온 시점의 값이라 실제 가격과 다를 수 있어요.</p>
 <h2>운영</h2><p>운영: {E(biz)}<br>문의: {mh}</p>""")
     privacy = wrap("개인정보처리방침", f"""<p>시행일: 2026년 12월 7일</p><p>{E(biz)}(이하 "운영자")는 {NAME}(todayfruit.kr) 이용자의 개인정보를 소중히 다루며, 「개인정보 보호법」 등 관련 법령을 지킵니다.</p>
