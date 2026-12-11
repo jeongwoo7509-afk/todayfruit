@@ -1,6 +1,6 @@
 """매일 가락시장 도매 정산가를 받아 data/history.json에 쌓는다.
 키는 환경변수 DATA_GO_KR_KEY (공공데이터포털 일반 인증키)."""
-import os, json, time, datetime, urllib.request, urllib.parse
+import os, json, time, datetime, traceback, urllib.request, urllib.parse
 
 RAW = os.environ["DATA_GO_KR_KEY"]
 # 일반 인증키(Encoding/Decoding) 두 개가 같이 들어간 경우가 있어 조각마다 후보로 둔다
@@ -58,7 +58,9 @@ def fetch_day(day):
     agg = {}
     for p in range(1, 40):
         j = call(day, p)
-        it = (((j.get("response") or {}).get("body") or {}).get("items") or {}).get("item") or []
+        body = ((j.get("response") or {}) if isinstance(j, dict) else {}).get("body") or {}
+        items = body.get("items") if isinstance(body, dict) else None
+        it = items if isinstance(items, list) else ((items or {}).get("item") if isinstance(items, dict) else None) or []
         if isinstance(it, dict):
             it = [it]
         for x in it:
@@ -88,8 +90,9 @@ def main():
             hist["_empty"].remove(d)
         try:
             v = fetch_day(d)
-        except RuntimeError as e:
-            print(e); ERRS.append(str(e)); continue
+        except Exception as e:
+            m = (d + " " + type(e).__name__ + " " + str(e)).replace(KEY, "***").replace(KQ, "***")[:200]
+            print(m); ERRS.append(m); continue
         if v:
             hist[d] = v
         print(d, len(v)); LOG.append(f"{d} {len(v)}")
@@ -105,8 +108,9 @@ def main():
             continue
         try:
             v = fetch_day(d)
-        except RuntimeError as e:
-            print(e); ERRS.append(str(e)); fails += 1
+        except Exception as e:
+            m = (d + " " + type(e).__name__ + " " + str(e)).replace(KEY, "***").replace(KQ, "***")[:200]
+            print(m); ERRS.append(m); fails += 1
             if fails >= 3:
                 break
             continue
@@ -129,8 +133,18 @@ def main():
         json.dump(old, open(CATS, "w", encoding="utf-8"), ensure_ascii=False, sort_keys=True, indent=0)
 
 
+def write_crash(e):
+    m = (traceback.format_exc()[-600:]).replace(KEY, "***").replace(KQ, "***") if KEY else str(e)
+    json.dump({"run": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "crash": m, "log": LOG, "errors": ERRS[:20], "key": KEYINFO},
+              open(os.path.join(HERE, "data", "collect_status.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:
+        print("수집 중단", type(e).__name__)
+        write_crash(e)
     try:  # 영양성분 원본(한 달에 한 번) - 실패해도 시세 수집엔 영향 없음
         import nutrition
         nutrition.run(KQ)
