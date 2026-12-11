@@ -64,11 +64,11 @@ def fetch_day(day):
         if isinstance(it, dict):
             it = [it]
         for x in it:
-            m = x.get("gds_mclsf_nm", "")
+            m = x.get("gds_mclsf_nm") or ""
             SEEN[m] = SEEN.get(m, 0) + 1
             if m not in WANT:
                 continue
-            k = m + "/" + x.get("gds_sclsf_nm", "")
+            k = m + "/" + (x.get("gds_sclsf_nm") or "")
             try:
                 q = float(x.get("unit_tot_qty") or 0); t = float(x.get("totprc") or 0)
             except ValueError:
