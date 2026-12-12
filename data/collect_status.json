@@ -1,10 +1,11 @@
 {
- "run": "2026-12-11 19:48",
+ "run": "2026-12-12 19:54",
  "log": [
+  "2026-12-11 55",
   "2026-12-06 0"
  ],
  "errors": [],
- "categories_seen": 0,
+ "categories_seen": 120,
  "key": {
   "pieces": 1,
   "cands": 1,
