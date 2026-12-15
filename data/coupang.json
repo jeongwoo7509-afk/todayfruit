@@ -245,36 +245,27 @@
 "tomato": [],
 "_q": {
 "못난이 사과": {
-"ts": "2026-12-14",
+"ts": "2026-12-16",
 "fid": "sagwa",
 "label": "못난이 사과",
 "kind": "q",
 "rows": [
 {
-"name": "[100박스한정수량] 딱7일한정특가 당일수확 꿀당도 못난이사과, 1박스, 10kg",
+"name": "경북사과 못난이 사과 계절주스용 대용량 [부사 아오리 빨간사과], 1개, 10kg",
+"price": 15900,
+"kg": 10.0,
+"per_kg": 1590,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9409538893&itemId=27957361089&vendorItemId=94173582554&traceid=V0-153-51ff6e01e091ae9e&clickBeacon=2ad04e70-f89b-11f1-9ae4-9313623e2072%7E3&requestid=20261216002114636007213132&token=31850C%7CMIXED&pt=1&slot=2",
+"img": "https://ads-partners.coupang.com/image1/79R6XfzZALwqfNL6706MFvKcNp-DjJoyp4WlcdraABvpBLdNoiRTmzvoutnCQ12CYfP2HD-fJ8wwWF1BjwKqUp13G1SnxGoVb1w8wwhtxpNdzIHgxGHa9-Sig0ALiY_Cdc6yOaenVBb9mcT4eFy9aip3YeVvoGLLJFpl8PmY8Il45CIzjJEGhTAN7buJ4VlhtS7AU58h1QCIZWS4ONR7uG77DvWkJ494FsuyyqwHcxi3UgXXco4E6QOrbrlk6NJ6H8a7TXs4FVbkwPKS_fOww-U83NROd6gO_XUOKr9bSehPd0vbg41mImV8FuNiNT6aFn6yxOCQgZOummkI6shiaON88qYAwMr8QzqP564F_3W1FNd2bV1gnKKvuWtAqrYOmx1GIlS3c5nT-X5qkTvD8GSMmFT6B50hXb__IIqMZI47zVIFhELUZmmEwMLHTY3kprt0G-DgmIIXPnpkhIWcj6CCyc8eeuf1ayB0v9288JkBg0EemBPL0q9pkTFxJvn9VSrFwDe69UvnRwhnp6HYwv7qAmVLdpsBUp_tTvNtK2Jgx2ctGl7fpBOZ3i20jIkhKHknoupuLgiPHA==",
+"rocket": false
+},
+{
+"name": "[우주초특가] 고당도 못난이사과, 1박스, 10KG",
 "price": 19900,
 "kg": 10.0,
 "per_kg": 1990,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9827389402&itemId=29434927699&vendorItemId=96344640289&traceid=V0-153-a0392fdfeb671a9e&clickBeacon=c46d9520-f7a0-11f1-9df8-99111a175960%7E3&requestid=20261214182848601212379141&token=31850C%7CMIXED&pt=1&slot=3",
-"img": "https://ads-partners.coupang.com/image1/hOR1Cb0BBHFXtV3ZhAjNb0Zu3fKTUjVWb_Y4VcB8bu8zf7TEGWNWGBUZwzklXQMoFfhcEU-7K0iksgKmbhi7t58HaaQBkJoY7W6iyuaIRoPDkKee-j7apT4CtUOrBh--SIhIeS-phyXaTLDETY4SmhUDF0rY5OthRGIJboMaFbdTqAzQr20-mC5bykbEarckueItG18dJbVAm2BoxjeRyCPzzDc2Pq6NlyKhycCB8qX2vZUFOpZuP3W1SrozK5ac5pR97PFdTLOSzzCjpJzz9zTO6W3lRdmHwZffpekdtzyTyYbb78-IcPnOvI8fYof7iSgI09Fh7RTnO4FfOqkF4aLgxLnwkxm7l9DHfIdiZqOejssgRSvR4fuim_nB24nQXC5rv8Equmiu4VPpen7odeImX97pf50Awekw1jFzwIFN-NXOfac3ITUJ4cwoVmQ4AM9cBwjQvEIl4L1RpLbQAkVZwWSZK2wkPVqxvd_D8gN5HMCDE7oSo2brwBXbeHaLmrZivHg_RjiA3rqHYrAM_DXVK_Lj40Y=",
-"rocket": false
-},
-{
-"name": "사과, 10kg(랜덤), 1개",
-"price": 21900,
-"kg": 10.0,
-"per_kg": 2190,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=8336535287&itemId=20511436227&vendorItemId=71968281394&traceid=V0-153-55006acf80c75be0&clickBeacon=c46d9520-f7a0-11f1-a32d-d188c3cc7861%7E3&requestid=20261214182848601212379141&token=31850C%7CMIXED&pt=1&slot=5",
-"img": "https://ads-partners.coupang.com/image1/CSzGqNTrgYBibZpKCWHCHSsmK0AUySkNTITXeVZCw2U2UhVBG-Ftbc-TmE-fu7E8iqQwNT41EYubeHX1_17NESKbbrrEcm72OXHSr_JLls2Pcrz_E7dcwdd04uXtFWjwyd6cR_CNH4WUdODWohOkoksPegvD5Yi_Qsx8j6dE8Eg2gjwFEDXiJNq9vcvZQaOYW7s7yWoF1IHLZfoynvVu-cukvl5kEP4_IWmFTMBkFbzFJ7u8-JEiafYyQarfgoZSwrnuOEB6c2C9WHDY7Zg1V-QZ_z79YkY5QrnYO-JW38qLMcNvyHvnaNWQ6BMTD26vn9MHOlOtd036I5xWiOfI3OqjOC0brpTQb-n_C2jDTKHDR08D-rvoDSK-PUdomPQfr-HNsoBejo8lP2seSy-54ZQ2m4x3Rpq32N5b-lVBqIJGMK78XNGP6fTU5XXiZldJ8ezV57iiNHAntL3dcm5PtLVnNgIb5ykTtrufSSZQ3RmX8lNh3MlHkFbTgDWuHf4M40doTpLH5lHJmn_xZkxkChkGqZJFZo8=",
-"rocket": false
-},
-{
-"name": "[꼼꼼선별]국내산 부사사과, 1개, 중과) 10KG",
-"price": 34800,
-"kg": 10.0,
-"per_kg": 3480,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9849711878&itemId=29504172090&vendorItemId=96411515021&traceid=V0-153-1ddae945cad542df&clickBeacon=c46d9520-f7a0-11f1-8674-da805a9c3995%7E3&requestid=20261214182848601212379141&token=31850C%7CMIXED&pt=1&slot=2",
-"img": "https://ads-partners.coupang.com/image1/bZvo5fUPlulTAhLqbeXIuMGkpH3OlvGXiyz4DoIuFPa3gGr6Nip0mthKvsm_-XLqXgPD5JDVxWqYv6ypWvCiStwpDXRX-MmNiDT3iy9ESLtMMvpwEsNX785o9Bp169fNpEG1R_dATJjDtsu21ukuhLWfGx6BLt-gv4GFt4a6jhO0qLDZylOpG2gtAWHXqS-DmLJ9K6M2yoyYiVobk-7RIuyV8Wrnfhhux3TStI_nXqVyZCf2XEHTUZ11-eX1dwBPE7anCq2_Lred0tIbjznA5lGVrcPOrZaSHQ8DwdVElFBSt9-ksFPG6yndRunXoodGMjyxJR5POWbf5wlWfgQNCJ1cw9zQNlBgjNN-UNZQQic8uCDt5ryAm7F07MvjRVOTF2PwIXbUXfuc0tVwD4KwzUy9zuys1Pw8b5WsXzclHwi-TIQ_hluH-mSJpKxiLFvVfGaLiI929ZdapgikJ8YPSPYf4GOEchRqrxV3P901jqqkOqPnTX0NT881pdosxA_TTNXEZEXx5C_2607Rw-VJRknUtObmp2Q=",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9865124628&itemId=29548811891&vendorItemId=96454569138&traceid=V0-153-4f44228fd708699d&clickBeacon=2ad02760-f89b-11f1-8029-5cb79a0ab464%7E3&requestid=20261216002114636007213132&token=31850C%7CMIXED&pt=1&slot=1",
+"img": "https://ads-partners.coupang.com/image1/HMDznoN0YSu-2IEJHLv3C5cVbpr355xHruDoGoGXKpz6Q_Hjb7tQfZgd9Q95O3A6IcRjvfOSzKuLUtEX4XrwEcUxPPSxVbMY9sdj5RZLRKvvMtXyC2O0L9lGYYCQw-RdTvQUpdDNkA6Mw1VMP8WyFDGEykEYFokUr6NB2_-KsnRXggJ8-heqbzLOpfMakxblBXVKt1LjTbM60CGe80x0i4QG5N1eKVuZi8NyXURl8-Apl4lUGMFftpKk3Z7RumdF6pajrBR3MsQCLRAIJbKQWWbwwdix7pow9-ZhNtqbhYwR2Ip07WRb2A23TzECp1uHxJ1SeK67ZyWTj3Q440zj4aZuz3V-Ky4iCXv_N1iYzEW5l3hgNTLyhWB6drLCEVP7-ZcVQrSg2FZzJonf-PelkxTN38yOQT9Al0HBiWJnOagOTMNiIz3KXROMvSVqu_dR6pwbHe8QcGlMI2dA_-03KAFs5n_X0Zj0gQYAVDy9w-tdGNH3jIlvQhB3SLf7E4OVvCioIGsv57uWUGzlbPDu9p5VB6iCQH7xJA==",
 "rocket": false
 },
 {
@@ -282,32 +273,41 @@
 "price": 36900,
 "kg": 10.0,
 "per_kg": 3690,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9849705715&itemId=29504153279&vendorItemId=96411497484&traceid=V0-153-90630367ba163847&clickBeacon=c46d6e10-f7a0-11f1-972c-deee588ee8e1%7E3&requestid=20261214182848601212379141&token=31850C%7CMIXED&pt=1&slot=1",
-"img": "https://ads-partners.coupang.com/image1/Fh1s8LWyi4wBKyWGFlGcc2vcddemgmvbMUIz2e6uVqr2C4dAA6LPL008JN_gTigs4N6uqp71Z7DPSfPyqXlDCGHSjOEq_5opPEN-MnaSOW49hGMOqXVKxTDAFHWhp3DPxP8EDtAZnAY7aHQXoNT3IZ3oYB1az-4Ecryf6EJtNOUpbOfZg1f8uEPtybEzigTvAkbJ5GB9fhzQZ60T44RD5-7zKQr9u-qoO1WA9poPE5LACz5IzALjN-4BUeTRHDhKiRByUpjIZGdGAc9e_Hvlnh7MhBbDkodytWRsUVM-f3NLea4aNHM0tfRSK-tLoB_mtILV8V_xRuXMfsr4gtXCpswYtigu1ERJhjsv2i17Ef3YpwEjBXRtR7laSIC_jSiy7-8bi3O0dblhMsBGFr0Bv_JRB89YF23r5bAkT-F9HIErpNjQUHmsJI05J8zxUpjYZHMc-K_ogqxqDeJU6aRUVpuLx67Ii9nVizWnX1XlDyk65-GoFWnxGTkR8_G3b7MvzbiRkHdYpMtRXWOP0hfE4RxBBww34U4d",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9849705715&itemId=29504153279&vendorItemId=96411497484&traceid=V0-153-90630367ba163847&clickBeacon=2ad04e70-f89b-11f1-9a11-d8bff4158e35%7E3&requestid=20261216002114636007213132&token=31850C%7CMIXED&pt=1&slot=3",
+"img": "https://ads-partners.coupang.com/image1/-Wd5eTg9NTtz8hTl-dMDYbinB2O8qBuQsMqsYgqJUMl4e_ga6YNkQ9jDxEd2apOcJk0QSrDMhVw5t424Eg9p0yjSREoF8wUx7iFDTkyw6tUBcP15j4F05wsJ6ORi8nqM_iQMr8AOHllrWB3ra--40eOgvcQqQ_gyAb_om7o2dVmcAxYKVHKNl_XqMaL8AS3ykapsK14UZvLZFSJ2e13GkvNqbI7ABKRemryqEhq5YIqur09ySIbcRZkEOjf5esa4ZHsJmZ8MmvW9AayhTQh-oISiC87kry70Sj8U-837T7ECV65xkTMcKL709EVL3Mw-YHanpazAA--OTXkS6PbSEX6WkNQmLXNwverKvieu0jvj1rtAGXlr92CG5P5bn6Cyt86QaLtLYFcoKZfp2EXGeUxSMLYZ3jTegFt2dfA7VM5czQJytni0oivEWzu1v37ImWrRkD-sdBZIdKQu-R1bf1jjPku6oMco1Cd_mNntZPu2l_1m2vF_Xf7ywxZNaSoNHgSum1cvEsTOFoB7sqnGXfCZ-vjuI9ah",
 "rocket": false
 },
 {
-"name": "[로켓프레시] 다조은 못난이 사과, 2개, 2.5kg(중과, 10~11입)",
-"price": 23510,
-"kg": 2.5,
-"per_kg": 9404,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9683642998&itemId=28986536894&vendorItemId=95915512587&traceid=V0-153-df5b4aac5302d9f0&clickBeacon=c46d9520-f7a0-11f1-8cba-ebed60a8d93b%7E3&requestid=20261214182848601212379141&token=31850C%7CMIXED&pt=1&slot=4",
-"img": "https://ads-partners.coupang.com/image1/I_J_zufFH25ivOe6Ix71NYGI6kZsKuvV1RSY9LwYBf3Inx1kfHRJouRDDhXRY9RIG04IpReOMVUCZvWHzz5V6SGGoRbFmYN1FFvjQMsjYUDB6t86EkZEEYBy19XXES5jz5xrTomDYYjSZCeg5VVDRJEiVweCPBpfKqxeVSyMR8QCJqqrMpVeMLj0FckOrJwmHvFr4sHkN7jBeFOhxkPgBZ3aH1JJC_mo_--W87x4eVTU8Iyp79CE5mjlt81rLVv6NwtPkOSDVv_DKikU6iHfwIfqhYIHgMcdeF9mi4VpCbPx1HI7DgzFFzNi4aCyvkr4IVCAPSPxtbkDu4D2ExuHK6Ce6_Q3lD2l7ieUZikfjWeL9Etwou9TgxE_5Np72ItZvJcSH9g8fXIzYGJ4_Eoe8w_H6ZxuusXJI6kg3aJsblrYAXdes53puWYHcKTyGwSkRGIvOFmv30-uNdoG4o02h5bXTx-vlqeiArho-aODYWgyTWridLIsxt7RzzZRD5SwUX205JJr",
+"name": "[로켓프레시] 영주마실 못난이 사과 소과 15~21개입, 3kg, 1개",
+"price": 12690,
+"kg": 3.0,
+"per_kg": 4230,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=8274982913&itemId=25048219119&vendorItemId=92052737165&traceid=V0-153-9f99f0066ef82610&clickBeacon=2ad04e70-f89b-11f1-8e42-dca1dfcf2e7e%7E3&requestid=20261216002114636007213132&token=31850C%7CMIXED&pt=1&slot=5",
+"img": "https://ads-partners.coupang.com/image1/AQK-AB47cNsOpORmAbpq0B7JeSdNVbp6S7-_ksivWRA5zFykNT6CWCioSTt8JPwyUBTaC_akfuzA3w4MB4APQIah1wMvEMboQR7Lfj9bJN0Y8U7C9jo96D1h6tWeKCMR7YsAyeUohGJ3U9JHCTrDTpAPS_TXFrMHR2AWzHBHHyihJRuH1jXhUSVSg7ZiHxW-czbeMoOLt3UjeKbOvwPXsvN78JMoaXF6d6fFfav044yH2-xgJhQjA7GL_Z47NtwtcUB6pYgxfzpXcIXkxXET51iw-rxhkeR1Q1ZXf75WxVaQGC_UPfxSgPTgMBz3ysDl4mSdXcXLScuJnvk1Jjcj1mywDuR29A1OZpRKrFHgUiZ4JDCeKczFbZTQlVn2Bnp_ooxCFQhOIVuu7kwPkhst-arzT2Dkz_t0rNa4OVkPMDcRlHkZAqdEilM70FQxjPprsP7CGQx-mkTo9MY_761U-YF7HPUQoGKliVE-GZBL8hb568Z0WczKZSz2xZEO4xm3",
 "rocket": true
 },
 {
-"name": "[구매1위] 부사 못난이 사과 초특가",
-"price": 11300,
+"name": "[로켓프레시] 다조은 못난이 사과, 2개, 2.5kg(중과, 10~11입)",
+"price": 22790,
+"kg": 2.5,
+"per_kg": 9116,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9683642998&itemId=28986536894&vendorItemId=95915512587&traceid=V0-153-df5b4aac5302d9f0&clickBeacon=2ad04e70-f89b-11f1-affd-a50fa4e4544f%7E3&requestid=20261216002114636007213132&token=31850C%7CMIXED&pt=1&slot=4",
+"img": "https://ads-partners.coupang.com/image1/JU_LZENzldCol9_JJXfLUfuHGfpA0zZDWzaRo42bSauLW7ybfmcZ8_CdBXO40h41iDrzRv5ejZMrkIir8wj01T9M7cvmKEIdvDW8U2y9HCS77CMH2-ram14xshQlIGpriaoGTve_F7USm46nYI1LCbGnbxM4JTlsI1hBvfzm7N2tiVRGKZCwaEosZihbUitns8Ju10MG7FNAQlqupGP7DFIO9gnZO_sgdyTnfH_MRT0i93GbH6IOsoGE-buBUCLwqqbwrZFQblYZlwQIbMjs-RM4tAgQt1DiyTaIqnvDKP3TV_7oG2AOe2xl6QSWkaUgyI6Q8uAjoRshnahdLrY05WzBEpWjX7ecgJSQEm-135n0WSdwzTTQS5t9ESE2J3gTh4CZZ-5Fc_5l89Ay16Sd-CeQUZazvjMpWIe17yN5XRZxS0rV_nUJxRQIW5W8g7YjUmST_mFu0VQnsQQWGopEYncYlUt2R2o9rbWBkV_4kpfYqCdmrW3zSgtTLUKC2aIWm4pEg9uTeQ==",
+"rocket": true
+},
+{
+"name": "[쿠팡최저가]노마진행사 청송사과 꿀고당도 부사사과 못난이사과",
+"price": 8600,
 "kg": null,
 "per_kg": null,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9841616140&itemId=29479893194&vendorItemId=96388102226&traceid=V0-153-57ae6d4e89ffdc99&requestid=20261214182848601212379141&token=31850C%7CMIXED&pt=0&slot=7",
-"img": "https://ads-partners.coupang.com/image1/XlLfXfyxXnpYflAYXs0lVI5XNDg3b-4yDk91OAEL8A81zvUAgPH4jNn-Re6mbWzuf9lwRirC4tW8f8JiifyNS-0gvZbusOcXzUfaj2qfJ_s8UnV4exjS_ICXLnzjDrJtpbm_tFV8P7ZVRK-opaByvw3L3RcRZWFEGV_2axm3AhOVPs7OdoPmcgSyFVIsLabLA3kGcNEg4D5c4fkQci_YCt7EvE2glAiNTYo9hTeAxDYh34Li06XljDifODDFjzsx5wX5KJhglz0atRMCnK2tBXLDvDMdFqaUYx9g3-nGSMNEEtVPe7KT8RLeHfNIucXXCksDvgLiYuGobno86rjVvjg2auKH-48ZcO88qQwRGJNzryDJHn9uG7mqfdS8l-MawZwYf6tz-Mb9r6T6u81N5isXGxJ0fW0boiyCiqnBIAcc9-KDAuEp2I_PrBYZzKxVqCfL34fZVeffui8i4KGS-gdU1PzIpijVLa-PUt1yLOMa7iCgqC9iw-gBToz6Awc4PZ95D3wONdyo05Szz-LMFQzixWdrBX6_1-kF3Q27nXQk8p4=",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9868291816&itemId=29561009501&vendorItemId=96466043823&traceid=V0-153-bf4949089c74682d&requestid=20261216002114636007213132&token=31850C%7CMIXED&pt=0&slot=6",
+"img": "https://ads-partners.coupang.com/image1/ZZGIP_fyg_DD5xOoZcp7PUuannt7BxOpyT1aDbdEYFd1H3qNqM7vvTF-H2sOSVi9SpetaKHSsow9zYL52tMY7181Sgjjw3C6eEYcw7GSXtIX4Y71U7pfM1-5VCbdxuCoe6CATGYoshWd9EwChmqHJqdvT0HBaDNWUWrLSBwceL4DnMwqCRH-CLo4mLeEOq50wy63KYAT0YEkBR2nER_BMwJvHlG5esvUWN9My6XXJxSiLMvC2xhMaavYVD_92BZ6xnqIB5-gWhINWv0_kIeoZZRqLdunxpVRuFAki0tbvvYqne9UKzImTtUFHDuq2xpjymp9s2Bs3tiuGZrO8-UwAzR045qs4TyRfX0aar4boOsaLMJ3L6uYE2CIDn0j4YOOC-dLdE3TPE-daLkjTY-LtAnls45ONRont4skMtXcm99DZ-hlxI4ny0ugqKUspSIwU2fxxBjREq_ALZpUOGOU9SsIP9DFzIBIVW4oZ-OBh_e_JRqma61WSlek3POibjDxI2woGrpAaqdXsyY00KAmiVopiKD5bAiOnimUCLNjalv5pA==",
 "rocket": false
 }
 ]
 },
 "귤 10kg": {
-"ts": "2026-12-14",
+"ts": "2026-12-16",
 "fid": "gyul",
 "label": "10kg",
 "kind": "w",
@@ -317,8 +317,17 @@
 "price": 16900,
 "kg": 10.0,
 "per_kg": 1690,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9117958697&itemId=24550549225&vendorItemId=83884257336&traceid=V0-153-70525fed446d80ab&clickBeacon=c963b960-f7a0-11f1-a0d3-de2a057a7547%7E3&requestid=20261214182857017211857962&token=31850C%7CMIXED&pt=1&slot=3",
-"img": "https://ads-partners.coupang.com/image1/omkrGBVxCYI6Uq1hojVHsJRvxjfQityVEBAnpuPmMHcz3bcQrVB0XPIkNYeKZU4EtTr927N-wWteuyY7cSucekwQlAikV3A6JV11lUX8q4Sn3gaCzvtADz3ED5y4kCRWvZH4IF9gi8C7No0OFu8wJRxHUbLxHz_eiALQYolApsVXzmXMCHxExHKiBtt569oc-1rlEUcUzeZQXZR-bUKiIjLAGFnM8qx0vE3BJOYIFo3jQTpigs9wULv88qXpyTw-8dUlYT-qBVH6ZUyT64hchWB1qSDP77bf_dZnle0PsLjY-RA2x1c0Sm-9df0PAdWlvD2OEREvUX041Q6gxi8IgdL84W9LJq0_QCNitZIs1WodOzsRAeHHM7Z-VP_oV7Huj84-uAmCnMX5GfsjNT7qG6C0nHBw0kG2dKSVkHW2QvIrq1vReeIC5otPCbeUZ9-o0ZUGaTDhgZMDLDxEiMWx2uD4phOiKDVChSJz8JRVED6-dzfBGpLVhX6EpkIMIeYDQjH3PooRjxqe_AyfQ8JyBQgESFxmDwQ=",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9117958697&itemId=24550549225&vendorItemId=83884257336&traceid=V0-153-70525fed446d80ab&clickBeacon=300d66c0-f89b-11f1-bf85-aadefc26e63d%7E3&requestid=20261216002123472189266571&token=31850C%7CMIXED&pt=1&slot=3",
+"img": "https://ads-partners.coupang.com/image1/IYu1oEusgjVSeck3Ic0qcRVCtRXIAqw9dL0OMfxp0Qj2U_SGkabrPu8QE54kKzk0Gttv8c60X6L1vwVO3CvD5w2isjSd695Ra824VCq9vpfazNASpsPIa5l6_tMgrAauCUNkOFgtSR0gYR8MyRNwtLI1xljS5qtpyo_hGZjmj5k03GGMM5XMU_X_YofA19H5nQcWpvSnTtnVraIP3RSLkl7Df-P50y2dUIaQXGW4XDfl25RM9QGfcTH0ogzDivPF2dSrKx_DtumxbHjxScFqQd1IOe-nM5nGJZq_Br7DSsGQiT9N3xDAcTS3cPaFHeXhkyoKThgpbtzpe01GN2n41zErP9CoFDEIDqipW748MIfP2C-XZajrFzXHPRG8f4aAR6qy3ovE2TSMvOnoeDhkDdNn0hr1fIu7UytzkTu3rJ7c-iwM3xc1CGyoGwabF6QXipzCw0u73CEclGSm9J2e0s-duR42HWwiPX_vY3JQ0-_TNHxQ6yqfN4UVwuRyZADnVrI01wCGfeCFelcZbRUA2_gt5wDQ2uz3",
+"rocket": false
+},
+{
+"name": "고당도 귤 제주 감귤, 1개, 로얄과)_10kg",
+"price": 29900,
+"kg": 10.0,
+"per_kg": 2990,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9742388618&itemId=29191441602&vendorItemId=96083406297&traceid=V0-153-52b6f3d40067f157&clickBeacon=300d66c0-f89b-11f1-8c58-55e7de32267c%7E3&requestid=20261216002123472189266571&token=31850C%7CMIXED&pt=1&slot=5",
+"img": "https://ads-partners.coupang.com/image1/sbdwolAFgdst1xiHsTEKpx8sO3rM8L88hq6INSAxO_d6JelCzOPhhK0yNEvCXiZwAAzDX6ravGOS_oVMOWY-Po_n6gS4QLOwYahFpfh8PxCjeuw5vF4VGrCNlDInuEdKRV2ik6kBwK4IttVeLmnJvtxtMV-eAmRlf_iCuxDCLONpM9bMMRnGkUJRqU1p2ANoGP9pgjYviplJljuIFSW_2ErtDvDY0lAu-jryvq97kHI_StH3gJNxQ1alzrbK7c52ZTDGUYv1rVlXcg8D_mjy3liO-Xzuh6ESw_TM5iOYAKmchGrsk_rl9-Q40GkXNWWCp0iaObvii3vsyBvT6tlRhzm2fcSyXfY4D9eDsWJ_JwPI6CO_jCS9j2GucQDt4jYJeCIDjQ9AdcIVF4RGi-cfB92m3YxKckttWGs9KvFUDL4aPv8anSoI8SdoOeZS834rHTR4ajpZlm5UEIFVbTNzcg_Lqa_lSphotSL5Xa3nabf-1aAOWOrbCW-Ff0hrOt4tvw0t1WxxkXR16TpM6VsUiWqCFydYZZN_gQ==",
 "rocket": false
 },
 {
@@ -326,8 +335,8 @@
 "price": 33900,
 "kg": 10.0,
 "per_kg": 3390,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=153770361&itemId=28432152170&vendorItemId=3939959160&traceid=V0-153-8327380be75529b6&clickBeacon=c963b960-f7a0-11f1-81d4-054e496c0c4b%7E3&requestid=20261214182857017211857962&token=31850C%7CMIXED&pt=1&slot=1",
-"img": "https://ads-partners.coupang.com/image1/g2Q0OOE9Qny_gHOHg7HyhMF193Z5yJ8Bh9ZCL9bgnBIiHANIg_pgUsh22QAffkAXiZF2psANrWX0U6I-8jaqajmc86CAqBizrp3t3OMsDklW3n8sl0ysQTF11vSIcoH6LqmgAHim1TqbZFl6JU6ecvG8ko9xhZGJn7_-6BJkHbDcO_1HrSFxi0LFUWtdNp2oIer3ga2hVYN47g7xieYzbVP2qZQc6qHRLcKOR4aTJGL9tm7YNuaBqkCXwOqQk4N2UNJ5D0aE6m0GBWl9fq-zvKW-iCGpeNJI9aN4GnjNWNwEvZCGxFC-OFwy6EU-KdmKLgS93IU4570gQ0uzyXamHEp4Bv6ArVDFI9r-A6dnNn2DTuA4zjYah46wC0YBb-rAQWhOX056Oh2Scnbl6ZmrqmDyxwWAsYqk4StEVB28UpH5zRtxVGIN7p4q_Zn8RZqU178b9w-7CfhQw53ZNOebLY9-zzlMFUhbmkHbf7pmCTWvcquUyazLt7QkuQmHT2TyX20wocPfRU_sYa8Pxp_Bbvfxz8r3WU4=",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=153770361&itemId=28432152170&vendorItemId=3939959160&traceid=V0-153-8327380be75529b6&clickBeacon=300d3fb0-f89b-11f1-9940-c2536d653575%7E3&requestid=20261216002123472189266571&token=31850C%7CMIXED&pt=1&slot=1",
+"img": "https://ads-partners.coupang.com/image1/10brc3_XHmCgHRYR17fUxfd1R6Mehi4FaPnXEZpJm3NN3hMMlanmNo90xuK-dapM-T88p6j6_I74pYgF3e2UJlE_U2mwW2yASlCc0HGoQNrGDRo9lRgqtYgzdPuX9y6qtUkZoxTz-OOJkrMMmDIv37AAgl1AufsB_NAVZW7OCuNEQouvLtngWzkIqwM6cc_9tDaXzi5FR0Z0EYsCCXg5bxXHbLFIZklVwdPD3WDZ0lIYr2PYZg-MSxl_V8q70Q9KwkM-soIiK6TyFBKXz69Li8wIboLf_89jYkuAbGQii61-7qbgFvsl6X8lpZnnze7mLLxRFsd1IaAFgtXlsZXFO2LaYzPaGinjwBslE3iqBxlHpbr0bphnonmEp8kfNyPY-EftZeCdX7gJhx-Qk82pqMd1ptnR5C1mmk8ChuvVxbL-Z7jnu4pXHZBdsNzWU9DGS_kDtSAPe20JBA-Yv_RmqkRbKIVDWDvblogz51X5UGIY2HSN1JCKdGgSwNY1uclJFOpBoNzZXoEplDludiYtFyy52Zyt",
 "rocket": false
 },
 {
@@ -335,43 +344,52 @@
 "price": 33900,
 "kg": 10.0,
 "per_kg": 3390,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9661792299&itemId=28883918974&vendorItemId=76331497437&traceid=V0-153-8d1f38b22d1d1a2c&clickBeacon=c963b960-f7a0-11f1-a614-e81bd683531c%7E3&requestid=20261214182857017211857962&token=31850C%7CMIXED&pt=1&slot=5",
-"img": "https://ads-partners.coupang.com/image1/ge7huwmTZm5u5pMbgfeFRQIIBcqlg5brjBz8n_8tdT9gqr4NGBEpyL2d2MRcU6X1sVNLyU4l42UmzUjiW7kmHCfYJU55GlUUslEvZUMqkaXZQQA1tBTuMwDcPoB1RZYs7ud_yyXDedK2oZiB3fiqnEA09HW5bYxWeBRRvFklOb-3NEN9L_s5rU5AfiPlcxabdr7feKqDkVv_Q9yOitaVTxJYoRz3cM1N7d20GIQowLf0TL4nm8j6q6OeAVM_ShhRQ02lsG83HVGdYXC9qnOHtcc4bL12fQ8GQxMkLoYrl0QAeQrIYspdK5LQ_fIlvERosPW-PipN4fEp0u-3_UEOraqLOTA-3J0rdZddIicHlgFQ9cTKUsKBCGb1R7Bpw8ic3qgeASk4xzwFS74-AcudgHKW78CtgG_zAaiq-wKZ23VhywKRXEPRdKhZJ3jakQt9Fjeki2pttI_6yAlrtsjt-ZlTaRzUq67vnNWKyWjp-tZnH76vvH85fd3VhWlA4Kt2kX60wv5d24h_5z3oNT7JThFy1GABeW-psjPLCXussPIrcw81NhmfTT6mqNVPH0iZJc2RE002FcrS",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9661792299&itemId=28883918974&vendorItemId=76331497437&traceid=V0-153-8d1f38b22d1d1a2c&clickBeacon=300d66c0-f89b-11f1-8f01-1dac3fd58826%7E3&requestid=20261216002123472189266571&token=31850C%7CMIXED&pt=1&slot=4",
+"img": "https://ads-partners.coupang.com/image1/VbD3uzZ8N_3BNu1nVYkQb8XKcjrNuNsdq3pY4hwJ0Bxls56s7WUwYqgbQFbs77zAC8i__Ru8-2jzrhn_KpADGc9iZaHJA8vK_BGwgFu9TdzTJFAy13u814cRXlo1Qz4zkT6WB9ytony8oGvZYZZJi72ZBe9dMcqiblILrSfWzWT_NsXRY3hvRQ4WldkLxC6Yxbrt8rtimXNNoUtTT4jlCZn9_WAIVBR644IaZ-4MT7XDyKXse3JeAr9QK6p9TWoMJmSmo3i9l6wdhdhmxCKdnubMLWiEb_kmKhLTMllf21Xd6lN3HYxIGkmL_Fv86t5vdfJCCUbEu0KfIgSn3ms-XpD2VYHcfwXYt9EZWXZRhCT5P_hawPTdh-d_9KOX-m0rN7vxEiB8wzI-eoGu1-YGIUNq4tcmFtTexLh8Y7nSuylv6BWq0zFxUMzfViOJ41xuX6kuxC9pabF108BkgCMg8CnE4Xp4ID0SrOKHXEckCoVqe9fkBSmx4-H7thT_Fh7TucXA_bLVlOzBUS7ml4cT5q-gfixSn9nWRmeVJev6KFWMkqR0b34rS6qY9b2kAm5PyWWgqKAl7QTD",
 "rocket": false
 },
 {
-"name": "[당도1위]제주 조생감귤 특품, 1박스, 10kg 로얄중과",
-"price": 37800,
+"name": "[당도1위]제주 조생감귤 특품 10kg, 1박스, 10kg 로얄중과",
+"price": 41800,
 "kg": 10.0,
-"per_kg": 3780,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9835223212&itemId=29459649992&vendorItemId=96368672324&traceid=V0-153-2f269f1661510459&clickBeacon=c963b960-f7a0-11f1-a529-18f2da1dc6a1%7E3&requestid=20261214182857017211857962&token=31850C%7CMIXED&pt=1&slot=2",
-"img": "https://ads-partners.coupang.com/image1/tLqZt2GP6wBYxxHNtDG0KVm_7DY5Ts19Xtw2dEdGcjzJqFhe2oclnSa7zo5hRTTvVjNzMOmxZKBCivpDKniwoq37e1d67zXlNS5Jvz2BnBXCWiKtISrDJh_g9KL4lWV4wcLj30cH_CR6evG3pjK7ZDBNKekpLAzlbYXyuUMgGkvaWDq1CAMN3tHB0NqK3RR1tIUIyt-tnMbBDWg7Hszq4o-Ow954SNS_SIqCPVK-xN9G9sm_fpuYlPHPCAr6iVrib3aYYcGXrFHoVszh1f4ZWceCKjaEUbR5BFl767T5crjSZnddBup7ZE2iMdDocQMoT_IEssg6XOi8aoTAN0GInCTLwI-cL86oQoPY_KKbE0ZPHWPDvKAXmCxKWHUDsh_DmnfaB300J6nY7BMAru5kvF5QUYrS7raoIz8sP--rpfDnYq24UeWZobdO1paFrmwyiId5y1tnv9mHAeQcKiUXontGj_RTu7NH6BnZzQPxYISHbb30j-2cXhRsp8qvnTuqtxMKA0hGjHC4J3LefYoZb87lkd9UoCP-gA==",
+"per_kg": 4180,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9835223212&itemId=29459649992&vendorItemId=96368672324&traceid=V0-153-2f269f1661510459&clickBeacon=300d66c0-f89b-11f1-b6c1-0e3aa3742088%7E3&requestid=20261216002123472189266571&token=31850C%7CMIXED&pt=1&slot=2",
+"img": "https://ads-partners.coupang.com/image1/r9C7UmywGbSlesbEr_-GkqZPFdIvhPENAZf1zmkVLYAhTe9W_QhgHHufTzZ8bP-sAT2YhQJC3cD77j7wddrszrrf880psruCSHVaArN5IUjCQi25_4CUoeop5j2NYT2mUQby2KRuyrjgcns5u_SFf3ZlrZPAytjNcReV7K0St0pTCg2GEy4IvBO_uZ87n0d3em9-xI3Lz_KWQbCSOJZZtqN8quJapOm_R96JAGvbOsMXKe8Ks3PMgFTlVzrSoiYXEMFe8Q_LaOdbUzevJtMtBIXh3atSDWs3NJbUeNvlPQgWhnIeSAhlYmpJ55pPAoGIEhna6IIU85xLB08FD5jtaEFh4f4QRY5fK_uxJCC_fGrvLlcydEfx8zNuF3CuQM7sPGaFkxIEgjszBSlUFceu3hatF1ScLEs2GB_C3MvlD2VP7-N7aLr1ExS7VWb6RSGh8hdxzq2SaNnJvSiK-qhJE0EwEK3Sed9gyIMcnDWLm7k1N4rSqfI_NnT8qMsNffqljyTNhiABdxUfFh2WJVCQB3cqw_CEx4WMbQ==",
 "rocket": false
 }
 ]
 },
 "귤 5kg": {
-"ts": "2026-12-14",
+"ts": "2026-12-16",
 "fid": "gyul",
 "label": "5kg",
 "kind": "w",
 "rows": [
 {
+"name": "제주 감귤 산지직송 고당도 가정용 귤, 1박스, 5kg",
+"price": 10390,
+"kg": 5.0,
+"per_kg": 2078,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9864345798&itemId=29545537107&vendorItemId=96451388065&traceid=V0-153-3870919c1a521571&clickBeacon=351abc80-f89b-11f1-82e5-cd43b52932d4%7E3&requestid=20261216002131911007217983&token=31850C%7CMIXED&pt=1&slot=4",
+"img": "https://ads-partners.coupang.com/image1/qxQS0K8CS5oNV6-Fq3T7ad27fG1eRa5_aynYHT-AAwItnIPbVwBx9Vx9U6gxj9G-Pd1BEq1ilZBykKQXms44FXowy80r4IBuhkhRjYjrH0ppbSdhU65NueuI2HexdtFA7IFvI2Ov_zZqNWW-7wRFFpte7oXNkI1cbxN--fIHaXD34US9SH1b1Xwj6wJmoAsMPHo7-hoYFZMTVN1-b-86T0wgPeCMzJZ6ifgxJTzeMvR19GuLIuG8FExq4MCybb2VmGctEuIgZr72iOnXYQYz5ImVZ7hSc-ZC0XS533Uk9aUKlbJ_8PTInpl_gG75L5EtJykVOscXaTOwl80C7Q4IsO5HrPNq0EPIDHPQ5hkc-D0cos1jCSALNqcQF1D9mBgzKzuMn3d1OPfRFJG-R0JxNoec-BF-bI3w-GvCjuIjfU3h0sF-GqtH07eCARk-ETwp6Ruk0NM8X2ciZVLYtEtUGI9qxj0HMLqi7Nh7xcUMmts5CZ9Y0zWhKXm50K9YZCDXVLa_DhSBRKadMEi_OrAXnm-K51XEmTbY",
+"rocket": false
+},
+{
 "name": "귤담원 제주 제철 감귤, 08.감귤 5kg 중대과(L/2L), 1박스",
 "price": 15900,
 "kg": 5.0,
 "per_kg": 3180,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=153770361&itemId=20316107081&vendorItemId=3939959153&traceid=V0-153-8327380be75529b6&clickBeacon=ce55e600-f7a0-11f1-84e4-4022e48108f9%7E3&requestid=20261214182905350182595858&token=31850C%7CMIXED&pt=1&slot=3",
-"img": "https://ads-partners.coupang.com/image1/_mEZVfah38ARELpm_iEnvYFjVGC4tLGvFASXDAY2kGdZHeMjl0hLAkYQASZvLXJ8rBQd07vlDLwzaoFLdbbWCpzxxwlB_phqlbAjPP_fuYjd6GnUBM2XELbri7qS5whMfVj_nZyjM14L9h7Ory2vBEFcqTgwH_mVcs3mwEGNj4GJwJwWIK6Fyy0CF9EAg26v53AddB1-FEnf1VP3N0v554qdn7H_kC3PEMIunGuW_ghh0Wv-VH5bZBkFUMxJK9X44Z4oFiYQEejwNeolcN1cNzOci_MhfWGt1B5P7kUxk8w3v3OXrkgEdFUexbdm6IgFFxlrGn658PIh2qejGpJY2iGpTaerPjI5HKO5MmeSkMzvxMQKWcPHOO89KyWiwU2iYlVs3ZcnjyaiChp0vov_9HAC8O7T8z11gU_9-n17wbxT4kMlkiEUIXp62Y9Zo1BwkQdNCjW4-OIeminxYBZdw1Zrc_uVQeoy3QNh-Vlqa6Qc2OJ_KEpBIZ6-MbIqusjT4i0dbgj1BkXlJwEEXz3DWW_BdRTRlg==",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=153770361&itemId=20316107081&vendorItemId=3939959153&traceid=V0-153-8327380be75529b6&clickBeacon=351abc80-f89b-11f1-9531-a90f22ef0d3e%7E3&requestid=20261216002131911007217983&token=31850C%7CMIXED&pt=1&slot=3",
+"img": "https://ads-partners.coupang.com/image1/i58Q985Gz9tR2jZoixKHtH7cVaTMe1ReoWnqRSnKAWNFWNIxLHIgTdnbfQkz3RrzLLZzsEPvyJRKTFa58A2XA2A_tgOakJzmhalbAGQY3bAi8xf1cUJWgN-d7UT-1GUGgDcWKsm4MGZh7ZFGxge_UbNnHuuJSGTTWiBcVPDWXcXSSJt591vjmar-3-iK_WB8qyLnZb515sViWjLHLnHZzVKpb61jBakGRfNNQqSci62IDycfhAzih17fcMZTRI-Q3DUWQUL9f3BZaMteAK3qzruUTNCrb0vmPkGTbP2TyhBhaJtAqWYnU7UWSn4m5zSacBJY02jtUz0xR6wHoZTSYos9kT0gJC1uBltsoIcH7lqX6_VSwx5WIeutWfkJZof-ZSDlyLeT4rRqqoQapnhmX0WG6Wc0PWgzgF9lSys94d8tb7pSsQ3W13XLrZYwnnBof0BqDlXz3LckGqWJNT4ErhFvaLZuyRKzKd_8HR162Kf7S2JoegoxT7O8JZe-Y5pVrWkiYT0C3sn4wkiNsTzW-viR24yV",
 "rocket": false
 },
 {
-"name": "[특가세일] 고당도 귤 제주감귤 당도선별, 1박스, 5kg 로얄과 (2S~M)",
-"price": 20310,
+"name": "귤담원 제주 제철 감귤, 09.감귤 5kg 대과, 1박스",
+"price": 16900,
 "kg": 5.0,
-"per_kg": 4062,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9818895867&itemId=29407507702&vendorItemId=96317935856&traceid=V0-153-d551e53245dbe1fb&clickBeacon=ce560d10-f7a0-11f1-b770-5b07f9e6c01d%7E3&requestid=20261214182905350182595858&token=31850C%7CMIXED&pt=1&slot=5",
-"img": "https://ads-partners.coupang.com/image1/EQfWlsEQqiIZdzANEcpRnoPBSrFmFr2MIp9UHnS8kzcAmh1tV_EV8HG06WqWdPA1AcPIMTsNPqYkarNuEsQOVo7oes_RXOJTcuYOEAq6mfgUYh68viei7umo70UuCfNjUcTbcuCsr16UdSPUAIdvFkE2nsikkgFSBNuH3l2LzrnjJWXrVyUvfO-SJV_UDkqfON_kshIPFjP-9ycQO2fP3aZRZjxu7cYNHvNYW2_GtwIZwvturO7E8eBN5McG3Bx0L23Zv7WImK_iuwh3a3FNacVvzARpzywTfN1YBu-UpYqsDRjxrN52DM7-u6eM5FaemmMhkO9KdVcGU6n2YBBd4OW5bFHsUQWrzirJ86EHmtznkSMah4IdhCcUKJwHM7laxhZC9ogM0SbFD3jjh740CfH99L1-4gSk6J8TP9egr7acqbwL2cCOwp9PhaMB8MRSgZF_2sgafwXwDts5eVLszJaAUmtCFUo8u4dcWpLH2jbvtr0av-3pCnlejKPUsIwbUdF7FJV3erArASTH4VwCgjpictPDDwPu",
+"per_kg": 3380,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=153770361&itemId=20316107090&vendorItemId=4096083995&traceid=V0-153-8327380be75529b6&clickBeacon=351abc80-f89b-11f1-848f-fef19c92879e%7E3&requestid=20261216002131911007217983&token=31850C%7CMIXED&pt=1&slot=2",
+"img": "https://ads-partners.coupang.com/image1/kJ9iacWwRuuxIzZ6kAkI7EjMdhzKrMcO-vw-oMf9Z6FKAtNu67_KonCeTvqnzh97zMAcXhsrg7QLvbdQTE9MvVDHnUJpSdKXb0tV_5A3_rqdoq62z1nB9_Gpdg57xYDkngem1FYE07Ktt6bDCWR_3xCuFpW1sJLSQXdpjEp-vjop1KhvGOWcTcaoRp1-X7HqYc1LeMJbUfOp8qS3t-jGaSdrb8fLHRZVGjsCkDIsgmyleBodew9_6eAEyztITgyMh4hQiuFHPlIrUkF-VVR5rzicE8T708ihh7N2l9HCEAFGgUD6sYS5kERpTUwBEkio5YFd-ixSA6KYMpoijujg0ronsfYzHE35upSwcG69PIXPQimb5CY8OSXSUEfcPCff8fhltbyQrYV8QPuwMvu7CjVdHpkoV5tbiNyT5eCTEuTph5L_8XyitbcEh9XDaCDwLYwgGu2EJOT_KLWbtC4BSE6buJFmLVtvM137LKfr5KVLpfqqX4TrvFyh3v5T4cXHQhCWEalVU3P8hi28sLI7kqJBSUOCng==",
 "rocket": false
 },
 {
@@ -379,14 +397,23 @@
 "price": 39800,
 "kg": 5.0,
 "per_kg": 7960,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9800862825&itemId=29347858133&vendorItemId=96261111468&traceid=V0-153-62815c5001a2af8b&clickBeacon=ce55e600-f7a0-11f1-8979-d51d86e2aad9%7E3&requestid=20261214182905350182595858&token=31850C%7CMIXED&pt=1&slot=2",
-"img": "https://ads-partners.coupang.com/image1/_duSfxqyU36-iWIu_SrNpHBtngbv6A67h62OwhPfaA5mw9ISrkRBRuCD4RxvIaXnCx6FpQ2OVWf5K64Md42LorfyJAYuItAmX4HS49Ig6PuNc9AA8STFUVoO20OUUr89tWplgUQP7ceoKFfVOAUEflDoAftxO-BALAaQpyG7vbTR7V4jC-fPWxbUmJTSR2m_RLd8YTV3LxGyiHIdSCg06UUdT1WMraVUhGXFAbtGlrL84bUwuqPLw81bG6F3QryOOJZbjJfWEVcUlENiNnoU2ug204VgAYzyXyurzwcYgjT4hcGslJNqDtKfpV1bu7dm49CRB3446ZVZk2gfEpBt5OZX92A5wVe_umcdlCd8VhzCeb5lw9v9iPHBPQtQ4oox0xqy051dwSu_KBIU4d_b_-OjiLlVYbJfXIZaETMMDlm-7PuWqiKyQkQ0Q6nQWtPVld1XCPQuPJmCx1bIKNYRUyueoFy8GpOzHZrf9Ju-itHs-So5dzMLieoJWZfhszJc6VitqeA8TAAgtZW2j9U0Im5EYkpGOZqJ",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9800862825&itemId=29347858133&vendorItemId=96261111468&traceid=V0-153-62815c5001a2af8b&clickBeacon=351abc80-f89b-11f1-aae9-65abc84a6af6%7E3&requestid=20261216002131911007217983&token=31850C%7CMIXED&pt=1&slot=5",
+"img": "https://ads-partners.coupang.com/image1/TOF2HHKAePX7ikQ9TDIb8GlF9Sg2aT87AxSjgR-N7FDtEAG6xafUW2446onQfcdL7hj8ff8cigfH17RZDlbPt7bjh7pFTst3T2zSh4_fMgGZ5BpV_zg-BrMPww51IuLuLeFPTmXXWD9wfIU3mOHD3MyDIWutqONQRxEF6MrJ2lvxZXoEw2p8yphb2R3IjHYe_cMFrJToQ3hanzS44okIklQJpMO2salVUM7SjprkEZqFiUiGmXcgibHjwXLGrLqGZZ_4h12Ex2Fx6-GPYe1kChuS3u93e1Y2oOlXNXKMyLuEVOiyx3zOnqgmmNkqrgySRccJIOOg7UJpxGC1zFUAKGtnCuc7FpQquZErWZ8whsJHP4VqWtX6_Wmehdxe85cU7WOQ4237RQ0NHW8vKLp49yIqWJ-ll-JU5EEPiFW_FpVde1HNCUcLXE9Gv-C050_-5YYWMckRED0oog9vLo2eNbofdllG79ht2_MCrxySnS5quCVGmhfn7J6ZFPjnc5ow4CpQij2OIAcoMvtIt8IuzGY_sn5FQXb3",
+"rocket": false
+},
+{
+"name": "[하루100박스] 최고 15brix 고당도 감귤 제주 햇 귤, 1박스, 5kg",
+"price": 48590,
+"kg": 5.0,
+"per_kg": 9718,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9865616168&itemId=29550803843&vendorItemId=96456425385&traceid=V0-153-359dd59244c5709e&clickBeacon=351abc80-f89b-11f1-8066-0fc00ab6e46f%7E3&requestid=20261216002131911007217983&token=31850C%7CMIXED&pt=1&slot=1",
+"img": "https://ads-partners.coupang.com/image1/MAQdY_KPrLIc3GHEMI7PR-c4YdEGKdKDTAJnpBcP6Wa_hOGY96SSDkZGG2jF7NR84dm6HbOejTnDvijdrbORr5mYaTMqklH_goIEoct1RnTJGf9XJOiWO4qBMsurwUEHBf4Sfs7mUXR_LJoyJzSKcVcHWIdHmfs0PMnRWYRvHOry2HaXtn7cjKultnXyGxIDacRofR92vkgSNY52BhGksfdfOhg946zMiOMLm3hEKrsZUdYBBJqXGvCmLmf3LI3P1wxS1zYLYmT2opHUybzg1LqoiaWgXb_njeZw-IhYrpthX8Qkp5fD9LI2niua2AFsB9nd1cO8IG08s4XO9NLzxcZYF4_4SUnRfmJhPxi2fT6vajoGeuXURCbdEx7wWEVRA4eO1RjUoGxTtdjLlpGlDUrW6snxMBZfg-G9FpFU0AdG-2rAgArzNok16Goisr_fdzTAQ9yHWiDwgEor1Q-8h__wla9oivtGrlL9IW175TyXYhexAWyFWWdDrPj5ENmGfZgTypzulGaOb7LXB_70qCrNyj9GbZPq",
 "rocket": false
 }
 ]
 },
 "딸기 1kg": {
-"ts": "2026-12-14",
+"ts": "2026-12-16",
 "fid": "ttalgi",
 "label": "1kg",
 "kind": "w",
@@ -396,8 +423,8 @@
 "price": 21900,
 "kg": 1.0,
 "per_kg": 21900,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9840276776&itemId=29475485748&vendorItemId=96383864840&traceid=V0-153-a8f6d7612e8ded70&clickBeacon=d359ecf0-f7a0-11f1-86d6-f36c5764b143%7E3&requestid=20261214182913702210764828&token=31850C%7CMIXED&pt=1&slot=3",
-"img": "https://ads-partners.coupang.com/image1/88witebjrSql1Kbg8wGu3pZPBamXWQScFKMZ47whMCoseG16fSBlKqpTMVu477TuqnSP0_yDUjHMIsHN6DZqWZbIRiDj83s5uNIVm_YhceHuVUBXJdKdJsC8lGHKAT_P-NNWSr5SKyZMvPspvBdTLymZuh7c0P9QOLlaG3wopPgNvXiY5sSjsmUkJ1hTti9EqJi3i9xUAfkbIVsNeyqz1ubUOwenx3irD1AltXSpeqR3iUlK0S9o8-CgcS5qWNzY45kRT5-maXaMdBAT_wScQplK4zUa7tF8RaRM4b7L1NUSz_8PgZttI3YfpZbtEUghBE0V3z5gGPD33i46vELSK3uQIB4s_5_sisKDIVpwborWjqmNcuDtTECL330eilaHkk42U_sr1Wspp8FLCk09A_3p7P_wRpzg0DFukx-QIgw9jSNICtIlx1bP1c17MA1_gXUt_eblIReNQK_fXHmQbrAkhm3_Xw3ZrvVPeocomlKQGciiS9zjNQcJz52Ec7KZEdIGQf4fTZdAPnZ1COKEyKy4iTatvF5I",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9840276776&itemId=29475485748&vendorItemId=96383864840&traceid=V0-153-a8f6d7612e8ded70&clickBeacon=3a3b4c20-f89b-11f1-8457-3f33f95d5add%7E3&requestid=20261216002140510130046119&token=31850C%7CMIXED&pt=1&slot=2",
+"img": "https://ads-partners.coupang.com/image1/reaq9ntPvTIGqhSurXVlrLf_4VverPcys9G-QO3S3ap8XU2zmTDc49O8cLVKNvEtLqW3lAt4oO0e10Kfj3OgOWVswzZKsOjMEpYRweyy_JmU_ZYIlxNl7fgjmol8P44rzNKrDZPLcqvQoKbvWIopesI0JMXlAsQBaQPI7Y86Qinvkfm7bJv-ldHbth8Un9Zj9JFDdJgqVNAppGJHhioHqMNW9d9oY5kNLbdOmJWLWBMpnRJzqjmnl6qpjSQY-7aZqUqzU-qiomnJzwzFUHcbLVc0gyfmnjG600fr5HX6kWB13sx-IOfVEdHjituk5DPTtlsHYx-L3bcrx3ayucwMVbwkC_nsSetOSeG5lg-6I0D6E9v5H6YhWIiD7DpkevtLT5O8_NB2r3zhIbnFsClnwdNd-dAvaKcwoKBbo58Zu8vR8ihnHqO9bN0LQim__W1cfoWWKoOpSOaK2LuZNcrgxV3OB_i-BL7C8x7JtgycWqlkg4FDdIhkELR8J_Vwm-QaJ2n5feZSx2oKx5D1SRt57znNbjigVe8=",
 "rocket": false
 },
 {
@@ -405,78 +432,60 @@
 "price": 27900,
 "kg": 1.0,
 "per_kg": 27900,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9870583697&itemId=29568846367&vendorItemId=96473622479&traceid=V0-153-14cdae749dde6c17&clickBeacon=d359ecf0-f7a0-11f1-b7cc-bbd1e67b5eb3%7E3&requestid=20261214182913702210764828&token=31850C%7CMIXED&pt=1&slot=2",
-"img": "https://ads-partners.coupang.com/image1/uu1n9vqeyP5vGOQcui2N5jWyirSq2es78akNhlSOxUpFWH_8atpX4u7P9DmCbdKWNBAyjEixE_4oyWHrYuOzQ8z5AsDMDhjpVmFk8ByJRaVOsKJEJCZObs2gZGFCKCelbnv_lwMGNUY3SpYabR6gfaSRYaSmqoimvp06urvwLOq0jsTQYqjwHPN8fe3BpV3BkWVWulp5eCAjKQPB8Py3KVBtLWvtKzbPXp72s1-QWWSVFEoCVD6LE2t2sO18-Q-2gl1YxgcLOF1S4Y7fWBX50jNFyOWsssakG_j367K2mZJRZsuTFnCmwKW9O3-RqzqvGkUW2C5_WfvU6eTOM9k8VIClAtpoYtv13Hi29pYeD46RN8AsKn3yI6nSPjeGXNE8GelLRcIr6Ukyqb9kl6U-I7zqT8hK5aIF7PiSqa1-hWSlMbjKLkxaDNRg0e5H2M7dhnuZ_MKbNsbda22xie2f_qxSv5L6YLuzShcz9tD0UE79kfOSEkh-Wgq7ZqYSZadBvi8-zup12KaAmhfIvYLSxvnls_5O84Tr",
-"rocket": false
-},
-{
-"name": "상큼일과 당일수확 달콤 꿀향 설향딸기 베리선물 특과 (12-24과), 1박스, 1kg",
-"price": 43900,
-"kg": 1.0,
-"per_kg": 43900,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9818576964&itemId=29407584323&vendorItemId=96318038149&traceid=V0-153-09bb80b2f99fa9f1&clickBeacon=d359ecf0-f7a0-11f1-9aad-b920d224703d%7E3&requestid=20261214182913702210764828&token=31850C%7CMIXED&pt=1&slot=1",
-"img": "https://ads-partners.coupang.com/image1/eVIYmSsFE8La82FoeYvcf4WNXeF6ehJ329nr8BOv2tGgZ4Kqzx9kVASUPtv7KzRP-USj1HkddJ94ttDzy2aGGFV0dVT1bIk2AAgcAYZpbXsM3-pn6TToBLXDH6HAtJgwHf7GF10_LuN4VLRoCzb1kSo2e9O4PuaUFGVwMNd5inYq7dVBCzXzHNg_aE7zM_OGJZCtHaqmQg9hXGdQIJfZPSNHHtbdjXBUJA7W0SES3VVEmRKFDDqHm0XHzbPUHdkMVcDMKZocB0GdyUsN0-OBrWXwGSJDiKyhcEH8fq4Krd-k2p8gxGpnd65_1BBPoNp2O0srf3XASE8TUsEaZbIcciC4hn7oooCGCkJvk3tWIZzOj9JsBuD4anG2Bd311RGKdiXZj3SSSvs6Q5srXlZ77c_r63oQZhpq2B-PF53aOTJuEaH8QFoG249TGV_WGwIuFjuIYGBbaWksdFc6edQ4umhOVbnssbu5-7hFkFonMvdnYzdtGqtYTshuPadwTb0nAfHpZkff62ZVgrms2l4bF0RPGFmUoQI=",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9870583697&itemId=29568846367&vendorItemId=96473622479&traceid=V0-153-14cdae749dde6c17&clickBeacon=3a3b4c20-f89b-11f1-b256-2bc396ae9d4c%7E3&requestid=20261216002140510130046119&token=31850C%7CMIXED&pt=1&slot=3",
+"img": "https://ads-partners.coupang.com/image1/_HPzqSElq_uGg_s6_LZ0mGHnhbLAaUdE8wIr33zXgF8XlvVRKKdB0uroouh4GtJ_3ClyQNkqiShR8ILye_lkzdGVva6UidrJLpgriiib_70giV6vTK5SrY7Yogli2yh8pyPYcYDiJMHrEkiAA0ehZ492PqGcIjezm37yzgJmArBKJ0D07F4akJtI4D6sE09zsKfT8QNfDNu04hTVVpz6MHtUJAQPvjbSyGbWMKO6bxaDd7s5JYw_cpWRInKtaXMPKNff1QV5d1ewxV1fS2WG83sEPd_xJvg2T3OnRT8k60oW9HiMacFHmYo1TKC7n9v2tNOuLNtPoPTkjR257yjvJMt4WNi67kX78_EqMKlamErzagpxP9zLzOKSD9jjdQh3H2iBEoa-rhOYwGrX17bHpq-tVSRrom3fqWfq5dEN883r00Tz-f8O5ttutbjME2mtttUhkJKi3WrNOGbkz6e0VneQfOdlZb9-B1lGE-xTv_9hyKKKt0mnuQ7mf8_NQbGpJdYxL9MgbIP-MOuHdruzZDP-rsrNc_Gf",
 "rocket": false
 }
 ]
 },
 "딸기 2kg": {
-"ts": "2026-12-14",
+"ts": "2026-12-16",
 "fid": "ttalgi",
 "label": "2kg",
 "kind": "w",
 "rows": [
 {
-"name": "고객만족 제철과일 달콤촉촉 금실딸기, 1박스, 2kg",
-"price": 48400,
+"name": "냉동딸기 2kg 중품 국산 꼭지가 있는 과일 원물 100% 그대로 얼린 냉동 딸기 요거트 스무디 쥬스용 무세척",
+"price": 11000,
 "kg": 2.0,
-"per_kg": 24200,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9870583697&itemId=29568846364&vendorItemId=96473622480&traceid=V0-153-14cdae749dde6c17&clickBeacon=d85652c0-f7a0-11f1-9927-f95519349962%7E3&requestid=20261214182922099020698564&token=31850C%7CMIXED&pt=1&slot=1",
-"img": "https://ads-partners.coupang.com/image1/9bCoklQ7d49mrfWk9a-8d6edtnxsDLYpKQ_0s5I1Lizswr--gaG_79SjP2cCWV6nVUjSjp9n3AX1npUY-nZyXObvKwQrmmUDTL_wcNK0uBhHgAHnEY4k43Wxsbl1VLoG9iq4TItQlK5T2bql3Zke-aY-gvTiy_TsPFczUyA6RyCKCqWgxyVgzmp4RHHHt9BvmXS5CFJHLu5K1xCUPoCnpAGImBymFIG1uHq1TGT5NzupE_8QCB1GINCNZYHgLEvCFuq5uh_t_8gLxeS2oo23CX3Qv8y5Ld_2Wer_gZLrSkULGnXzIA8UJh0sdSAy1a722tBg7ysViyLuoMwlbpoXvqwHy5EgEeGEkHDNH3UNl-9UIS7FueA08zKmRJfxr73YXXdHFEDo0ydZaNhlHg-eGXqVtH_uhyjRVNe9Wdwltf6L4IR6_4u5O46JltpRNF9FG2KtwfRvz4wVpeGv0jYxiE8HOhgY97uM0lfXqcHDIXRWXI8UhCE2hUhkim5ACEC0fjNrjuIII92MLqWHKVuF8AkHH07gTIlC",
+"per_kg": 5500,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9544679744&itemId=28474225205&vendorItemId=95424458445&traceid=V0-153-786baa22973cd4ac&requestid=20261216002149320189263778&token=31850C%7CMIXED&pt=0&slot=10",
+"img": "https://ads-partners.coupang.com/image1/dTsMaIzOGK2GXbXHda5E3KQk71-683G_AddnaVKYLdneLfA3ZgOW9DWhLXPGrqh7AKevyIIt-DNEERk7ZhjhRi1o8nuCsxCfNfYESaIqjfQ5l8j2Ao6qZT3ECGzeq7GjjjUyqL14yuo16W_YwZCESvGVJ95ir3cTbCvpF-rSmwohAmiAgYeW5tmxvRaY9iCKQiO1LZen4_Y4sW6JQeVyQc8zFDYeFvlTqjp5iMJYbgBs56-t7P7ikH4dVuf3wLP0NTwY4qUfWt5SjPJnNpPtQ9T2cNY-g0kiiKF-yUn8Ne30r1q16ZGH2nVC8mCByTHHDqKq1fwUFKZjqayyE2yYCLPODyR1bl2LbA-_TXGs2wOyADs-Nly805sNcHnKlTD_ZPCqNbntMYzkCNPttqNA-5PKEAyYVUXUEBdw7dogqAXzsFcEh8sNC5Ma3SjlvYpH0WqBvb_3ARAMcP7v-mUqI-Fbltjy1R3asRepGTniCQLh0RugR6cRWkihRggO7gSW4I_h86m_ZHZ4Das5ldouLJRgrVhPTx16RDC0OGDbHLgMxV0=",
 "rocket": false
 },
 {
-"name": "아우름 가당 딸기 슬라이스 (냉동), 4개, 2kg",
-"price": 58000,
+"name": "담양 청수 블랙라벨 설향딸기 죽향딸기 프리미엄 특품, 1박스, 2kg",
+"price": 42900,
 "kg": 2.0,
-"per_kg": 29000,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9832690196&itemId=29451460884&vendorItemId=89732701183&traceid=V0-153-91ef5e12b27127e4&clickBeacon=d85652c0-f7a0-11f1-9ec5-998d9a861d6d%7E3&requestid=20261214182922099020698564&token=31850C%7CMIXED&pt=1&slot=3",
-"img": "https://ads-partners.coupang.com/image1/Rs-52I1ig9osXrl1RoZd5zqcn1JtZyJVCytgB6nWfRuPLQCL9HYhaaQhV44drEYF8vbTgwyPlCHRaAEVPTQLz9Doff_qjkteGQd-nK-IdrMQFbO5skfpOuMQg-B7Hb4Y3JWqc1JPoIswqBHb-KUc4rxf6dUX4fjWr0nDy-2ishvq8zXn4QhPOwMZIgY1uwQtTGQTb0YMV-jkV4fIUj37q4JoFZsi1I-bs01A3C-1EfPbbG9NQNHXQ1aVVC2nYLNm7yqXjdbHfGZ45SubL-E2IzZg_zgWToCO-PO-MFvRU6CNhZG2WWoul3pjwmsfWNMId0WOY4ZIo0tZqSgsIxYOqgaR4kkHr2tBgfbz0E_Wdq-ITLV_TJLF2kyc32cArAGlOsGG5yILljVwxSCGHBJdbeAWPMGvIe7jrvs4MJ1slI3uBaZDVokn63v4WpywYMoUxKsv2MMgTAHByP88WEPz-6ew0iINLC366GDFtAy_pSH4_l-y2NVszmRC4vyP2D7p8m8cGoAcEDHtMGglI0G3rort2PUS29oU",
-"rocket": false
-},
-{
-"name": "국내산 프리미엄 핑크캔디 딸기 생딸기 달콤한 제철딸기 팩포장 난좌포장, 1개, 핑크캔디 딸기 (팩포장) 2kg",
-"price": 81900,
-"kg": 2.0,
-"per_kg": 40950,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9860682577&itemId=29533589801&vendorItemId=96439829088&traceid=V0-153-fe75720a5db28f28&clickBeacon=d85652c0-f7a0-11f1-a347-0215b3e4b5ba%7E3&requestid=20261214182922099020698564&token=31850C%7CMIXED&pt=1&slot=4",
-"img": "https://ads-partners.coupang.com/image1/2d6V6ijqOgwxq7Fv2R9z5Pf--O6pPVQQN1ROfdy297s-he-oHVY8M6-G1fI8t7VKltZIZeRaZV4pMR_FqBbsTS6D_3D0cgf2BABY8d5JYxDlh8wIufyVADaQQZFkH-Hf4hMwvR8TR88lrMOhcfj5Uk7YMjv5ZYl-mROuPoBOkwrO2focukvvsjY8zeTY9xLPeNFtT8-rAYy-QQ5g6CMQ0AE_bfLhnj15O7P8tWr5aNwsANl7jgdvlWzHzYUv8Uk3No3pv_T3Gr3aQlTYgzqulflIqb7_VLIIzo_ZtcxDJUeuOTMTcGZngeSgme25Akl70CjXcOKhWkhuW5xPFUaUKUS8V0njgvCVbs5HOMUtRs3bmJ4J7fPLf1eodn7z9JrFUXIzyh9w-4b9ZZ8ARLghXsoxDgcwqKqMxpEIldcgvZNs-OJ7cvu__JFFIbi2siaHaKxU8d1CQV0IlkqGOxW5AmUvmGOGjiVzn18P9KYlFJ9q0MPd7MolXvZIEXtIMIGgjHdtfvwtwZjRw7brsgPFenYmDCCUH3M=",
-"rocket": false
-},
-{
-"name": "아우름 가당 딸기 슬라이스 (냉동), 8개, 2kg",
-"price": 110000,
-"kg": 2.0,
-"per_kg": 55000,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9832690196&itemId=29451460883&vendorItemId=89732701149&traceid=V0-153-91ef5e12b27127e4&clickBeacon=d85652c0-f7a0-11f1-8d49-c7fe873191b7%7E3&requestid=20261214182922099020698564&token=31850C%7CMIXED&pt=1&slot=2",
-"img": "https://ads-partners.coupang.com/image1/hzsGPvYAzB3MCDjch9MavrxIN1Z4zlx1LjnJDJgzuP5OrFTAm2HTxYEm78dNJUKttIions1FF7UwNXnOZ0Ap8Gk-uwOH8v2Tg9nad7fmpWuxytk5i5qT4zeuO-tL_y2RHTQXm_q-42seZ-E5cfqxIz_fehmBWCVUQ-pnoTA2P58NkxCO3oHVBNdvvTLZWheN7dlsZLuPP2KnSFwmsR8_EPhxv-CexxmPoa_TMp3-q8UQwIN6iA0sGMCnxBsG7X8YY4-ZxR2YFcM2IPfBDiTrWjBIRQuqCKQTMzf9Bgal_m4-jP3aRHkIquwawjAfL6-OY8Jx8i1MDcN_5HMS2MLg5zSwlJm4RUtQfiknwTR3lfrErPPAt96cpkY9dk3suOpYjr5HNNO7AH56WSYrL4Qg81ZTbfhF58BrgAVIrJGMaFZhsi6qIM6-JhWIcte4tZEbJUiHvUL04P1ziisMYhvyf4V119s_ZkERdVUPdcn6RcPTWBkeQALAe05dFBzNGiGTX7lLKMxHqIVcoAtVwJhlIQ7ZGpm0QZc_",
+"per_kg": 21450,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=8710406439&itemId=25295965316&vendorItemId=86005556929&traceid=V0-153-bf8d679cec81e491&clickBeacon=3f7cf850-f89b-11f1-abfc-ded918b0a650%7E3&requestid=20261216002149320189263778&token=31850C%7CMIXED&pt=1&slot=2",
+"img": "https://ads-partners.coupang.com/image1/obS2kmbcA6XUqbXMoUlrm4ZN9NsDB4r_-zwqvG2g_as6oDi3mPsFjX_FX_0mwcHR0kLaNFBTEola8RjCshQibRfLe0RqaDkFgFSo6ccgriH6x12PW1OtG92ZKUDKQegRzQJsRrN7I7bfDvd-h0GBDqYRa7g0u4zAy_BbYV1aYXU1Q2wMusW-bThTIaUy30eD6JVu-lxJgWomod7cg4tFsXtb02ABjd02JQ_As85G6diKoDa8XjFW-UANhHQQrYIABR3NVCRhPjN5g4t_qWjZzPyYHRno4ztg2EXpwh6cYaR2UnLrmxKnP7PQ3ynC7zUuA8uQ9wKrzsilVdXlX_aIpt6pEFgTlvaRQAzUDfGfzqKvfHtNeiKpv5zwn9da4IzLPKWHU6tnbwbFkQg-jKO7xLvK0NPRMe7-QHC5UcFouko8BmXxrbfmq9fnaQzL5MEtQuvmHk-983snHIyFBSWcJA7jKkQJRi4ru7yU3gnE6xr4VCUoxUoZEMxr-S08Bbf4AAZrnTXG-P7p3diX28jXDlzRhi-vl6M=",
 "rocket": false
 }
 ]
 },
 "청송사과 5kg": {
-"ts": "2026-12-14",
+"ts": "2026-12-16",
 "fid": "sagwa",
 "label": "청송사과",
 "kind": "r",
 "rows": [
 {
-"name": "한입과득 부사 청송사과 가정용 당일수확, 1박스, 사과 10kg (중소과)",
-"price": 46900,
-"kg": 10.0,
-"per_kg": 4690,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9668767456&itemId=28907888302&vendorItemId=94108357862&traceid=V0-153-3b175cf1e1c02213&clickBeacon=dd563b00-f7a0-11f1-af90-cb20d1273f7c%7E3&requestid=20261214182930479210768969&token=31850C%7CMIXED&pt=1&slot=5",
-"img": "https://ads-partners.coupang.com/image1/WPvNHPjIDTYakJj7WBs4de65Zw0ROMwo9KS7iCps_0MJj4In6ETr4BpoZUuq-dNKL4NG-iwl4KWqZlgzdxxPXtHI12G7m9Ep78uV4LdJ_EAg-FgbUeqf8urdQsbqUW6P__q8M39V5Skf5NjWKJrV9-EFAULULvCyYk-lbovjvcv1z1Kj0gei9S5bZAYWnnof0o6Af33QoV6_o7mO5BqwoxZobZAwQulyd75K8ht3pGndXSDdeCLfmV0y14RRcnl7UVEoWoZcpa9BKFqqnRk8L0hiuqmrVEe1lOFZka3Dhsb6jOQ837It0LAdLF-CsW1FEQZG_qDfZkNDyEfq_8bcyUGa9IBUJB8uqSTOPCTzSDOfCobpCN0K1U3a8B0EvPDBQ2kGubx8qCSgzqvNPJX5S3jJpHoA6H1g3JCxSOvMf_1D5klfTqER0zULaQYpURlGjEAY4cDHDnpNqnT6x3b4XnsRdqBhPNPtJzQrzYaiNIvzoIv1b9Pptuh492r4Abvo7MzECa_viIQ5J6tCcBQObXW7UgV9n_U=",
+"name": "사과 부사사과 고당도 청송사과 5kg 10kg, 1세트, 5kg(중대과)",
+"price": 17800,
+"kg": 5.0,
+"per_kg": 3560,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9867365352&itemId=29557522402&vendorItemId=96462797200&traceid=V0-153-902b8f89916aa21b&clickBeacon=44908fa0-f89b-11f1-8a18-4bc0c92a6833%7E3&requestid=20261216002157848124149566&token=31850C%7CMIXED&pt=1&slot=3",
+"img": "https://ads-partners.coupang.com/image1/4t7Id4R-A8XUuxKv4t9tZIMqUMphgjx0VoERaKsTSrzoj5fL3cggadGyy4IK9CUxRLLqW-0CAAmJkHcP7sEmg0nRgNsnc2xeCji2fTKZToTPohDc5rJoHPwcxKNf-3QrmIkJbxD5WLuJRNHBFc71_3y-q10ZgYoWK3KRQNEuDweRD-9Q7ufx0r8XrwWPSisJfT83CObVuDYCDyuTVs52KFPTvL0FlYRwvNXzAC9UQS5BC44klSMULk8Zpfz4giJIdmVlIyCYeBURnLCEDRivryNFU3JK2oYgNqCpwAIKTKK-GOZbWAnbBQlP4Ofkf2wH77inVs5DCUyw9XwmL8RYgncDBjhSFSd_ZAs8k-8C58lQd8bALDItH-hwvtxYSvB5cHSC-gt_VohVfrAQvFEU6paI4nG37VQuuvW-NKCs-7euUfbdI92-C5gOi_Zkeb_aCPy0Ui4fRdTSIwwWXSW12Mtsze5l1QrswK266K3MTLobT040y4Q-M2s5HwhnmM1sVx3y2QpsKR-H7YnPFa0PTeRCRogQuZjx",
+"rocket": false
+},
+{
+"name": "한입과득 부사 청송사과 가정용 당일수확, 1박스, 사과 5kg (중소과)",
+"price": 26400,
+"kg": 5.0,
+"per_kg": 5280,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9668767456&itemId=28907888303&vendorItemId=94108357863&traceid=V0-153-3b175cf1e1c02213&clickBeacon=44908fa0-f89b-11f1-8433-85358d527c30%7E3&requestid=20261216002157848124149566&token=31850C%7CMIXED&pt=1&slot=4",
+"img": "https://ads-partners.coupang.com/image1/ZWrlT_w302d8luYEZeh-60JM4nrYezWJ--kj3vDnqvtd89GZGTp2vKaQZ9ZPe6P7hkJFsgcakBNDBa7VDYyjC2IRkYs_EQumXApn10EYkPecgt7gyYl1gGZXmfUSka_wQENjQM0hMDaP3FII0ljgpVRKKa5Q2edoA6lRM1wamgONbI0jwoq0_0AQQ-I3e3kpbnhWdeAvP6KLJ76AynvHARPXbN57irG9fdcL-H-EnaPr5SY2G5kK5Jp3tMkefPcACxefiqAHU7DXsJPRrJ0GEKJQKiuvRXiSXB_3svTwPIJkzXC8_adIQAxv3YMwtvsPTp5Q5eTW72QPrZI8K1FpcDTue06Gn-GEnYPAhPd9w6Ptfwa4e7IvzA9-A9dn2GI1wLpF98STGWUQEYH9l1u-txnoyHFTyrQBrE5oilN6l92VE8VxceeP3O5kDP0JFNA_zsSwvgKc-Bo9EIG86QmYyCx0tHUn-ZD6B40xJ4GgGtwcvwZCYxZ81ShDY-XZwEM25OIV04MQ02rFIDXDHJeQ4FGwxu7JhiTi",
 "rocket": false
 },
 {
@@ -484,8 +493,8 @@
 "price": 59900,
 "kg": 10.0,
 "per_kg": 5990,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=8013788290&itemId=26490937076&vendorItemId=89412187087&traceid=V0-153-052a58990eb14e73&clickBeacon=dd563b00-f7a0-11f1-bd6d-c216f5821251%7E3&requestid=20261214182930479210768969&token=31850C%7CMIXED&pt=1&slot=2",
-"img": "https://ads-partners.coupang.com/image1/LZaoVkXERh0mMLtiLaJdDr25d0SH30sSfu7Dgq1YGBj-rCg-zucvDncxNGIp8sx84O6fJkR7lrTLthW4WHIeSzS0dhfAXBCGqJJSksXm5UFehP9vvefKDYLuS3bFAvgZsrFysIhMBdrHKLI0hULG7Chrt6LY01EOIeJ4UZ1OWglJgTuZMofbWjXCB3d3hpIWhi5Ed0gF4oY2ILML2zla9bMyGoqHLsDa9tqfC5yZbEwMiZ5Bsi-tou9Dv2uiK4Lzk8ez9y-MFoztEPuHRG4MzhLZeB42EuthT2zLrTzK4uGZmMkndDOCWFYmJ0unJBm0lKnbBETMdwiyuZRqlcfZCf_7iaT3zchCbOz6zC8nzaANFDLki1Yf_bby1nNCi0WGqv5jB2BOserj9JtateYFBXRwGrt6J0IozmplwR-cYc_MO_W1Ooe4mtiVHjcYljSHmHQgV0bXK4jLS-6NXEnO3sZP6Wv0Pj-F-Maed9pjfCjniGQOgPzwz6BWAFh0mHhBd1PHqXDWLKANDIlUgYDsOWAYpVkFGqE=",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=8013788290&itemId=26490937076&vendorItemId=89412187087&traceid=V0-153-052a58990eb14e73&clickBeacon=44908fa0-f89b-11f1-bebc-ba6e59fd377d%7E3&requestid=20261216002157848124149566&token=31850C%7CMIXED&pt=1&slot=5",
+"img": "https://ads-partners.coupang.com/image1/4LTtirr5XbA1OhwN4IR7AYlG4zNRA4abLr41AtiGj8TLW67dsW6NynNp6fZV45Bi54CbUnGIs2mvUCLMe7k8W-m_AkzBbOO89QbVi6lvHZ3Hcx1ZZtTjOOqarr_CT_3rmHsGQtHbRYBL1SBbW-dvhZ5ZBi_7B41oNdQ4lXOO26NVYH1ANu-Inw0kMjyHdBgHpuyFmMQTnT7-4RBlShKI2xHVXEJMUAYokf4cHQmGaHGqT2u6HN2MesA63SiIrKzxIxuemMf9tnGpK_9EANZGJpcDHpQici1_OLDyyIpes_Gj2cZDYWqPjB9K9EEiGhrmZOOZflolrFaN9dvRhoOlpMCZ0K2Jlkjcqp6ATwmsg06YKKqkyMwoZNZY_ckR-lhTwk-ATBsQn4jnQDntXS884FGXT88P1gzknHzC2jkwBZkHRC_HCUF4CGw9JdrZVGCiPCFkMUNO9DznPMK1oUeP5eCLbOyTMII1ttenCB7k6ZHOt3mIx10bVpRg0jL3e6XxxsbNxsfd-e79BfL9LG4SO1ogmlmioLO3jg==",
 "rocket": false
 },
 {
@@ -493,17 +502,8 @@
 "price": 32900,
 "kg": 5.0,
 "per_kg": 6580,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=7501306793&itemId=26653604702&vendorItemId=75459809179&traceid=V0-153-ff48e8de2589965d&clickBeacon=dd563b00-f7a0-11f1-a57a-e966cfa44e9b%7E3&requestid=20261214182930479210768969&token=31850C%7CMIXED&pt=1&slot=3",
-"img": "https://ads-partners.coupang.com/image1/z2RXLLY3MCAPl3K3zygaqmoM4LqKlYGt7dFHOO51AZTQqZyLTNmRp4CfllVS3zTepWHnLnE6FFad85p2B29wfqv4Uc77Ejjg9p8Sx6cdpK5L4byI7hGNERIQ592IgyLmcphcUa1L9ijXofsGSJ10iBlZNEOQCy4ej8gCxQ_YLFV3uzNoGkAqDWNQpCusp68dtud8EkzQx61DcwLg8AbdhQMOb77xj-WW67NfpTKlP-BcpfkxS41vxllw7u-C5ohYNhdnJNSFqADkueVT8fxr8bXzzkC0ot_7LnzC1pHstAMNymYFWZPLqh6zWWT3J_b0lXcQ6DQj0PctVJI0mVtnRFeJXXAw4Ha6QHNadvzRSXFzUHXY2n6E73ZwZz0AyeXJ8POkWhvvx7hHU5uSkADxzBsQuh-6YFlLdeVaOYTLw0XSMBwFtY9XjkrCPxqMKWl1-OACAsFkuwRvfKuHCGvd2J9fQZokRljK9RWd5Nv_kCeX6mA0WlcHJUgumV-f-GQTIuCuOrj2mmyitorN-N0PjeUnLNtx--ni",
-"rocket": false
-},
-{
-"name": "청송햇살 고당도 부사사과 (정품), 1개, 정품 대과 5kg",
-"price": 56500,
-"kg": 5.0,
-"per_kg": 11300,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9253978163&itemId=27373604333&vendorItemId=94339528085&traceid=V0-153-46a2374b5ee62209&clickBeacon=dd563b00-f7a0-11f1-b65d-35ead10fe359%7E3&requestid=20261214182930479210768969&token=31850C%7CMIXED&pt=1&slot=4",
-"img": "https://ads-partners.coupang.com/image1/L1YFhYlkKILBDlGkL9iVbOQ3GJqXmXRxyVbr6tF6pUHbW0-rHUhfZURl_nzbaPCxoE2_s5U8A7GhRmkBEgtDRP__IFV0MtrxTL0VJGq6naYkKT2F9R6c9PiAmxAzL1EqwpLSDKnWdfbg29bIzmn1V_xgY5ZPcq6y9d3EpqYNzSK22HOccsauaJXrpH6ylxgANO8wLpJGAbby3nRh_H_d_DBpiO2_yb1DvbDKsYX9O62mMmAub2V8cL5tW37ZPk5oA8hzF6XzZdBOE0bd9CrEnjka6HeI6d43Afjl3T3qwhMfH-a9shMp0uWPN8iWvPsgU1jg6u9Sj8ZGkumeY3Hx5UrA9MphMjY2yX65Fg5VmB4SGHsNxuP8bvKcKAf9q6GoTM8vG5Ge-d-PkXsaCup4c4vOsQKcbDQbyyv9YMzb7wX6zWbmdTT0LoIA5OymOXEVLtlbYYanflSt2usa_QiJHNQlHm8iNROtJoS03sA67foMw8YxJUJZD8nbncvaAcFl9WbnFNnsPjygWytQMHjoA3etMzgc-WA=",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=7501306793&itemId=26653604702&vendorItemId=75459809179&traceid=V0-153-ff48e8de2589965d&clickBeacon=44908fa0-f89b-11f1-89a3-0884ca2d912f%7E3&requestid=20261216002157848124149566&token=31850C%7CMIXED&pt=1&slot=2",
+"img": "https://ads-partners.coupang.com/image1/D00Ge0GionnzmqwqD7iV3Bw7W_HHWEp7Vgv4rX5whByckUpEBpiUMP3lPxfXzRC-RdmiFbHesetGZ6pnpBH-HOZOtlev3dp3S0X8FEIr3jcx1mSFo0VUUreUeGQoqPLVeHCl7wK4GVX9jt3UC1zMQWLjKx5usezb0GjZkWOX38ptuWiwOcKgIHxRln8RVh-0onEfw5jyOtD3Q3tFRaPCgpRC5m-sUBn5oIhy9w4d67f-PBpZC2laLwiDgdVGXdtuU91eVLNpsAcsWqFYSO-qD2yqizQRACPRYpwrOCMPXMlGrm58Wg8PEhNZPOAvHxtjGQ8SEV3GrCKVkGOsrXO4PDAydr4FG5Nms1TTDQT9klfsGHKxwYhMuTPJ5qpWri6fPVrvdxsgibOUf91IpQIb2_CUsiE1_VVSRt6Oh4fwnZUfFw1yBQuj3qX_mDDa2Jt9XpuXjkaWW3gy83rGQF-cLdNBoWhnR3QYoevBnB8xAAFVvJs6re6Z6_ofTz2QdDKIj-QLM2rE1nhf8JqiHjck3hQFDIF2quxXOw==",
 "rocket": false
 },
 {
@@ -511,8 +511,8 @@
 "price": 12900,
 "kg": null,
 "per_kg": null,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9842482857&itemId=29482460040&vendorItemId=96390559908&traceid=V0-153-2d4336fbdf668a02&requestid=20261214182930479210768969&token=31850C%7CMIXED&pt=0&slot=10",
-"img": "https://ads-partners.coupang.com/image1/XAyOSm4Hf0PQVLE8XAPknAtafP-U9Mxii7Xk0YQbraCJf33h-0arasZbsXSZYHHyL0IaSrMyRVRbZT2YZLV7G9HMeh9y1buW7hc4-8MKkrmZvuQGmyTjUIwVdMy9DnhKqTCpS8IcZKaEIYyev5vgLB50Llh7TFGCxN3IXF6_amtXUFmil1riGfOX8mh6NO5sCl7gTIhXkkXXLM4-WCZ5eLggU4EmtQtAGe1bQzBuxsZuCTF9JQk2jlOfaFUIC1X25yAfAhou7XfXa-d7YN2pTlCc2pEfzxLrvPeNm827vJ826EboLO9_-v_j8gk2-EADLi7lOLjqY0Js8zmJewipMlhyHMcIahBwQsIpPCl4niCn-VAdH37DoWIF3dRgalcgQUbuUH4K8feJiTo-ZmBNnZ88KItiAB9JuA-FdVm6WbkVtGDndCBkVlFQL7Uuf6_q5Xc5YoRQ1nlE7h7ewpV9vYIYEFPGze7vcqrXYL15LB0LH1Y_A0ttscWoHFX1iBR6co1V7Q8ZQraP0bhPntGf5iUXDHvf_Ezy3hAwfRKAzNz4Dos=",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9842482857&itemId=29482460040&vendorItemId=96390559908&traceid=V0-153-2d4336fbdf668a02&requestid=20261216002157848124149566&token=31850C%7CMIXED&pt=0&slot=9",
+"img": "https://ads-partners.coupang.com/image1/MwgfcW1MbOcBb5VWM3jBkZPCU984f2nuxhun_N8f4OCM72iVFg95TaEeSEI4lJZeT1JjxRGjHJEw3WcNcWsY-d6crIOsMN3y5Rh5frwBHxjAeUtr-ITrMmHWBHLMLNtffTjTD8tnFB3InyQ2KDDIJRTr8hnRRLuCluiY0bEtiO0yApEDJR2kS2Yj3we4fKDHIhSUNt_w9z6M4R1122V0qyySCbfEMhIyqLHE7ID0tpJxkJTQ66utT66OdSMO3wGV9x8b869K845unfkTCnOJQtR8mu5YEUcWP_JBmQCc3PafYj2q3McwC9xxt2_QyNDeVVbte2LM3aaywm_YKhN7JhXBvw6SlZ6BDuTZDL7UI5Pb7XhFqrdl-hu9uNPnpJYBZGJRvj9WwS_Mce4Kn6q0dRsuvDI0RhFVAhm-PoUDbnjwXXyOm0Ao8L6x9O0GIhC9dmtYnYRGSaQxNJErPmJv7sfXDvlp6seDIAA5GaG10Q9eX7dDUge62nT3I4hgp91ycA3hnR1k51j61jVke__D3dGXYtGQrvk044iJl7LWR0cgCg==",
 "rocket": false
 },
 {
@@ -520,61 +520,52 @@
 "price": 17800,
 "kg": null,
 "per_kg": null,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9811242976&itemId=29382608560&vendorItemId=96294277114&traceid=V0-153-59203d217fe3e36f&requestid=20261214182930479210768969&token=31850C%7CMIXED&pt=0&slot=8",
-"img": "https://ads-partners.coupang.com/image1/GrB3QUo67zOTJMeCGlqVPnUcstPqDMZh8PvDPFEq_R7bkRSTcwN1T-o7o2naZEl_NqJId5I1BqsiznZW7vQFB48py7XajEKUu8ucklehya7CSJdqCmubT1sH33Y8P-8GaQw5GtwMlhu5BcHoYZ8pIWhEzkoI0LDaMK2WpPaSzhB1UG6EX8ZiwVqleYYKQQQMKo5QJYFZB13BwH2lgCsVCLow1PRB4Wm3xb4icXXcySfnE96Qdf0YRBswW4J8xYcMgbXhBL350RluQlEQTqNAQPOe8_TlHdT8rBwsk8M69JmmbmKd06hXakPtXySNd5VmDYJ7s7bQ5nqE408imhGfprai1GYiQKd7zrtoCYtF_2Gu6r8WT5sLpJx819O2THVOiAeywr2tVmKu04BQTYdm2xVNXSQvWyv3T48TQCIDsnreS3n7Yiom5qtjDZjVYIpzUVgpV8Q4LcbLYcaTtCgsV1pFDBjWst2zYBXnLld1Bz_SCGwJa_S8Ac0jD6w1n-8RHfC1lwRqVZR5wecpj66AwCTlCSzwgjoboKiwegx7JvBwKfI=",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9811242976&itemId=29382608560&vendorItemId=96294277114&traceid=V0-153-59203d217fe3e36f&requestid=20261216002157848124149566&token=31850C%7CMIXED&pt=0&slot=7",
+"img": "https://ads-partners.coupang.com/image1/U1Fm2HR6Bxv3Whc9UwZSK38avDpYetms5cmXodugo2zuxIgQfKA1cA61J3585cu_SRhwZjqVXXwohHG2mEgs7pbFaona5QOWKyZNmR5sF3TVwtZkLrWJyAmGwz8YUiWqXAhQnjFvJGXmd0NLTZx3o26XXSKyfT6LEKnhc7bZKnd6v8vZfi6NXYkWsA46tK6sAOEdWWmq6E7IwcCOBNQ8LOsdn_U1MtSaGHHybqpMk5YwYKcyiyVLX54hPu5ggduoGAs6s_BnloP25Yym2So1ZC-2wPPQjGelkWWW4cvjOyII2QS7jMDDEO3LKlSF-7s32jzWIGIg9v64OYme7zrK30UAIcwos5t1aj8bBVSvJX3pc4Dl2Fr7wr8rE8Qb2iyYWOC1bLWNSjio0xKuL6J7A5hrU6Wp-DWFCmxjEJ495Zswp7m309n5ADwiIe4XoUxeqYa6HMiyfhInHOQO8DhcaxVmvMgMP3qQwgMyV6oK0GFNQ6riPkzZOFvAF-LQcouIQRZuBVrq7l58OMe6ZejiMFK82M6ZXGF0sQBlpXSTiydktOiF",
 "rocket": false
 }
 ]
 },
 "서귀포 감귤 10kg": {
-"ts": "2026-12-14",
+"ts": "2026-12-16",
 "fid": "gyul",
 "label": "서귀포 감귤",
 "kind": "r",
 "rows": [
 {
-"name": "[쿠팡1위] 서귀포팜 제주 비타민꽉찬 선물하기좋은 햇 감귤 귤 10KG (로얄과, S-M)",
-"price": 17880,
+"name": "고당도 제주 서귀포 감귤, 1박스, 감귤 10kg(M/L)로얄중과",
+"price": 21900,
 "kg": 10.0,
-"per_kg": 1788,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9856273633&itemId=29521136982&vendorItemId=96427861908&traceid=V0-153-ddab6f781558cc5d&requestid=20261214183046110212375527&token=31850C%7CMIXED&pt=0&slot=7",
-"img": "https://ads-partners.coupang.com/image1/3VKi0WzKyUo4ax3q3ZF5oQXWvatykDwWln3PFtZj8BGVpX2PQZVVZb9xiGCPsPK7Q5xJyckVPL1cSBFgp4bcFwQ2GE-xnEtrPRojrjH8Izi_bChU0uBgrqEEqdlUQk-nfydZG19tEDKMgRcOcrVK9Weyo8n0sPM-nkXiAIz7P5LxtDJLAaUkEWpWe8BnsYTIHgrQ5qLTV-YeJ3pxD19FGQu-N2eQDIHnCmdYxs6z0aotShre3vxB2XVsDgCQMCsSEgrAJWoZnez2ywYOhFHgc12d-Ho_87fCoDrS9ZB-9Nc2Z00mCMIVaEanhVMCl0ZchqcZfHkcHHTi6LDFfcAo4GPCBbT6vJNoQzldWBvvFGr2W5OaNsku2Tu0W-Zg8n_QVA0t4540VUIqjdMfgXqs-ycauaSHeJDHDsKjnb5gN3dw3Baxuc6OVipn69CmosTqT2SufSk1Jjkpya2CfaH5apUh4YK55C0syA-rF7Ez_M6IYMqVmHVCmK-9PpXUX9DjaFaiULUhYEg6V3jPhn08G_0EvSfPHF0bFXuHtU0Osqpf6L4=",
+"per_kg": 2190,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9182563757&itemId=28742038530&vendorItemId=94050288797&traceid=V0-153-c1fef2ea239099c1&clickBeacon=72e73390-f89b-11f1-8b1c-50f84a1b1fb2%7E3&requestid=20261216002315588067991248&token=31850C%7CMIXED&pt=1&slot=4",
+"img": "https://ads-partners.coupang.com/image1/l32lAmd-ysXOJJHZl-dTGSlgGm6pAa90JysaAnpkPyg6LA9G44iad40e4MdAwp1nWXWVmqE5lHUWHzwgfeyrruxCXjUz1Dld4Ax_7oHKVXs9D4g7WaD3Ex9dnWzmY0-azEcas23zNmwPufIGL6lhray4VZ1WzpEJcgL8I5Nz0uk660U65ubSOP7e8Igw0enyGQxCpTQPcFEDSiYPWIhaaXbWiolfaKU0qHDYiJEtAmQaK808ZcINUA9Z6nD47CFWcxdVuR4X6HebxZvBYPbZ96NC0JaHQPfUZswOAKhsuAnANbWu5FgvDb4RtONkWL_7WyLRPszaj2eZ0FMX6Jje2Qc1mkrtCKY0YOXlsDklBa0wwnPVTPY4RK_wenP4t5qFAOJ6TOhh2eH8zcwlWBEy7VUxs5FmcE9sEDaMjDT5TKHQqc26xi50uLsTP3DlPRXxA2Jo24jG8BH20jfgJgTi4pF10O7ZN0w8smKfO4H2Nt8VgeTl9I55FUr4yi5WCNZQKp3dRi5KKEE4meA5zSJzEdf_7QZjOazm",
 "rocket": false
 },
 {
-"name": "[산지직송] 서귀포 초고당도 제주 감귤, 1박스, 대과 10kg",
-"price": 22870,
+"name": "[제주직송] 고당도 서귀포 귤 노지 감귤 조생감귤, 1박스, 10kg",
+"price": 22800,
 "kg": 10.0,
-"per_kg": 2287,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9813387218&itemId=29389802299&vendorItemId=96301151119&traceid=V0-153-e1a8c27cc5cc1045&clickBeacon=0a6b8550-f7a1-11f1-97ae-d29aee599a96%7E3&requestid=20261214183046110212375527&token=31850C%7CMIXED&pt=1&slot=3",
-"img": "https://ads-partners.coupang.com/image1/ejz15xsmoFzezPWqeg2oXq2gD_5lxrPbojcKN8x6LekjjshrwazEeJqnBYoV9hS0o14e9G2UwdzjSSb1uKImjlLYQCxUwxaSiKpd4XKJ6JKII39fxRTC5ZAzLs2Li4UMEeY1gm0gU0SgaUUDnJMBkNJ_75Jt1-zf8APHhr8SfbrFPuT9Al1IoHjO5-0mD67vj-2QuFnk7_pZd1xBnrx7KOvtPOq3TlxmTpzdmPDT4lY9EjWl7fjx0hl0ORmIPkl5w6lkmT2H8kW9AC3XR92IEPUkSrFUCoUXCFZFTSS4P3U8omlRevPFH5ecjEGHeaK0mz3HhrYqA35h8DZ9aYeQoEWCBY6Ffw5_SWWkuC5b4XgiVj0J_vIsTTKffR7E2xTk5H3xAypdRrj88VEpBfTlqhLihPt2Ib88LmLn4EJzDbGNITeoi5gYZIV9jQlWEZZf7C2oa1Eqxm1ZPZr3DOJfGAa9wFDrDu1l4xJlFrE505dwWAXDiRC7MFw6ioXxJYZDrRW6eYunccFpJpM-lQ9yaY9gWac1kLAz",
+"per_kg": 2280,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9820632437&itemId=29413067767&vendorItemId=96323357058&traceid=V0-153-aef3298a3a3fdece&clickBeacon=72e73390-f89b-11f1-a020-32a19e42f02f%7E3&requestid=20261216002315588067991248&token=31850C%7CMIXED&pt=1&slot=5",
+"img": "https://ads-partners.coupang.com/image1/B02oI7KJIB0JCpDWB_pca3kz7KIkia5Kp_0V0c9itDC1LZqiz6jLY2a_Pb5ooo0C8moB979tSNVgLq0oKbj8__HdzPe4q5XWXiWpIxEZ_gC6aZFelA0JY32sZ3D9iIux0gr9kFIo9VfWtBPchsZZ68kFUhpUgYPgcR5RivLnuBsdwAZBjS8MGpZxRRv8rdTjqyIVhIPFC57t2XtNNXZGsLgrRj3IUSxMOAujuvmQH7Y8u4QjDKjWv-XbPx-kxythIcQUNj_tvmsGAhQS5wYrXzwmkoAu1HPjm4tAWjTL6pMtW1RSVYV7ahErmttyPraEeyjnKVxao68EXRG4l9rvk6iXFte6uGd2TX231-oZTzsFWzmF89mb7atuw7I17T84ZZMAHTrUBCcI5reJXv64iV9y8k3V1bdJtbiVg_CX1po1WT59XgVzePYIQKIuGIuzHbP695RFe7rXEDOSj_LqI8l4bx6fztxj-xDYpbQFBviwIqhOmXjBZE_M7o3D70ydHp2MKWuPNyX6JcCOHLu8NycmGmSASKAaz6Tq8pDyWbprmyAyGmWzjuPPn90xnugCsasMUMt_hwBbwdM=",
 "rocket": false
 },
 {
-"name": "서귀포 감귤, 1박스, 9kg(점보과)",
-"price": 20890,
-"kg": 9.0,
-"per_kg": 2321,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=6921848957&itemId=16718430198&vendorItemId=83900644272&traceid=V0-153-caf6baf6b891c4b6&clickBeacon=0a6b8550-f7a1-11f1-a763-c845cdfd298f%7E3&requestid=20261214183046110212375527&token=31850C%7CMIXED&pt=1&slot=4",
-"img": "https://ads-partners.coupang.com/image1/h1U_2Ng3FhOCurBMh4qz4zUDu-t7MKPcyh-a_khos46itO_aTdwRYnqagSOrp_yYi3luFi-CFz1J2apUjDuhdBWayiNCrPvC-1hD2ZRzSZynzKipRs5m2MnpErH5O8UYuqwk8MaSUeb9mnZDgZ3LyTC5SD2wjg6WlyB6ARrtLYnU0mU0o4Kcdn4ezemfwG9n_9MJ9RWbNu8w1owQ_Ij_29YvpX4rvfq6mOLgo0KK-WMT6xAFbSDF5dy_yTX3WyNykfvt_R45BDp7UvqLQ_bRW27y9IgVi_Jcz7vJklQumQcfGfSTU1epNC27N8ZNF8h69SpgjEppgKCDZTosKeKimtZpMsFEOVYdtgjnnuNewzNXCG4ISUlIo6wQ4pLpGkbhq6gGaa94tt-qlWqvF7skYYbfQsHsaj41vB-hGs__zV7QDHjvAng-LdsqIr94WhWJEU6B529JYDIrJKIUPNa3FVEmlJu-u4-XvNVbz0wcwK11bBEEmiH9u4HKbm1rGahDiWw6MW2iNZw=",
-"rocket": true
-},
-{
-"name": "[타임초특가!] 고당도 서귀포 제주 감귤 극조생 노지 감귤 첫출하, 1박스, (중대과/L-2L)10kg",
-"price": 25900,
+"name": "당도선별 제주 서귀포 감귤 로얄과초특가, 1박스, 10kg(로얄과)",
+"price": 23800,
 "kg": 10.0,
-"per_kg": 2590,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9810519594&itemId=29380108526&vendorItemId=96291870611&traceid=V0-153-d3927d2ee3797c29&clickBeacon=0a6b8550-f7a1-11f1-ba51-6576e51655d4%7E3&requestid=20261214183046110212375527&token=31850C%7CMIXED&pt=1&slot=5",
-"img": "https://ads-partners.coupang.com/image1/J2WXLduMDfHTkU3OJ4LsZsLcB4MO6U3n73AHxCwmWyEh7aYn7Rc2wOagKi_G-dLaRwqQJEiLOUqD9Ld6A_OIDF85pbJcV4Meo_9PP55eq3HgWeegs9jl9IYReQWkioLvR69BVBkT-ulrGdWg9is_xEhY_GPrO1reNvcECaI62zTSODcgVN7yRSXR20mPXPS8wkTYlglSB9Yaq-fDzj3MJ_SCmCTHtJWDzNr_TooQjirgairkS3WOWalp_l0KHHO6SuG_xSoq5yUxQ5w602VxRA0N2yiys7JbZ4OsrQYJGUgcjWsCWvkBy55xYBaax_oYvHS-qpmph41E-UK5-VhVpdxpTVZ6ZR_Jefo3GLjpkWGKSNZBw0xmXY4FNS4EXtAM809oZBgwyOIeUEukf3E2kgMuuLl46A3DJxF2EBzvQKYWt_TV2WoTs--2vQ-hs7jjHWJu4gCa1WTxoj7lnQmrjEaRXZHQxwbCJaK6ntfNFO0_WdDz4kediWvq-QgysTcnMkdswjWNsOXIDvnNHzcTkR0Vpmsg2PSTGDYbSOMk4umCyHSFgeu7zW3v3vplY8RFjVFZtaOdjigHsg==",
+"per_kg": 2380,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9773143646&itemId=29254806461&vendorItemId=96172859345&traceid=V0-153-b0d1aec3957f192e&clickBeacon=72e73390-f89b-11f1-86e1-ca08139c89f4%7E3&requestid=20261216002315588067991248&token=31850C%7CMIXED&pt=1&slot=2",
+"img": "https://ads-partners.coupang.com/image1/7XEfD2Sjh4QC24Bd7YUrR6jHjJ2nozosW9T2sj_5gLj_92FSdBVEpQsVPpXYT0-VidMtMgjKfo-6WuhgSdH2Bt4n0uPhNXt8iAFFog2qNJXYkcpH21uGZLjPCanTx7uyZ9vXe9iY1FGSwohHONnzV6bkBRy2_B-Km6S87TjERzTtJzQFRIahztb-q9buk0F822Rk8FsrzfUN8wygCENo5sM1aE0BWq6sW3QgV9XcQyjKirROp15Z3bHnlG9VK4bv5pSm37NSfD7i2s475rXVmA6L0nqhhmHhEVQU59k7zkYBdiAPVfAV4nhCOyQ0FWmrQTwMuCMhpYvnnalmKtF3ciYuK_Ksgex7ojohM7ra9Yuoyag-ZBP814pHXO_kTIQmdBmNwtfyOfuVxxNNcFjl8uauzSGHmDe-AKRz9IIX8MfJUXA7IdvPksjM9nvMsNqHZFZ3WMBVEMZ80-yszmnA-UrBcZk5sQN7j-LoK2XYIj5Q0_onHAlqk_YfnHBRqeVXkzOrxF_Cqdz8793BaPx9NCBjoyZ5q2GvUw==",
 "rocket": false
 },
 {
-"name": "[평균12Brix]서귀포 제철 감귤, 1박스, 10kg 중대과",
-"price": 33900,
+"name": "[평균12Brix]서귀포 제철 감귤, 1개, 10kg 대과",
+"price": 29900,
 "kg": 10.0,
-"per_kg": 3390,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9661792299&itemId=28883918974&vendorItemId=76331497437&traceid=V0-153-8d1f38b22d1d1a2c&clickBeacon=0a6b8550-f7a1-11f1-a05f-b898fccbf17c%7E3&requestid=20261214183046110212375527&token=31850C%7CMIXED&pt=1&slot=2",
-"img": "https://ads-partners.coupang.com/image1/FpLUNDHelo8Jt3hqFmJoGzA_Ap4qsR4yHWcQ_aqfl2xO43G6QoRR2gBTI_mWF1gOSXv0gUH1O2Fdkoj_IvilFmOh--H1oWlSWJphcoirjFVCIPNQisZIfw3YZAZJMPG6ZVNde3aOsAEHGTkMuQRROZ0B-y7ud6FSYPQf3K0mMUmWMasnOU_t0NCnI5whSMAUEKpEa7LzYVYi2BUbUH9a_96OXe2l8SJ_VXz9Nb_hRZcmOTMaq38lWcMNbBBI-4CGoFQpYH9pILN1pmdbzguhWg2sX5jDCN7ygCeOaQgwc-xs-eghE2sSn0Z_luVa3weLs8z1jzk4-PMZHJK_HVaXO0WDVIet3S3cP8NWhsgY9QAckWnNVSgXre0FtqUlzZBU_pdEMnxSeaBaWcFcgWCrEqvkTaPlW4gTBywM-KbblARFn9yRDnonq1LnxHbNAfFQTOqsDmhoydhYGTid5pSEHCQm1HJP9SW0UfgnaBKSFwpaNVK3nhQR91T5Z9gIt_3_VERt1YMXLF7yDvqoxM5UiVB67WlrY-GkHvDdegFbbd9MZq7JZwJZyMSD2bPhrAkvm0vMX54I4Au9",
+"per_kg": 2990,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9661792299&itemId=28883918976&vendorItemId=76331497988&traceid=V0-153-8d1f38b22d1d1a2c&clickBeacon=72e73390-f89b-11f1-9158-83da887ff92a%7E3&requestid=20261216002315588067991248&token=31850C%7CMIXED&pt=1&slot=3",
+"img": "https://ads-partners.coupang.com/image1/uM7GVGPdN1-uZbGxuI1m3qy-oEzNGXLFSJ_3wGtld_0DSi2wJnu6pyH63jN6yOj8mu-lj5MnRFIS0ox9LA_aU1Gs_ft7OTyiahrhLKH0HsFs-FoPEbKNU3i0n_xjnRaAOb27wSYQayfxI5-Rt-EqPKG3YlsZHy_DWuVgs0OEVvkavJCMVRp9trV8anyriJ2rXSaCRZt3akB6hL-Pk38vsO7H1C0gNXcsnHEPe8_wFIoOi6rULYt89udbgLAhX2_tc5S1P_PBUrXVgXAnjE3bw3RVacH4N0gmx0foHbHitcTir6Z7Kv7PyHb5T8Cfb-1muGWm1jBBUohl-FnLd7ptJR8XLykCyh1LGb1BViwT2D1qmiUenaTDr5Jj_00A_fGGiUib1hpWrP-7KBWE9-k4XcSmppeuLa0KXae8lFdhIgxTYi-45Gd_XeDj0rSU07EH2_fSt6FzkU4M4KogaumPVFOBMgrRDdhaL5kspdt3Zj3UPrZ_WTfCYIR6IUyG_xL70zQwm9be8eEsghaPMtr-ixOQMn77yEhXeDNHgyF0cEqenTVieuqGEt2YxfUbYacDkSlujAPMJtg8gqo=",
 "rocket": false
 },
 {
@@ -582,34 +573,61 @@
 "price": 9860,
 "kg": null,
 "per_kg": null,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9085072640&itemId=20525732619&vendorItemId=5574386645&traceid=V0-153-9fe858468916164b&requestid=20261214183046110212375527&token=31850C%7CMIXED&pt=0&slot=8",
-"img": "https://ads-partners.coupang.com/image1/kQrgl0GVNaRlAkIlkf1rr6PeWoImJZ5pmPKMWyNAXQbL-a2JrAkyCDkhqzDodg4rXyISuWjEldU8Z9OPnumVCfk7rMFshM1a2tnkoC6Xy_RFNsANH7gixybl407RSliDYURFSXIbAn5oyNkkLAef_LAZjLkC8_rLxOHI2jk238flx2hKijpHsCjmV32hw66s1iiSbvWU-iC858j-B0BIPYjjRuLUeo8ogMMM1NAjPa4Y4OAbBOULzH4KgNcrVNUCod1ppH4g-RZspcou34-1wymruSN-DV5pmEggBVP_cPTmwD7ukLJUJF7bZ3M632IXPwf1zLas63Cv5IYNA3P56svMSpP9xYkAU4jkJoeVcLNh4UMoDlQzJXS9V0BwVcu0MQ6EKjLtLEx3uzjx-tkEN4TJFAodGTCwUaV9ydylOVLuD7KY5Zndnydnz3lD6vn0Lu8tR2yBHZiv7Ztt-3E3Jj2tuQg1licPtYIll9WuTOZWKXWutGKYmtneNFXg8iGGg1854-CWF9F6aPJmra0dgMO5g6O-vStU9tnktLYeY0iMrw==",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9085072640&itemId=20525732619&vendorItemId=5574386645&traceid=V0-153-9fe858468916164b&requestid=20261216002315588067991248&token=31850C%7CMIXED&pt=0&slot=6",
+"img": "https://ads-partners.coupang.com/image1/kC9LB2nILxDRItb-kO63yZz7kOP-2t241IfXW_vhZdwqCVvvzJ3B4jdffXwU7v7IadnesPEQZDOfgnCa3_BKaJTPYfolyF7lWNEv75yT4Q9FfLuNgdgmXqIo65hEQ5s2AM1_D7v7yZjQ75fE8bwot_bsUDPMAoEmmro-096J0Y_OYUK-LgzQ1JsV7PtfI7aZbA3BsgI4FZ7NZXHVRxVFhNUf3r9V--cThXh_Bp63HIcBdi013sPGio0G9IixPxT0RBxW3MyLTFEGxpSOo6BFohrOUHJBD41ZTCFOnbNXVS6OJ3LQP3Q9vhn2brDGLadmakxIekSQrcmxQoAyBE35tkhkL1-kj2hm_wMEAMbXjWEqacfPAhxQAAXvSHXw1oDTBIoPhRRlerUI_cAWReVqd3LbWlH0qAQGSydaRfUuEVL1kqHmu83JUio39TpsXl4ZUfhK2KgDFvF2bgKgivpjE645iEm0ZJx2Qv_gQd4sz6bULHIWGBnm-mKjYiaIBr0-L6U998DyCwTxY3sWb6z4p_7CnS9QDDLdeYS9EYcOERl5",
+"rocket": false
+},
+{
+"name": "고당도 귤 서귀포 제주 감귤",
+"price": 10500,
+"kg": null,
+"per_kg": null,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9784099056&itemId=29292820617&vendorItemId=96208872535&traceid=V0-153-babfd86f1a9f6f4f&requestid=20261216002315588067991248&token=31850C%7CMIXED&pt=0&slot=8",
+"img": "https://ads-partners.coupang.com/image1/f3h_VjELLWxE1MfUfyQZysaQeJbMBRHk7tbL35CBMOcK2hvjcYK4ON7zRwyN6f_hBDdPlWF0P-uuvOqcRdDyuu2QH2-HK3dkjGOuR9JRjyYSIiUPSZwnHZlvy3RjQMasHtrwkdk8Ta2-Aot0shm31p-Mtvf86GBsrzKy8nFcnNmL6CaOXPH5wCwuR9y315gcRbaEOFE6N_NsYj-DuFbrWcWyaVY_4Z_L7x68OYQqDTi5nGZ5B17h-ptBQoWY6BeWBcM86znYgF7UNV2MPZdHxngt5wlCG7k8I0ojz43-TAKAkehpmFGRlAybUo-FpaYDJSNHMohdptzzEotKtVDIUr4g_O6Do76OeNkDJO8vk-0977hWydyFKTX_IoHVfPLxcAx9fvjK9PDjU153gvW-zB88MLgpEcsAu35Kgnr9X8ykYl7D3Qg3KVuoud_x2QbD27GcMBXvHJujKYef6Zoe5eO998MMhj90lJPwZEPeMhq_hh-POOlmKIT9zOzeUKEWx21itnOsiXpbe-Qqu7-2phhtEHqRFlTeaIQ3BosnfhQrtX_i",
 "rocket": false
 }
 ]
 },
 "효돈 감귤 5kg": {
-"ts": "2026-12-14",
+"ts": "2026-12-16",
 "fid": "gyul",
 "label": "효돈 감귤",
 "kind": "r",
 "rows": [
 {
+"name": "[특가할인] 제주 효돈 고당도 감귤, 1박스, 5kg 중대과",
+"price": 13900,
+"kg": 5.0,
+"per_kg": 2780,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9844639665&itemId=29489170780&vendorItemId=96397054121&traceid=V0-153-1ccb65a8fab3cf2e&clickBeacon=77f68520-f89b-11f1-85c7-51c837ede5ab%7E3&requestid=20261216002324078207134811&token=31850C%7CMIXED&pt=1&slot=3",
+"img": "https://ads-partners.coupang.com/image1/6BDEWja43-wle6tw6Bw-1OkVGwql_vVEK0hG2TXw_RfR0H9B8iHqOvWhyAoW07jrg6H856gxv31c2uXuod1l33tPDw5ct5AfwDW8YvH8WYcgMzvOa2vpR-d5zxaL0LMB0jcGgWnnzKcsVsoIFfZ_U2j4w3KV_HwPJXIHj5_D_M4Tl80a5O5mwN_UZ-5X0pSB5HlLUcbwNdcP2O0YsGmbqfJQMy9sg-ujBzHDXqkYo61Z407YPyjn3yPF9YNgEe7j5b1RJGhN9nTf26rcR4guZgVtlSFdi1pQ47MNPaMPMba5RtyL9kIqhIQgoKHpt7Ene_Gfdmm-R_k1KOlGezyya-6CLmCo2iu6rlm1owvrURlv4LBZnPmksCuXaTJEoIGe2OYdOv0DdmHHoWdahGGLQE30jvrBUaAgpp5qVgSXezemwbcn6Ir0ig917Zwgh_UMbSfUo-UAJD1bSSMqpvUI_YsEbnBCmi_UlmNNMNt1rwgEkpJKLYANwQ3QuKAQ5EVo4-Dy1nr4BGHGbhsdL2uCKISjVAMX3F8=",
+"rocket": false
+},
+{
+"name": "[50박스한정] 당도선별 효돈감귤 제주도 타이벡귤, 1박스, 5kg",
+"price": 14440,
+"kg": 5.0,
+"per_kg": 2888,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9842411159&itemId=29482255645&vendorItemId=96390362612&traceid=V0-153-fd32f3aa86da179a&clickBeacon=77f68520-f89b-11f1-ac85-ae9713887849%7E3&requestid=20261216002324078207134811&token=31850C%7CMIXED&pt=1&slot=6",
+"img": "https://ads-partners.coupang.com/image1/BO8uIwf9unIJbxyTBDFU9OscdNGeVQTSxMThkoNtkQAoESvess0AqA9Q-aQ7e8Btztrzjuf46bKxFDElAfgSCFaS6Nuq-Ip1Vl6beH5itEjvfFYJVteaVg-fiFjV2JCYaI7PmNGfBL54Lzxv_jbBanYa0wf8jHZWQvfyqkb4aO_dhM_S-IKK_0UcfKGdk2E845XC270neeoue3q05v_FhLzKph6u2EYBU4CHd0bueD6ruS2ogsa3AxvxQPkATkCc6gGezj1BY74I15xO5PGPYCLcc2IQ94kWdJXHzfh5gp-JIylzWUlgg8p_uESMzD8ZIecHWiSsT6VcaaVqy9J1iPEcqX9IRkdQl8eSRlCdwyM8UbPfBzjcPeQmVR9Nbcr6dTzAzwjquW2vZnfo52R3wNjPuOLuGF7rNsVRJMsF7VXySRGv8S_uWsWeztV4dBkc8yvNTAdV8CBrD7aXuyfjdW0dIlhJV8tkVcx9DVKQXhic0YsIflun_DYIZ3CT7vu_xnWRh37gu4kbPfWjRCUN21-2c3jaHDm6",
+"rocket": false
+},
+{
 "name": "프리미엄 제주효돈 타이벡 감귤, 1박스, 5kg 고당도 로얄과",
 "price": 19900,
 "kg": 5.0,
 "per_kg": 3980,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9847536200&itemId=29498061083&vendorItemId=96405618089&traceid=V0-153-cc97fc5bf740f8b2&clickBeacon=0f80ca50-f7a1-11f1-81af-e06896f63b38%7E3&requestid=20261214183054649019509935&token=31850C%7CMIXED&pt=1&slot=3",
-"img": "https://ads-partners.coupang.com/image1/kEkEdd7AWnGY__GXkEC4W7VNkpf0el0dGMCMHPP5DXp4hI-NI10lljqDWntlUdtW5Wz31OwrAsCRaxf0s7nR2LOvxBj8ck8fwb48uaNUgUnvPuA7PmS8tH_Y6_UxVIEi614xIxsnIP5Q2U7Fhe5u9sNC1mc_UIFtwYh3JS9LZKUKtcik6AIUf9O804AkEfBPkWDSrGAHhAWmieEiNRH9NVP2R59OL2g4Ml92icH_x4EaJybdcetOgqWVK4otAgleEbrmQc-FZRpWcWoFQY8oBGIQ1YY6XarhpHjaAH5lQGVZM6-rBuExdLQBL2oRoRnqWlH9TU2fO3d82OSKw1L7_Ye7uPP0jvnAAKZ97-az-B8OZLh1VdQoVLIyRoV33okdxsbRqQ2rEbyzcLK4NHRXm-l4LN5bBDvlRurO1xlbPFxgRJ4DFvbeEDCpl-NuVtTO0gkt-RZaIDsxRU1bSqGVcFeoioEZIESV2bBsUDkeIZeV8W5nJfhsNwUGlvwKXoxb42OvavqQEEP7Ga1a_JRzZeqEMvC-jptA",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9847536200&itemId=29498061083&vendorItemId=96405618089&traceid=V0-153-cc97fc5bf740f8b2&clickBeacon=77f68520-f89b-11f1-8847-6382c5446eb5%7E3&requestid=20261216002324078207134811&token=31850C%7CMIXED&pt=1&slot=2",
+"img": "https://ads-partners.coupang.com/image1/QoKU3E0kymD_2BETQhgenmmU9E-fz1MT5wPhK_BPIeg3FpeQwBrlZRB9TG3GH1c_vFNDWp_FJFd6PBYL45-SE4o8xEcBDvL_YogVyqxroBAqBLiSp0LiOF2LeZGe6xiq274ixg4d2cP1N7E0gHLAfX_0QAPpYlBR0YslWhYGnEG4DuyEMtLOctaupN7mqdkRGIUmCe6fLt5Cg71q5cvo85TFWYft8jh9t2bFz7V7GQ7ZUYtmRg_v1299q2lW1_rT35YU99d79i18LV5lBPs0ObtQ3UEESvUGlPieepGfs8ZbOkiqv5ULmvj8SB-_YP-Fa9ua1kp9QD71HRu5pfXryRIEFW2Tt0C0YwzP-IMR2N_EMjQVTPDWVghtrW6rMayCYNncJLPI70kbvNZuz0Wd9BT2ctyLcOXDrBX8O7n50e0Qpf4vsme_ule3rQIB1IHwRSzoI3p2R61bqjU0x9K8_Utbp4a4a4vF8wj7yglFdPm-hvbJDOJ3ieminGOaUrDffeWKcPUdayxRUSTewizrxvUFGtw0qK0=",
 "rocket": false
 },
 {
 "name": "제주 효돈 다우렁 감귤 로얄과 중대과 13Brix 이상 당도선별 가락시장 새벽경매 프룻티어, 5kg, 1개, 5kg M~L (중대과)",
-"price": 31900,
+"price": 33900,
 "kg": 5.0,
-"per_kg": 6380,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9781663592&itemId=29284327937&vendorItemId=96200851030&traceid=V0-153-55d2837af7860738&clickBeacon=0f80ca50-f7a1-11f1-ba25-65be6e9e1672%7E3&requestid=20261214183054649019509935&token=31850C%7CMIXED&pt=1&slot=5",
-"img": "https://ads-partners.coupang.com/image1/j0BBICcJwPXgDuPdj10m-LBvNFDy9UVJrw4JfpXNUaBl0HEi_Zz0odx0xPvgDS-hAFg0k6lyt8cucsM8fU60MaCQ9ajDSDMvhVbxXUfD-NYARO6n1N5HfcIeZB5mW5BHLEbJ3Sa4uk82AdUEcHfIPA0cYA_Ub_1Y_wiDVxuI_FlyH8pFimcMwrwDgpYrET1Eg42t6RXBgOgOS7pQZudV9TCQG-yz4bfav5TDv8UzNtM7rV-cex9a275rRd9Dzf4tfyapvrY6RqN8YqXf4ktI2w1DdIuYAdQgjpJKrdiS9xqh5W_WjS9ooJmBA_g1cax0Qubkp4xbQAyvvBAkCCPpJBMpz2J3hStT8H7peRcrLPtSRcEc19ZJ_UDdqezqFoTuWmbheOro-YrSJFAHloV0VDPLtFRVLSkYSlMPa2t9WC2aHkJGlPRqYXgWHixGluoISJTi-v0LUCfVUmMyPtv35s-NPe6JTOjtbF2RteHFEwP0w3Y5_VSQr-fz-eEE5CdJJwTe0NyURJgb6Kkb2oSCBJ5QmJHbrWIb",
+"per_kg": 6780,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9781663592&itemId=29284327937&vendorItemId=96200851030&traceid=V0-153-55d2837af7860738&clickBeacon=77f68520-f89b-11f1-8760-89684dadfecb%7E3&requestid=20261216002324078207134811&token=31850C%7CMIXED&pt=1&slot=5",
+"img": "https://ads-partners.coupang.com/image1/uSSfzBkzcB8CCnkgufI0PLTabaVB-A4gWuPoUDNayFEznp13fzArHQtgTzDUB494MIj_NzPvner5UBOW6q31f26Lqx6ThSx6BT19DHXn4Hs7d9DnQ0LzMs9752vmf55xixNYw_3qautVBeV23VM9ibgt1MCAWE7SM_xZQSdPhla1fewSgvesOCfzyan2RtPcpaRRIxSKl8IzBRl6PL-QqLlaPMRj2u8GOOlCIpr7yp8TMyX57JM9cmsKI2CRIhSMZLptZJMZ6epJQkdsxfkLEjCTSPNvB0Gl7hl6Ku6HMb9YRYB8UUclyYzx9O8259RPX-kl4-OG9guXoIEu09yD8YrBP2N413tkUJd71FcgwPQdcSQaxfY1C5AusWQ1x9unK0y_Vq2mofrt6EyZ4RSYWegfTeH89-PXVFc-uREkLIqyi4zU2V3393MJFb8KRu2xM2PfyZErqN0VrbYw5d3x1tWIj9Ai9k_8zlPk-CpzE27fCYPLPxv7ngxBi6M0nx5_T1KZ7QefYOG5Mz5_iGaC0xYAFj9dcVo=",
 "rocket": false
 },
 {
@@ -617,8 +635,8 @@
 "price": 12000,
 "kg": null,
 "per_kg": null,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9834854536&itemId=29458399027&vendorItemId=96367452810&traceid=V0-153-05da87af9365def9&requestid=20261214183054649019509935&token=31850C%7CMIXED&pt=0&slot=8",
-"img": "https://ads-partners.coupang.com/image1/yHd6_86I-aaWqN7YyGH7g2WZzk22FC2DncrSE8yxsGXJhbXMFhRSCoAVa_C4Sn4OCXTOxofREiWLC13xopgfv2YEqpR5NTaS5f__Jfigd_tfPD-wB_DZJ-sENCYC3KaVGyvIIPdumC7cymCnP2n-0KrT7S_fsT7pQ_Wo7pZgj9-6fq-O4SreTCRWBr-Jqf-q1wRVXzm2BN7DDiVfwZqOW7U8jKknPFe-EjpYPitIabSM7vdzHl1hqaRvKfGp6Js13CjD7dDUoDQbGegp5SNbBrXrgzuqZqHbiRThNCsmVUEZwiu6M3lHYFrCaBy2m3DZfB2x9n6kdSd9I_kArADPB-mNob9k3Hzv0TIHL-unJvtCTAC50ItpxcPqL5UQCIf-stHNEnPzvdv8OrIoYAu32Q7sPqGKAC7cNSIUhUEg3En9MnKLpq7xj2m1Sa5yIFv37xG32DVa3ZgJuciWzGWG-LybRhdy1rR6ZJmkHiSirPDROWSx7Q2-EhAOYsT3JzG1qkEW6bgVGHI7EYg-DEqVYO4k76APPHQUofC9Ie5upE-Av_k=",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9834854536&itemId=29458399027&vendorItemId=96367452810&traceid=V0-153-05da87af9365def9&requestid=20261216002324078207134811&token=31850C%7CMIXED&pt=0&slot=8",
+"img": "https://ads-partners.coupang.com/image1/EC_1dgEQ-HTf9VtiELCnSBqQ91u7ae558yrh_lRssCWuEhghl_Bt2T88z9bdkDs9KSf86dwXroudRGEiU-CJTd6hfXmv2lGPuPNMX-cM3tEmRw3ttm3PbDFwYXdFkJRadf7QuFP6mFg259dp5Dpzr8_WNCvETd39-r1W3h29IcYOez-GIGX_f4bOyr3Ma6uyV6GwvYFGnlhC8Ya2PUzTVdxEV4EzmmJRPlFweNKDSafqQWWu_nl-GP-WpczcMZjb0IA2EQledX9tR7cVGjGm-Qcj7MNDD0PBBo10kUl0zaFFTXJR4eUDzcnCZrjQywwv1xfG7D8CmCO27VnEW8NtBLgrFFo7UiDg_f26xRCEXyha5G7qWoA7SQp5XtPecxIbu2Qdb3hGx5lsSQ1qoHejRr7h5gkRifFbvC2K7krIxTiXLa739oR8IWSzQyKDLj8St-Wo8JruK44JGJXYVSdmjIHbPjUAPiBClaKBNoROnp14Ik3YrTXGlLjgBKP8Do5cWieWTwmKNXr5UR3fPY8jyc4KtmMY0BX1H34lQP4jvvTUSA==",
 "rocket": false
 },
 {
@@ -626,32 +644,14 @@
 "price": 13930,
 "kg": null,
 "per_kg": null,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9469950890&itemId=28185739312&vendorItemId=94426808639&traceid=V0-153-37c4fdf6b356ddd0&requestid=20261214183054649019509935&token=31850C%7CMIXED&pt=0&slot=1",
-"img": "https://ads-partners.coupang.com/image1/iQ9-7dBSl5WkGJUAidw6xwle67lz8GB6xt_45zSamoXFiCEKd2q8RN1SQeutvv22E4wLuPqyM-PcaoYhmPJkynFuLsg1LJz3_sMpSygeYqTZqvTXmGeYQqTNfsII7rGqd5LGrE1w5ihB7kP7J3YFnKgx9-gK1BV44y9NF0PFQom5_VMC0HjUdQI8HU1b8-gBCv9guaPG1ZNMatjbB9lIGzSUFFmFuuGESz1AMAHum4_vQBlX_vObIKi-U3nSytgNkVkEIufNHfEYvzvJiu2G67H1iYxQL0Hd2Mv5rvTADE2YlQknfakWa3GZLPPrtGwennjjqkUq-6NqWE-FT434o1HzEk1YZZadNMn-E4p1YUzI0oJzvIJQA7TaFyWRjwDUV3BgdCTu1yiELsC3iSrLUUGg-2LFonoyrs-CQ-k2KChgaM9h8s3FmTgFJowZPuIWt6h_b9N1M3JkBVVywuh9cwzQyVtvEKMBbYLXc7XhUMa9ho_WQI2wqo_LCw1hmh21BVkVvddQ9VzV0lJhg02uxGxCsKsvLK40TlkQXPyzp0ZfUQ==",
-"rocket": false
-},
-{
-"name": "제주 효돈감귤 다우렁 새벽경매 고당도 귤",
-"price": 18900,
-"kg": null,
-"per_kg": null,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9818626346&itemId=29406649339&vendorItemId=96317144259&traceid=V0-153-efb00b82d8ac64ce&requestid=20261214183054649019509935&token=31850C%7CMIXED&pt=0&slot=9",
-"img": "https://ads-partners.coupang.com/image1/3y8DkliRV2H3xVbU3_80io_TcyiAqybmLLw8LIim_3lGzRXEwb2khjRSwR7A6Dac57cGslUt61VriyFlbrO4lS6me9pxK22Xl8RYtIg9Mggb7ujUXOO-_d7mK35To8r7DbEJdpD4m_pFz-rhtz04p2kKyeteu5mE_8OmOtlcEkrcLDbp0ziOHsUCAIOJzRNCwiBpKh-rQBmuY_iGh4TY7jkWFY-eq_t6t3sJ2Df3mTJx5aJBikGtpSA52Lm4IoDnfHbpLrqgrIkgcJFlq7daBNNoTkbFqqjVRNjEYS43vzRyWY2WiO5aADAqfmOMGg5njkW8Ih9Z8mU-K9U2bFL5J1u9vwemnEi2DYv0WPywlT6TiBp8O3-qmGRN8a-iqkm-d9S4XPLg4H_TsJKHR7_pmulQSxTomyqWrKNBr8cKD8JnVCGP8DhAwW-alj4U31MTnFlcN4usQLh-sODcjynjdpn8kZsQ5_NCQXGAFG33n80z6IkIIyhKisrdbrTrlpqhP3TEATKqA5JvZWEYU3rJoUO5FhyIA9zT-p4BbPgWGhkQeHc=",
-"rocket": false
-},
-{
-"name": "[100박스특가] 효돈이네 타이벡 감귤 고당도 중대과 5kg 10kg, 1박스, 효돈 타이벡감귤 중대과 5kg (실중량 4.5kg)",
-"price": 23800,
-"kg": null,
-"per_kg": null,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9857659012&itemId=29525201725&vendorItemId=96431771441&traceid=V0-153-07be79b791fc9880&clickBeacon=0f80ca50-f7a1-11f1-82a2-960d8e3c9865%7E3&requestid=20261214183054649019509935&token=31850C%7CMIXED&pt=1&slot=2",
-"img": "https://ads-partners.coupang.com/image1/d2dfQYhNl5DT0AFod9EemPBm3APXGKrXzPL6ov4zHsrflATn6eSz3Jf_aSviyMaoX9SEhobgagrrwnWE2EpDBWxtRFJkrSHLEHdndJVpjzr7PWGAeooNHYYt3sB5DS_3QA9Wzn47oJP8DOzTXH8OZdUNgH7oaOSVqVz9Grglyb_I3pzzMbt4f9EqJSuAk6Kx5FP1DN5rOdwfhQBkVh1jItAA2s36swuXvFpFAthj-8v22-zWHDy4QBZpGIRifXbLvVmh24yfdj-r9NQyQ1YzNkIdSsDN1ZsZyfSjHZITIYamPduZFMi1qn-OEV5yxUCcieRqMKJ8oeMKMkItiflPHCTnarUaOWwENlXUGTccnT1rPmG-Cnt6LjRKqBuiPTXXEU3UebPE5jJSWrSiVZA6Eu1itl8Ph6BvblgEAz_aqQvo-28mlIRWGe2RPmNCMutotM60vkhwCpI0Ac0wWNAkxg1TwtBfQC5z3SD1fcdLObzpaS60sRZl_iog9dU2ZCLr6TB4fRfaFN2BBG8LQ5lVgQxGFcYh-ZG9",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9469950890&itemId=28185739312&vendorItemId=94426808639&traceid=V0-153-37c4fdf6b356ddd0&requestid=20261216002324078207134811&token=31850C%7CMIXED&pt=0&slot=1",
+"img": "https://ads-partners.coupang.com/image1/UYsbQgM-HNvdBKZAUWWP7vXLsKcntUQMm6rFncZ2JYJjnQZTh6Bm7FY02JG-WTnfSj-l6RBOx2PLnwPIcG7JSx_CEg5Rtt5jlgE2wduVfWbbyGYm_C6vddchuwUb38eEqsGLbV3Olzt2ju53vj1UQcVqng6cBGSYq_mRcY2Z5bCJM87yZpCR6REwUmX5pmpGCkHw8OSjjYxyczE-kvQqDhczPs2kZ7BzLPmGnpJ1laRu8lr-7pXVnoakECatDYCzBxsOAx6-xnznWER325ULUjqVTk5IQiE7tkPS97wSPYPEp5dGdtYIvdC2wxfgz9IIm93E2U8XqLsLBq2kNSDwzRAnTs_kiBAroyy3HGpWQ5cuANI4wywPsdUBSgyDZ-Pf8FzNj2E8nJrLIe7UNiq-7AaARuPgf65W4kBXQXRA9E4bLgsw4FacTpNoZFHGvb0Hkvk6sGhE2fh0LPVLt_-oi2ATIVGG0RA7o3wLFc5jL03d4jmiRmAAeeb3457Pxj2D0AOUD0-7vrbP5qhXuHo-iJUM-nAuMbegbNtK_Mn3X3vl0w==",
 "rocket": false
 }
 ]
 },
 "논산 딸기 1kg": {
-"ts": "2026-12-14",
+"ts": "2026-12-16",
 "fid": "ttalgi",
 "label": "논산 딸기",
 "kind": "r",
@@ -661,17 +661,8 @@
 "price": 21900,
 "kg": 1.0,
 "per_kg": 21900,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9840276776&itemId=29475485748&vendorItemId=96383864840&traceid=V0-153-a8f6d7612e8ded70&clickBeacon=149042f0-f7a1-11f1-8dcb-8d1dde92e3b9%7E3&requestid=20261214183103096308441841&token=31850C%7CMIXED&pt=1&slot=2",
-"img": "https://ads-partners.coupang.com/image1/3gQb8QdyVhSmwFug3mfIaMrif2vWlXpmNW-moOx1ytjnj3MN-cSEVNz7yZFytR2YjyN8MkyP_G_1BI4Jc-AQW9kV0nZMmuSE9qSww79MyvKp0bZpbOhxlE66RD4X75SsemGS2m_XtICdxMW3egSUnxl-Q3KrjAuSLRsJtLQw0amRnnOOsr64ihavEx0msC1DwLgeiyetG3nDpAiny_YfhTYluHTCQ1VvOcC5DxpxARhebuie3ZOilC4ouqwD6NOww6dHCwxcqWOis-tUf5vzA0j6xf-XwTGHe0L39BeOz5gEC9TarhJp7sluHQBzUU73BqBdZxBzQvnCMgJ2TLi9hrRAWEATvY7VkQJPVS32q3Z0H1ad46N8rPBVJ0A0opYvB1GZGWoXNkM1A0TA-WrXpAxsIVb4finhhrUxUdffIcWv5Pv3q1EMsEuXEupECYjQFA9FDRhjZctW1Sk4gUSSJDRM7i4BDvDHXqeQl9Id0K3-FRLoxB34SJdOQjISTrwLIab3hnSSvDWrQnXYtZ2WbLbM9Mebd7Vn",
-"rocket": false
-},
-{
-"name": "[초특가] 산지직송 초고당도 논산 설향딸기, 1박스, 중과 700g 1팩 (40과)",
-"price": 21700,
-"kg": 0.7,
-"per_kg": 31000,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9838061779&itemId=29468863866&vendorItemId=96377521592&traceid=V0-153-83d3edc8145687b4&clickBeacon=149042f0-f7a1-11f1-99a0-42024eb342bb%7E3&requestid=20261214183103096308441841&token=31850C%7CMIXED&pt=1&slot=4",
-"img": "https://ads-partners.coupang.com/image1/ICn9DDm6qtW-ReAJICTIrIvtNgfrqlHu4nvxISxLxbqLZFulimhtSvSZCg1G_ZqZIaDl1G10_ZqaTSKqOYPcJPJofqGU5EMINWdHMII14dV2TSjIgYO7moker6ttAzCHlCz-HpOxbLKdPC3AsMBLtjGMj89R9dT1kL1ZlcjRm0jUJHnVpyzGeV9gP4E18PIXrV6jenkrLJZFfv6A3Ge_zWycVMEfkFe8GqaHUFVHvMubucib-t8MNMBkBEGNAvhW0ekF6B5Q5tuWgv1qEzgg-dZPFKI3JE2wl8_LWakGRzFQJWElSibA8wByxtguHljAduj3qxGWmunAdeLmpNyTf9X3AF--39X01iO1KngmmITeZVx_31pOvQt7UBTc6KMGtplfj80NCEbyRMVc1AF_y8eq2krO-4_z8LWachrA8AxxOk1v7mLgquR0xV5CAx4-ohrm0uG1Zc5RWyD7e5lgMLP39qEXwDQT2YZ82WhAoBiq-RycqENORqwvMILva7uWRKrh1m3wFbt9qTUPzua3Zofrnyg0Uvlrv2g=",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9840276776&itemId=29475485748&vendorItemId=96383864840&traceid=V0-153-a8f6d7612e8ded70&clickBeacon=7d34fd00-f89b-11f1-8d70-88ca7b20bc34%7E3&requestid=20261216002332884091600256&token=31850C%7CMIXED&pt=1&slot=2",
+"img": "https://ads-partners.coupang.com/image1/1QyqjZRXZM4RsvxF1ftg4j5yWKP5k-Kl85wniMtdcXnS3j5ksBwu6BesY0-IeSDodQ5-EDqy9jaTGB0woJH9PNAtHDm9dmgX_LL6D8RDVXrm8SZ_pUjFxdk4hHS9EbXjA2zfA3pWJuStp1afABOw16V688WEFLE0hjuCeBhMlteka9KFitEAiVfJnEjI0gjnosrAYHgE2XKjhBu-n4CH5xPYGJCLaGyFrbHf5ut1MP7fGN3FRyHWADPhmm2TjIFDrawIU08wLPrmGA3B4Cu-wSKBV5_gy7Mj4CzJvYSng6bSP1xZtl6lN1yRv3IHOj_hid-VaIzQk9EEd3iSWYLuStKvPCSL9HRQ-jnFh2hM7DWUgV1YCbS7RiJJzC2kVmcIJt9hqnkTrUcFwijYqXGH7KJmiK3ubviDmWv6PSJ6CLHH3tjGRYxViF8Y5PdyzV_x415dJ8H491CKyE9U-g9qscMQbKAHWEiBGR09IdyJy14nVuc2Kte4Tvek6dvhGIDqq6jyF02Wb4x0QVkj3QJeRzTplinFpTzv",
 "rocket": false
 },
 {
@@ -679,17 +670,8 @@
 "price": 27900,
 "kg": 0.8,
 "per_kg": 34875,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9849102182&itemId=29502240184&vendorItemId=96409676587&traceid=V0-153-589d81b153847ccc&clickBeacon=149042f0-f7a1-11f1-962b-e17833bd1fce%7E3&requestid=20261214183103096308441841&token=31850C%7CMIXED&pt=1&slot=3",
-"img": "https://ads-partners.coupang.com/image1/tG0kt32TAuyBJX_9tPTvHxy0TRTJjiGUSIO2zO9zDubCiov2DalzNCeQDBUs3cUCru2UYqtashqP_9UWJiLQSJ-rz3fHuvJIkFU8-ZfBgFXPC5-gTgCzF04ZEqEjVE2LE4ihVLpbUWMWAit33sF_7O5p2rWEWlPBCph6Hmc56UcYAWJbsdM8OWtUpi0bXzTM2myOgGuu7IqhZGUbYq0nU--nHUkhh-tgoTQTc9vasaFvP3V0pzfPyoAAd3qIjdfJsXBuQ5J6lKJhOG_pEFR752urvp7y9ajp4luIYFHvoQmDeNIvU5QYugHYQR5dQAFkck22m-NRjqcH_MbmNBbc5fJg05BeqBowWagu_YfY3UNb9DIbpI6sf9r-43-IKPTzyTsJ_7s1rsBTRAlfXORq6qLW1MxrLbW7_Qc7eCMEQDZLGyZpJwBGp72J40GemcCpkUWfg2XlnjLC3cxs1tnrw6lEBDz3SX0VdBo_LTnitUUUHO1d0Yh3G48kgD7kDnYxfLmHUa-HSILgJ5DukKpUzDa1hZXCjWf_",
-"rocket": false
-},
-{
-"name": "냉동딸기 논산산, 2개, 1kg",
-"price": 35920,
-"kg": 1.0,
-"per_kg": 35920,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9840694212&itemId=29477060378&vendorItemId=96385398101&traceid=V0-153-6b2d3c5c1ea00995&clickBeacon=149042f0-f7a1-11f1-a4e5-1b92acb2dfaf%7E3&requestid=20261214183103096308441841&token=31850C%7CMIXED&pt=1&slot=5",
-"img": "https://ads-partners.coupang.com/image1/q96N3RgkEOPX1-99q9Uo3FhtEdZWN3a0p7b0xOu8GhzTdkVSpbBIHBkoXgK4OdGx28U2b9yxFVSzreIPs4ZAF_ucxGnDLdld5QA35LcjKuSvsXTTqV_JiuXB-vqpLgXCMIM9_iNmnVzsDOryu0jjybA4169pJTSpXIltTHtA1yc1TrArAUXzeZ4f2UweS3rMnY6CISSCxvcEYre9BdV-ZKlvnB8jdzeJetF2zYCvcRu-mY-KMUDkh9vYAMbAXk1GBtqcsf5pOFDoyEcqm5Dt9AHSWt7FdxSDPXfF9C2Gpx35qIYGOmfSaJjOOIMl1NQ4GtutQ8BHWO2F9Vk6MHOOMk7DOPB_2VmASrqjEqM-jzYZ95Q8swJgvo1eKhbUJaybKWf8-ri99j_YQvecQDZls7N0PPWHafqwnx7ChlkAgcvMxxBudoDDioeqfBx81VJBhJDyzh7JN57fhbuijDi8Y0QHY6JyUA2tTZ_BLti8Eo5LGDO0xMu_qvTL7jbsrpAJbpW02z4PaWjsUYHjxyL05SM0uBdTTbqW",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9849102182&itemId=29502240184&vendorItemId=96409676587&traceid=V0-153-589d81b153847ccc&clickBeacon=7d34fd00-f89b-11f1-80d6-f2b238a513d9%7E3&requestid=20261216002332884091600256&token=31850C%7CMIXED&pt=1&slot=5",
+"img": "https://ads-partners.coupang.com/image1/7ZZaVH1q-X724vW-7f8WDh1HJiSC3_bxyNfHOb7W5Sn_4o38ePlv1qBPzbKx2nyS7ncMGzk_catUDv4nQ_oGPyTvtUXEE81Z3n0gkpnoa26ZqJF1mOQIdMjc0aebJa201riB9lM8raN7u304Y6nRp77RkWFvS-VbBjQK1x8u5y_Gtz_cvALVXgkONwNs4vbemVDsARSuFW8vgcIs5yKGOMYCD605E_ddsV_8fmipq3q5SYdZgRgvwMaiq5TAYODtZs5Aa33X25qIbSneaLJ-_yqu7OJQ2YePmYjDshUlwdKRTaX36ugLK3OJ5dzykK3vdru_j8tiBVyAqUHshkmQevmOB8jhQXmbmw96GSwWmddneZMHcfTsyrZPYCsT0B-I7CdfV2sQxEs43W_FZedzdRAykUQXamnd44Nl79-p9A7WONlgCTAh3h7X-Rv5dFhLKLw4-qBzxlCXeEX7lG-OreTkV85NWrtm4BJdcsJgkC3f3-1832CtAWn73ozcTYEYD7skgv0to-ql6CduA4BZYZqMTj6eHUo2KQ==",
 "rocket": false
 },
 {
@@ -697,8 +679,17 @@
 "price": 16900,
 "kg": null,
 "per_kg": null,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9870150846&itemId=29567239061&vendorItemId=96472093251&traceid=V0-153-a14b25aca690563c&requestid=20261214183103096308441841&token=31850C%7CMIXED&pt=0&slot=10",
-"img": "https://ads-partners.coupang.com/image1/jZLQRM3cCx8VnlFXjXdtk4oln-cY_psGDIWCNl8sOXLlUYBlt5Tn_EaCsx_MVZqp87gxqVsNrgluGslPTt9CUXBsOLL8c3GdeRioZXTuLR8W-RdfCfgIhg4iEel-BHdSd98N5m8_pPB5oA0Cp1OaQ-A4c-FLNJCKn7kAf8rxyP8bb69bifxMEpn0UtBOSTVfGFwpcFSkkzEQQOZX14B03GNZ5dFyhN2sEtHoZMH5Y_mtp2f08Sz8Yysn6MrglEDJNiHdt_xO9OwkChOyNfa6EyEt-eYZfJr5A7tEKIuZCkWHA3Vsg2AUeuu585NiELMx2gJJyAtifBaCkg46nEjyMLtDProge-FOu0SVt55AM-HrM14UFzB9K6-Z7g_aEIUxnIbxk49kHTiEJ1pvdM4I9uD2IdxC1m8G7Gf3i3jprp6yw35x5ealrDFTrBjsqnJN7a9LPGGxnn7NOzsjD8PpfDQviP4NlY36_RybYEh4cq9tCU-j17tD97TMjJF9U4LdawxGueW-uD3GDjXNtWyBdQepO-X21XHlJ6SSe4Jz5sm6BncO",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9870150846&itemId=29567239061&vendorItemId=96472093251&traceid=V0-153-a14b25aca690563c&requestid=20261216002332884091600256&token=31850C%7CMIXED&pt=0&slot=6",
+"img": "https://ads-partners.coupang.com/image1/mr50YaZS7PIye66wmmSKHEu4WZIYgOlzXqDY2Q_ruC0I0slkq8mVJ0rEoywC655gDQmJ0_RxlniIEp3RENS7sVNfQJH6F5VzW_h6U3H1TOBjzlk9FpNg4kMZgzQ_lwXmNbxLJGyPQWnHBHCKn5qqY6cBMb64W30hXnBkXpNfnZIPhcMqJvRP21E5hzNH3OgWVNAV4eY0Z_fvdu_OHoYhycUI39M4uHfBa7xWz1XPOHI-GSs4iQh8ogGHQiAD_vOtjD83GyRj1eU47UY5WwpUz6EmV4KsdZwtHS2HvQK_rmPJXj-etgFEKz_jfRymzuKZYXO0Hohajb5yHbekPpFi7uqy74Wph_ZkzVmr50DXhg4nqLOQVsGo2VYfox-w1xi7bZppwYplDRUzvWDd9xkYzx_liYw9h4Q0oZ4H-T4rrqg6JfNE-FgqdI_skmnjieNMoG3W2-dweTsvT9EFuRUpghza4SEJ_IwhRt9alkKlABdhW38N3jD_MLQBp73fBRpT0GGDChBvn3ZSRMICyqlV_2xKXZuxzZdU6UEGv2Xe4tsHjGuM",
+"rocket": false
+},
+{
+"name": "설향딸기 국내산 논산 사천 설향",
+"price": 16900,
+"kg": null,
+"per_kg": null,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9867919072&itemId=29559670965&vendorItemId=96464823670&traceid=V0-153-ea550893b616e900&requestid=20261216002332884091600256&token=31850C%7CMIXED&pt=0&slot=8",
+"img": "https://ads-partners.coupang.com/image1/WHdgrnZCvyHGEfN2WGIaze0uFzJaVn1OAAEipTru2sWxwpej5TGUdDSuIjqFkfsBrJ_dvYZG4bjgQAQu56LmZDQlpOJZR5h1x39HvvGuGRVrCEKsblc8H7G4w46FnvJS6bfGzICd1E7Q_ZUV9mgqWlqZ4VGnFai5cpWP-fsvNe9ZSwJ5RwjdCkej-iEOv5wa1vmtu-ONcDpF-wSCgcAPgkA4hfjqv1CocN2CzpYng5czD-QaE5O9iR9sGdSaGX6VRfhSPGEoOPLnkjnEPF0B2pw295uINeRGiAOztzMI1nGbUXrbq7lzQWweqAexUAgF6AhHfihIqqeoxB-SyV6k-0Q-MtMc28Pjo8TkEgOy2S1TzVCKHgh-P-cLqNFP39wkhrOs8NTpSwpThzihj_n83yvYswEqFuQUB-Bl2NpQcpTs_RWqCZmt0wPGJiAotXE7oRo4oxh1r9PzaEuPtUdTSO90NtGKPCyUfZMiHUx4rQOBTSOXq9FlVFkj-qR6oMDS5bT0iDi-L7LP3Uro32NcGVC_UjeytMfut5I5h976eIadK5zU",
 "rocket": false
 },
 {
@@ -706,51 +697,87 @@
 "price": 24300,
 "kg": null,
 "per_kg": null,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9856773522&itemId=29522837465&vendorItemId=96429497030&traceid=V0-153-731c4afeff6799fe&requestid=20261214183103096308441841&token=31850C%7CMIXED&pt=0&slot=6",
-"img": "https://ads-partners.coupang.com/image1/i9WhjbkG1RCIY6Z0ixQum7ngCKwDbM9CaLyeO3ReLPAsZSWj5daDzR1uLuYeAhpmE_D9DdvQ4O-lXNB3nz9ItbrigOSglEPag7EbUoCPS92Ry_gjsEcu5Qo8LPBMpFtF4e9ZERaozrnu_mhQ1EwU_S0KZfDBoRoo7xGlRPMIa0WzgPZLtfBnSr5UYAhImFCxnt8QSFb55Ne9ZpKUWchhIrrSBXKNA5QEzplZRV3osY9rYjdZrBlC6GKfnUuHJM8VEnb2aBMz0tRK9vqHLHr7tLHxgAx2vCc6ELh3Ok3rBcdfK90VFLmrKRmyCrlm2XK7d0154IgYpMk-ZWoUvnU-8x5uCTE2NQ4-sG-xuhcfz-HAGxedqNSTdssuSEDwfWIBGCxMwMTD-WxmmycNnfQ7NprBwCdXlrDnn-dPqeEl09_oJsfmKPM9IEMsskuj2qK8wGgFnTGtDUtwBvLobObaPkHARjVQ4wAZXW3jsO5LcrWWnRljMJltr1z7TOQiSTxWojGLhZPA-T3xa-ld26ZIqi1wgXL2ExITeDCZaXL__p1hhbl-",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9856773522&itemId=29522837465&vendorItemId=96429497030&traceid=V0-153-731c4afeff6799fe&requestid=20261216002332884091600256&token=31850C%7CMIXED&pt=0&slot=1",
+"img": "https://ads-partners.coupang.com/image1/r7anpBYO6YkUuxSzryEqf3T64Y3DMTZUK-2CKeoMZHBg7btN6a7ldABL4t2M_SPsLhZVYhdAh6IkUTLM4mpJHCtcEExKoUXkoC9Cho5FYYgYCR1ezrR5VOB7aZNKz6VWYk8_L9zlGMJnEl9wr_2SOhP7WicAtCcJfe6ztUq22g9UZzGzi_rJH7rhmvi_rQFH90Dx6PZK21JBwtl9tSrZN6JHz4VkS34DSX3uz1_jtJmfuGizvIvYQ1CAm5S7NPFW2JOGRbXaUS5KdFYzlWBzJQ1OagvzAqE8pyZTeAYTUgMPS3DbaiBkacnu-5yQzqvsOZQ59--Kmga5FlTEu7865ZcE2dHFVc6iH8jmiOBFwvFRtObLGPYFpfjsSWzNXR_I1mcJ5fXMK2yBF3ldVyP1tnd7rv_MCSFNjHMUADemeAm74_RuFHqO6WRk1oDrDLajC1WMbDfRjWPzHSDfIG7lDhOavLYB8h4OXf2om1obUUUe9xE3_GX62Nv6Ko6jGJx10_GkxRKmqPyDPhxR77gnM3onAtAGZh_oXBcaIvIQRlDzUg==",
+"rocket": false
+},
+{
+"name": "고당도 논산 설향딸기 중과 산지직송",
+"price": 24600,
+"kg": null,
+"per_kg": null,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9856276687&itemId=29521146596&vendorItemId=96427870703&traceid=V0-153-9a33daf1655f6c72&requestid=20261216002332884091600256&token=31850C%7CMIXED&pt=0&slot=9",
+"img": "https://ads-partners.coupang.com/image1/HLll_wY_cdaph7LXHN1YNW55AgT6Upl4oRABguaHX3OocfC8sk8Pq94nA1Mfkk62vUY8g3sR1UKAmOW56ouok1maiIYIUIp6urnR8iifr01UoC4APA87mOhkTaQg-dy1Np_iaK_99N6hIfYH9DTt3SZ9suq7lhrWKQYidOBnVH93uzdHhNm6HWaX8PAbKoqR1rWywO41HP7YLI3sh5dRjmIA9xUvzUXnnKZS8iIJU9zlTkinOry-f98bpBaURXJM9G8NtuaWaqFgBFwQKKYyQRzzk_3Vpf6exXboD5guNMYfL1jqmwAHufaQGsnjvkGaAwR1r_-lx7C8aGmhyMZzFFXIi4eQBBYdjxHukE8tDd46MYxlhOb2julLwHb7Qj6pPffxwkwEBvV7aSp7gw9Zu0UKU99TbAiL7y_P7irM-sWJ5UTusEVCk4-H1ixsoqBAPRxrqjB15Kmv5jje-_9RSgCZbbMh0uipxH7Ghn9tlYxG0P9cI-xbgcxFUGXAeJMZmpwQQljJWROVnCVmtz1YtpY6T0OOrpxn2Pd31CmPF45jK4J9",
 "rocket": false
 }
 ]
 },
 "담양 딸기 1kg": {
-"ts": "2026-12-14",
+"ts": "2026-12-16",
 "fid": "ttalgi",
 "label": "담양 딸기",
 "kind": "r",
 "rows": [
 {
+"name": "담양 청수 블랙라벨 설향딸기 죽향딸기 프리미엄 특품, 1박스, 2kg",
+"price": 42900,
+"kg": 2.0,
+"per_kg": 21450,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=8710406439&itemId=25295965316&vendorItemId=86005556929&traceid=V0-153-bf8d679cec81e491&clickBeacon=8281f3d0-f89b-11f1-bce2-7bb96722d2ef%7E3&requestid=20261216002341793029346018&token=31850C%7CMIXED&pt=1&slot=1",
+"img": "https://ads-partners.coupang.com/image1/NtLnJYpz5wMWvTM8NvBdlR4h7hw48DdhBdtBiecU__HXI0nvpsbm8MSf7R2Brfpm5Oh9bSEQU-mvQb5mo-k4d9afe7Upoge0Hvf77MF81SFFaE3ioVSjgKUn6L3HSXH1RpmZM6WcP2n-ShoamiUb5Ak5Tk0I3DfsKi47Gd7_-FF-452mkycPGCBjWRzStii3W9j2JAbx0F2m1OPINaDwGt2a-asUZ-e-gxLDqunNJWy8BUbNABbAX40o2faJBlKDnlpWIoElSd7G0oeB1i9ndHzUFp79vbEis2mFH3AnCcK90U_TJoSSiZpAVRAZ1HSS0SSMuzEwjigqffEoDEeudK6L2BlrCtlinR6oS08xmdo8V-qX_cXJu0Ycael54HSfUw4F9h7LKybIVir9CmzEXTJAgIRgige_mOPKpRaKon4bELoIZYpCPtmzDTd9lOnGVAQV9d7fVJILb_dvHJ3uQSNqxi1FNs--i9KCnUnw2mcPB23XTQzXX-zWsyA4uiHU5xsJpVC2o-5Ks44_-hM8PbIGjVY_tCk=",
+"rocket": false
+},
+{
 "name": "프리미엄 딸기 햇딸기 생딸기 죽향 금실 킹스베리 설향 장희 육보 산청 논산 거창 담양 500g 1kg 2kg 1박스",
 "price": 15800,
 "kg": null,
 "per_kg": null,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9827151310&itemId=29434190853&vendorItemId=96343863372&traceid=V0-153-900ac4da5cb076e1&requestid=20261214183111697219611496&token=31850C%7CMIXED&pt=0&slot=9",
-"img": "https://ads-partners.coupang.com/image1/0BnkXIfE7VOatxFN0OZIi-_uBVFJvjb2_jRrW4GZe_Uda3MR9XgjtD9OgXFz6fP3pJ3NUhqNO0DDAzNjWQJ9uwls1LqyPep-6E8n7bNhyizKX64BXn7fMuhgnJFqyjRZJmbTjszE5W2C47oCelwV0eaJbdbNTmU_Ar2BYmMUxrqt_G7BCXtNqKFflR32SK37YoDPDNRhTxcnh82nc4sZQQOHKRKUgQGZN2XjLBlIDLwGMuHYXYd8R9hcRISbi8oUqH-_aUYQ9jylpjz7p--nkSCL-qn6h_bGoe-qLblkyXsTlP2G6rX2JbVlRlmUM33X6rMyskQsSbnhEx7vgSKiKhzwjQ4gATXQjctVrs2YK14XD81HqN3pRgDnfdoV8HzKHoJFl36e2KFb_iIPITBPPmsakvypn7VQPIuh9V04RBERxx8Md4lz9GualJKuVJDUJzAJGlwMlt_JNUCB019jzYRtBtTEp4I0s2jWNu2OUXE7bNm2Aoz-ToTaykZdHn8TZmLEDQ7vyX6TAosmb0k-o0M4tkENq0Ms4F8iTP6hcTaX2aFp",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9827151310&itemId=29434190853&vendorItemId=96343863372&traceid=V0-153-900ac4da5cb076e1&requestid=20261216002341793029346018&token=31850C%7CMIXED&pt=0&slot=5",
+"img": "https://ads-partners.coupang.com/image1/1wAYf9jAyeY7y9Nb18zo6SBOprP9N_5cgvKSzuDirJfyaMITeMrSnutVp0gtRx75A1VCWWgkNtJjIdIPrJRtd00m3mTKrHnVDavcMzwRYXjNtdcFHM5kWhZGYWtwCDJCcyC9T8AT3fePkfcbNwSnG0SsgVfhq30P-Ot1E9jA0-ShsshexQqIIq1od0jIltf9Sqn08W7ytdBp58_ccxnsJg-956WA5sPZpoTL36W7qubIvqOpq3ZlgWy78P6T5sHwnqgQiy5FRkBlrZGmC4GOxU-uBrH2krdSuR3ImUgXOuk47ou8ht4NCTlU4jg3wQ4OhQh6o1D8vTlmTkP8PCloiDC5dVVCWFthYLp1q5yhOfuLTvEIEY_Pi-5lrMNX-MaTu3DRgOwo2ppOkp-oL_4j--c2_J0SKq7rqL0etEFFity_TMmlMP0_JoRdoSezjZPmN-FYwT1btfjPeTgVrUCY6s3gr3S826MhKURYIZluwpUK4hH2Huu19ErULsT-YgI8EOfu3xbggJWLDwBOVo3IebUIx4vrHwuWaMx_6IBCmL8fQ2o=",
+"rocket": false
+},
+{
+"name": "[인기폭발] 산지특가 고당도 담양 설향딸기",
+"price": 38400,
+"kg": null,
+"per_kg": null,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9869577300&itemId=29565373213&vendorItemId=96470273172&traceid=V0-153-07adb20f1ed57c6d&requestid=20261216002341793029346018&token=31850C%7CMIXED&pt=0&slot=8",
+"img": "https://ads-partners.coupang.com/image1/IaXrNJArpGo-l-C4IQIPs-yUJmostZkGzmrSwkv9WLgMO8z0UxbvVfoqGKD5jFoEcbnqvyVz7iurj-XtT6iWujXCs5liri0W7gXth-AFoBnAiMHyfxb64l7FiTUKZJclpKITFX05vxv3ctU3CxNxEeREHD1zPRJRutHe3ugkJdU66xeS6db1p2Hkp7hhgzOrpj6cxlD9DDV-PxaTG1dhJUvxlsGPvDnhvKDketSD1moclOVHYai9lV6eKfHsuj-LC7O-1FE5vYyp0vX3rNEB1uVmx0cuD3n3WzYiqrTkH22rXJFbQ4fAKE2XAqhKiKimczdHZkQCRbT-QMC13-YCsO4gaeWBwK0FGOprkLs3mDrjbn-EidhuRLIzSyP4zKQm3l2fUEU834AmA82GGLw_PzqtUUxfUZByXl0bjq602hwTmtY0QBsQyh--ZRP_eVPGmr5JxRBl_QzEMr2tTCLeRvGdIYSekWFeiN_B_o-KVmVSv88keOWn603Au60C-DNpWfOalFNRhbLSX8IP8ViOnncdNAlGAKIUzLKdMOzehJB2aOAl",
 "rocket": false
 }
 ]
 },
 "산청 딸기 1kg": {
-"ts": "2026-12-14",
+"ts": "2026-12-16",
 "fid": "ttalgi",
 "label": "산청 딸기",
 "kind": "r",
 "rows": [
 {
-"name": "산지직송 고당도 산청 설향 딸기 1kg 상품 (60과 미만) 생딸기 GAP인증, 1개",
-"price": 29900,
-"kg": 1.0,
-"per_kg": 29900,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=7815839904&itemId=24701234135&vendorItemId=88275239175&traceid=V0-153-70c12559bdf71d6a&clickBeacon=1ececa20-f7a1-11f1-a239-fa6268c3ee96%7E3&requestid=20261214183120320195649643&token=31850C%7CMIXED&pt=1&slot=1",
-"img": "https://ads-partners.coupang.com/image1/L0qPVc0E8ZZOOTOQLykLkK75ANRF-9DB4ClBRwV1_eu8IxECElRIE56Z7QPn_rQnsFEAEMj6IviR1kxBDIe23BKh50EP3Rd-1UNi3-k5P4MOaRCEb34Z4pWzMb0e7jSbmMjdjjFh8aja7-Cz6oOoPqxC53YuisL3H5Ja9xU9wKFg_PCGFYWwdeOPMtPImMhvbZoiqlw5diA1XsMG3WSVkfdJ57w5XojPLfrhLv1dEbbN6ljhvbNrenmFPYToLXk9opVXxDrkaA2_IQwnAIEHg5CQYyDvVwii603GnuibWt25E1FShIlCaXp_B60u3Vk5zV5fwsh3nbYwHfuzAeHCP6nuIqoUnvqbgeHZWh9yVRa5jkug59p5Qe7jIHM4XOK8Yw8DveSYFoJ5cGka9ZG7tjLU4JM1rQaIlfWqJcoGSxp7sg2abyspE0puJYRlgIn9kysBlaEvEQHPwNCEVwtwwU_GuM_oT04NEg4r68euaAvrSQsMEZ3sM-q_FbSfENOqsqjkFUUFwBg2klvBqURGyH1jLxUUcZB-FQ==",
+"name": "경상남도 산청군 우수관리 인증 지리산 단계딸기 장희 설향 다라딸기 장희딸기 1.5kg, 1개, 1.5kg(장희 단계딸기 5*5/5*6)",
+"price": 36800,
+"kg": 1.5,
+"per_kg": 24533,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9867889476&itemId=29559578531&vendorItemId=92291808875&traceid=V0-153-536309b037a99a67&clickBeacon=879bccb0-f89b-11f1-89d3-fe33a090b5f7%7E3&requestid=20261216002350320085044399&token=31850C%7CMIXED&pt=1&slot=1",
+"img": "https://ads-partners.coupang.com/image1/5yXPtUsu1KKNMyZ558XDEnutQ0hGjEykSQbqLNO3W0G0w4MQaSBeyIdn45G93T9DobR_q7KxOwi3nDACSNrlR5q_kmUtfE2H69Z2KYeVrh5cVVmdHOLrk6NgSZFWOiYwz5XMMXWTmz2pOHOPnVkez0PuYwa6n20P1ntvaR5iLl8jEHA-5HB_KMqyDEKZ9MZOeMD_bT2hBruaS5jCEs4jnfz3ylBEa2qY9gkTBdWfGbsgkMd9ps0jhX3POGUlif5buYL_KP2bGo41BYVwIycAwnwcuXGT96bzu-y_Df9xO9bAq6QFkllpPNCzEZAy8apJ7Wm9PWHuKT8mZfPn-k2LRvWhjRBpBhYHo42_P0O-CyoxBf-7aJLApm_OEVLzGf1t_ep2LJbIKWhhrLwcGb8joI0ok-ckxRieZDojTKAtFxclNjU0dJ6Hf2-zNNO2KmQybXtDBzkiby4EB385eHPzlOOioi5EAOobdjT9gdMc_EHwvNAC68pmmSYh350wjnjkUpanSr0eDQUAz6YmnxZDjiW8AVs3li9glQ==",
 "rocket": false
 },
 {
-"name": "산지직송 고당도 산청 설향 딸기 1kg 특품 (48과 미만) 생딸기 GAP인증, 1개, 1kg 특품 (48과 미만)",
+"name": "경상남도 산청군 우수관리 인증 지리산 단계딸기 장희 설향 다라딸기 장희딸기 1.5kg, 1개, 1.5kg(장희 단계딸기 4*4/4*5)",
+"price": 47800,
+"kg": 1.5,
+"per_kg": 31867,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9253802157&itemId=27338774434&vendorItemId=94305060554&traceid=V0-153-e2f74176cde39efb&clickBeacon=879bf3c0-f89b-11f1-8963-879b7b00b7c1%7E3&requestid=20261216002350320085044399&token=31850C%7CMIXED&pt=1&slot=4",
+"img": "https://ads-partners.coupang.com/image1/sNMPBrJxe_y4wqn4sBkUhKZefNbkE8eNyZunCznsmUpnK3yi77fM9-zbj0tou5Jyp_ra0C7QhjXwIoOcj7TroMY3yzM0AnUPkTNm_ey9r2lvkBdRww1UFmG1i7SbhGJHLO26WENrgy49no9DW1jRZIAo3iGtopbnMZtAzdtcPhXUMQn20evECq10AVvNN9dy4DvNRtttMGbZWb317p6D2orkSELRh4qPzpX5yusZcvvkmeeqffFPvr9P4mBf8pzt19DdKkshj_IlYHKHRpXiQN3Nxu5kCEVbJn0XHtxtKuhgaP3A1zcwOE4dotMkigEXeIKQPY4JVJCvkfx-HB351oCyt7OQ2pFssPMyGmfGFwIoLsbyrCYX5fOu-qCvI8TAgwQVNxcQV38I-BTCxxXOeVxrH39sNLqq7fWPERZHvoGOWqQ40cPfpl-Qi4nNKdjacvHTjiaCFx98d0Zrh7ckWrgu3kwfTGDxA5__hoSGH8rHDUaBPR8KFxKVo_R1DO_eSCR1qxc3pGhR6h67OxsUeEy5OFOPKQ8S5B-5GyW45ly2uxlo6Ynz8g7-QgHcjVXNnPNcFzuAClp1Tw==",
+"rocket": false
+},
+{
+"name": "산지직송 고당도 산청 설향 딸기 1kg 특품 (48과 미만) 생딸기 GAP인증",
 "price": 33000,
 "kg": 1.0,
 "per_kg": 33000,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=7815838074&itemId=24701233275&vendorItemId=88275234085&traceid=V0-153-66168388c575f03a&clickBeacon=1ececa20-f7a1-11f1-b6d1-50476a30456f%7E3&requestid=20261214183120320195649643&token=31850C%7CMIXED&pt=1&slot=2",
-"img": "https://ads-partners.coupang.com/image1/Rz6BbxmIozQLYHyhR5KrcZyuPS732DkzjuMzQnJh051Rd-WF8lTrpFzVUrmolhBcdaByuBi8vbaZTGIvcclOnlDtHsJ-8Z0rI6ID7HCWAIeyANrZP1yXvFnfwdYIy5IgHtrOfFVrxcaHOpd1XgHwBpSlKIZ3xpTORo0nGI5E2DIQVtfnaE3J42epFZQD_mTbBvCGdTptVrUxFvPXZInMEN7IbcTC9ahvABgqKGv5I1h8TmYum0pbWFMnyj7wCvfhvEmuKLvtr0nfrMXWtl6jv2jNYMb0x3BP3TZQVldz4ZUp9kIQeFkD6WboiagM6UZPNIjnDGpGKLpGbmcocUEEleB_hmYAR79XoBC9kB46jMkTtKVXLq8LoWGPcT0b7vooLNeNDBQi-s9ZhyLxXZEFcQuFeQ4L_WHx4Vt_fZf5AXRPyTGBPaOsiTnIZKE3AM8larvb9zMkoZoPYaUqfOfulcmgaOSw1uUXTdBye-C7TLC7QEWL8rvhjKo7qhAooyb1CFsyk2vFkWVnhmBmsKlRXmFP35AI8Ec=",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=7815838074&itemId=24701233275&vendorItemId=88275234085&traceid=V0-153-66168388c575f03a&requestid=20261216002350320085044399&token=31850C%7CMIXED&pt=0&slot=3",
+"img": "https://ads-partners.coupang.com/image1/aii0Ye0GsDRlwMdhahwceNr2GF_IBsHiknhUicq4ibvrTRTLSlsSGmrU8ncVga_I5gibq4NBIc_2yR1N8p-6gi_OkK9klBzSkeBo9y8oqOeVUeXB2YairzLDw2znM6khXQOFouJa62eaGxHigNiWjvxUNcRCRxbE61HqrjRguX_uMM0uC7Q4TzbiMvOdsyKaAa906EzSzsq94SuVttioDJGdAYOvb2lxZZ62Tmt74S70Mp1UjGmSrAB7BM1j5aqHUhkOVCQry6mOHbcWajX6BG44_P0BhkgySZJMdh4R6BH_xkkKbkTdP2rjz4zz_4cNgEYtMcgJ1m9Zlh802IodeSgUEEC_SDOywHADykMp3sICdlFRYlDUWpBossLqelg_1nGah6gNrma_8-wSrpY1Q91RgeQfHV1TbXsckFUor0FJjVC1BA8rGZr0WuwQJo4iyyeShNT2vTgP2kSseUjeYHCgNSXW1GAuWupcAswzIcTY-uHF6kyHpF_bQ5OrFiosV_CPiQhCDtmawpg2fmZLNYa2H5w6wNNnJRth5QoPmsjMrA==",
 "rocket": false
 },
 {
@@ -758,17 +785,8 @@
 "price": 29900,
 "kg": 0.7,
 "per_kg": 42714,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9832521723&itemId=29450929625&vendorItemId=96360171616&traceid=V0-153-67e26478ce121111&clickBeacon=1ececa20-f7a1-11f1-9b58-e49ece771b8e%7E3&requestid=20261214183120320195649643&token=31850C%7CMIXED&pt=1&slot=5",
-"img": "https://ads-partners.coupang.com/image1/ZScXJMrTvJDNJ-DyZaZaLdtcbNwCt3H6yDB_OoZNH8D7GcVrPrcp0lxQMqHszzpSqaoFNs56CyjUM8LjhbJowmTjj0brgVZCzz2lpx0ORH-ZQD6SlRXbrPdzmVs5ROVLvHYeymM24DG_SdbN5LOe4OSbaw0aT3ScD2Ih6ufJIkcouubYVGcd9UoFuaflEw0VIL_M7AJ3yP8MW2Rxh9iep8dZw4DpEWqh_QG3J4_0f5Tq9QrjrdyJ6VQoOdw_xP5jBqCjSnG3CfuWWYL2xLgxeZlCfS9jc0RbboFAoIBi3iGoPLD7_YaEqZkHbdI67T6P8U2lRUY2x3oCufnL5Nqg0tseCblBOvKaHQCa6rTI0SkT3LlARvbvHjn1Tlk7SKQ8RMYXFaGgF_ODst3MuTFBgotQm-WFUlPxxj47GuvhCpajRtaaVLJpQgjvtC22BS_qHSIr7U_B3mcd1TGdMwplf_K6tpGUfYR4RIbvSgwwEymoO6U5TR3HEPDdIJ5Qe7xbj7rBvhE2AAtbEA3CQLugzxImkxFd6zc=",
-"rocket": false
-},
-{
-"name": "프리미엄 딸기 설향 장희 킹스베리 금실 죽향 메리퀸 왕딸기 육보 논산 산청 진주 곡성 고령 350g 500g 1kg",
-"price": 14310,
-"kg": null,
-"per_kg": null,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9793454783&itemId=29322437974&vendorItemId=96236575002&traceid=V0-153-c27cdfb5e8f69c05&requestid=20261214183120320195649643&token=31850C%7CMIXED&pt=0&slot=7",
-"img": "https://ads-partners.coupang.com/image1/Ai8RlCn1jNMZ_UYdAm2PoTTvfR2IroJMExDAdILA2bv9CCq5WxH3ECxjQp17dsZrQvI4a6Qh2bW1RoLJnSh1UeuutGe0ZwKqYH39fl_Oq6dP9HhET2srXJWj1lVZcg2ck8UmApyQlszTK-O0jMU9oC8Y5yCEzAdsh2iDb-q-g0y5QuLlXUplx_ygnc0btNRModV_UxOat8lrX7TYjig517tW1SqrTFkeRtviy-boEqKnIViie4cBt8vodYi0HxGxjiKEKoCF15e-pVU1XhnEJZSTVOME75Gd8qFpjnjOL8qp9xPHDEOsaT-a6VgOsQuDIOxFhnFU7Tv1UpB_rXhE6wFxyIO0z5TXGqIRWaqksUV_GMwaao-SqW705Y9DEghdQ8tSnhDhcbDQEeNtNstHsXB6zFj_jsB4_5M5AVr4pa80oMgDroOuptD9fxkfBPjZpTzB0jQSKY1eJdpdhbEWzTjEy39VaTO59qOnH5nsXwWSPgGqM8zYdZN3Wyni9LqiyqDjbf-ErEnN6SC56ZqwWjgPnXwUKZOndTFTpqxkZIpAnpYZ",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9832521723&itemId=29450929625&vendorItemId=96360171616&traceid=V0-153-67e26478ce121111&clickBeacon=879bccb0-f89b-11f1-8bb4-240813586026%7E3&requestid=20261216002350320085044399&token=31850C%7CMIXED&pt=1&slot=2",
+"img": "https://ads-partners.coupang.com/image1/20-XVs6qb6nRuRgD2_MCZm_ka8svSjwFvHGX46ljZjqMqcTydkyt82FC-HTgCUkqJ2djIIKuhwAETZdGcZSWz_zN2Dd0MKM6VHK5kABIe8Jis2xAiAd03kBg26_NcOwsSa1Lf-lWcgTjAtO1W-vWWUkEI2ICumAItG2_tzQRRiAMff56YZZW1x5fjLanvTrlpO_u8Yjb27Q5tMQb8EVlxKoRGMa1hX-q1GPMmegwLPF8F7Zy6JjdxvsNE3pnJ7wdEyia8A99nvcO0ZGjeHYaggagaPlNDkqXC9x0FzZwHbTYdd_Z36VUwU4bhaPfzp2qyCrry9jP5Jsx1AkMddJoCyaD1O0CzqHhWhapl965DB4F0acK6Tng1DWNfOiFusIJd74tQdrrc9kAXlb8b5QfKpehBdAcQsbejgIyHnFvYIutE30bUhBNtnghg0m0SDRyzitrPUrYurktbmW3io7Rg7yWQPMRYWPW6ACqUwvx9kTAEF6Vze4ZCg-fCUT264FPCRAcBJ1cHrYtqGTtFoOk4brROHOmgpKd",
 "rocket": false
 },
 {
@@ -776,23 +794,23 @@
 "price": 15800,
 "kg": null,
 "per_kg": null,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9827151310&itemId=29434190853&vendorItemId=96343863372&traceid=V0-153-900ac4da5cb076e1&requestid=20261214183120320195649643&token=31850C%7CMIXED&pt=0&slot=8",
-"img": "https://ads-partners.coupang.com/image1/Vxyh5B3-1QO7DxFZVxzqQCwSqjOQP0YDCA_6f0Xu_a7uL4FJkR5y891_Em2chN13c8GASLftaHVsj0ha3Bb1pwxoOJaUs1L9PtEbHLd0v1sDBWVyNg7BiBCO7oGpC4VY_ZqeQWkI7O0porEyHCgDp5FuDCe785_3lQQgJXlhroGBvzTItCjbSTrggubuFBmjl-anSubikpyhegTpzWpCQiUXhYjgX2LrWPd1QgMFCs0k9eVRr-9RY_A4mUc0XBYju8Zh56rHPfJtWfiJHrZqNFw9zz1Xk_6XhGqIZDUh_9QItGMslSEAaneT2uv6zTgFMPEth8Lx8EGmv8GVGNABrKLsAfHh5SmV6h_gtD0UQXTxivrzzeOQfzyGxeXK6HMzb8y7rtWZ3vC-nOMDmyX6_yBbFJkyn_BHA1nYpWxrUKYbCoiXIPHtQhPyCjkGJU0KkvP6P08KXwXBl8Xyl0of2xV-abG-nacRyx5Lb4I3XODvcWE2xA0BdHbSHcrZ1k_b5oKQ2_Fhic79Cv7M8YNtBmfWoqnSYGOiX3vC-iGziGB94Q==",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9827151310&itemId=29434190853&vendorItemId=96343863372&traceid=V0-153-900ac4da5cb076e1&requestid=20261216002350320085044399&token=31850C%7CMIXED&pt=0&slot=8",
+"img": "https://ads-partners.coupang.com/image1/HVQELOKoM1vWpKzdHRr3C3gU6oy2R0TdHZaBDwTMmTgFFRdQCFBP9CAZ65blMJfNp_YZN-Qu-gHAl7Mjdpj0AlZqILUnp-D_a6ZppDhj82T1xbiTKmYq_WMF5WmcrSdqPvD0fyk6DL_zVsl4vZNsDnUYoyassK0Iau8r-2qFLauKcePUTtdpinhitm-dAPSQMbVVJ5Bk9Oi1UvF_pTgzh6QKUSc3b4u-k5AMQETcu4qfIZZcnKO7TualXiktiJu5VeRK4ZFUXO06pAmrfe94eYYVDmFAl9A3Bo8xfIXZ5vbzLEGl1nY6wHcseD7ZNDvqw8VHz-U7ykmUr-yKXILSCqXD8Yl3U_OhXq3ZCAmVGU5w_z8zV0y2FJdnD7t4GeF3RGHw-t1Ohvs47CFJmOi7A_NUFvbuoC7xJdP9EMjuXy7I_w_StJsrOGEAbj7ZUdMcQ33fCq8jomfPl1ANQxFOHGv54o6gP8g4m0nmkEWtkqvhigvWh016pHo-Sq0lxaTTFBwUksSOyWXR2OpGCYaGcKYFx13vf0NFld5SNulEl-T4uFdG",
 "rocket": false
 },
 {
-"name": "자연에서 식탁까지 지리산 산청 딸기 100% 진양딸기잼 [2kg x 1개 옵션 구매시 1kg 추가 증정] 간편포장",
-"price": 38500,
+"name": "프리미엄 딸기 설향 장희 킹스베리 금실 죽향 메리퀸 왕딸기 육보 논산 산청 진주 곡성 고령 350g 500g 1kg",
+"price": 24900,
 "kg": null,
 "per_kg": null,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=6671908484&itemId=23821076907&vendorItemId=82573241287&traceid=V0-153-2778dfb94045c839&requestid=20261214183120320195649643&token=31850C%7CMIXED&pt=0&slot=6",
-"img": "https://ads-partners.coupang.com/image1/4h3bhHYO9Kw_0M1I4q82BVllUYSuOWuKYV-NhOGHmlbDEy-ztI1NjkjURrbwOm79zE_iUNHlGuUjUWu5dzlj2_TFczgqZwtmLnbqy5VZUZTfn3H3ciiGn9Yfprn_8eftd8WUGDTJpWcSsZ388lY2TkZxu9U7wYbua9xd-Cjl7P8CaZLGq1CUIAHFl6EruzX4ezag888b4DgeGKlXE1qiYVyfLbnVefx8Y9zblOvjh8U_VHUocyX3G3pxIkYSUAfmzoBrXeegk5zcQJB4sHtkbEsMTRtfO4-AwUgNZgqQcFjFY3CgtaHFnXqRRa0_XoJWN40LiIPKHpIbe_7FG8QCPNT2FGDQQRTdo6QD99zuNwXMQAjXDZMC3w25lgdWQP8aMd1ovltDSg2vlKWlNWXnvqhUNSzDzqHgeSi54RxyH9lmsMRSwnb6oZXT0ySS6RzgjWZdFQVGjjBpuWwXG4wdxXmpxeKVT_hcI0Bkzm7KMS5OU-2FMY4Q5BohOuguzzPLPMeGd7TSruWjd-ZyDBe7dPevjopNCXFTWGFuaLD3unaFVmxf",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9793454783&itemId=29543633074&vendorItemId=96449557039&traceid=V0-153-c27cdfb5e8f69c05&requestid=20261216002350320085044399&token=31850C%7CMIXED&pt=0&slot=6",
+"img": "https://ads-partners.coupang.com/image1/ZfmQ0NhOZFPDmZ6_ZRMy_2W5_11uVuwwhjMuXBjD_HIIsYTqo8QKnI8zrPAY7tRzelGXAnLFFUbiEz8HadrEp33tfqpdRGecerkwxbIW6EqYs76qHXknAfwgNYv4tbBZGx_XYVb2FOV5eqoKHHwVF9gK1goXLewb4XC6-PZyWpNG_u9h19U09UqatDIedMa25NghTO5wiSzJku8jKgKh8pTy6UX6TOugq_XbTT5ndx0-Gnw9qBZq4vHLfLdECRnumZrEoFOym-U2-s3BNimkO7Qf3FF7h66ol52kHVZ0zXgpJvmxYnvbobX6J1U0FI5weQMRaGQd0zmUWrTRjKG9UHu4QU6yCXURAAm_ycP7hMaVMri_n-oCkNcDs5IWfmYR_IqEaGVQmreKDeVg2BG5yaNPBYmB7a5wkSZfXqDcEKRuyiPDNxa5eeMdwSXg7ydavty2DN-63G_0zXza-scZi2NykaCf5YEY6ifhAEzEoVi5ygo8bkYkBrjOesrn3YfikZKBr5oYLidj6a8qlAF0ydwGVurHTjmEUygYgd5jSoLcVw==",
 "rocket": false
 }
 ]
 },
 "한라봉 5kg": {
-"ts": "2026-12-14",
+"ts": "2026-12-16",
 "fid": "hallabong",
 "label": "5kg",
 "kind": "w",
@@ -802,17 +820,8 @@
 "price": 10000,
 "kg": 5.0,
 "per_kg": 2000,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9865519202&itemId=29550456949&vendorItemId=96456096127&traceid=V0-153-6039f7df1f824695&requestid=20261214183129179006700246&token=31850C%7CMIXED&pt=0&slot=9",
-"img": "https://ads-partners.coupang.com/image1/sz-FN7dUFHbR2_SOs7PZ4eDnKp3ba9hQSQWv_S1fcR9mX1HjC9XP8yJZEW9ps0w1XbfAauo4fnMGXCdxfpPJPwaO12cUvpGItUUjVVs2XGRbINVfIXDtuZzVw-h4stOa9AFFR6Yfr2MUhFBjBdWMqTMtSMY_pxhaDoffRJ8cNm_YaF2N55HK3MkaXqtjU5B6xY-L6OufvNZ1-ivo3qwHqKJh1EgVluRExGuCAyysTA2vn8Mka0Wcpvb9g_VGeskBct7yB_Tvz8u-Y65PX9UoS-PxO7On77zvBuHvhbHVLX1CeH2gBE7QXlORyakhwWDx8wZQZGYWYK6_wNkhKyhGhfz0UVgefT_tgVQfNd7IkX6nC_vUZkpW2TEB39f8BEo2nijP_a_AQacPeMz9tAh1rKb2dILtLf4hhSkz8xwN13lTfjkODq_rEFbGrRXx-z294ZBP5DYIc3NZrzagI7hEaZ6nxja0f0jmXX92KcSk4zV5KHeurEZ3RkD3PsrzPWqJ0AVMfo4oeaJSjnXQT8yTCkeYwT1CBf8EqmEfZ1uXnoOHLUo=",
-"rocket": false
-},
-{
-"name": "[제주산100%] 과즙가득 한라봉, 1박스, 5kg",
-"price": 41600,
-"kg": 5.0,
-"per_kg": 8320,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9856819394&itemId=29522977248&vendorItemId=96429631019&traceid=V0-153-b785e4da2676c51a&clickBeacon=241aaf80-f7a1-11f1-a632-f18dee030fd4%7E3&requestid=20261214183129179006700246&token=31850C%7CMIXED&pt=1&slot=4",
-"img": "https://ads-partners.coupang.com/image1/Csl6FnDDhRXHnDVoCk3snxXHLd_cV7HneJn5PFRaBfiHcfOkMB7s9oJ2JDhbwqPoypt0_k602lH-556fKTuLvQWZ5jYeCrwNaRMn-aSo1qTwGev76FqXMuN69BmvUeHPMML3VA9cBRBxmeAY_Zt1ZYl0IDiulE2ix_ug-DyPE2CcJspF1NfVDpJ7mZ-UguCFpWeKWUX_2E_JgHVYoOScYF4Dn7aWmbsDuwYyVcVUgjQ450LQcZElSxb1kry6qPTE9n3zZhRuQEiEeEFEesj5AcYFpYADlqbSeHtF0sc9guLV6ucd02xTTPUsrkH0_7hI2dR7PHkbIZuXZ9OEsKG8aUeQKDCLk5pBOllhHdVFJgRgbogJMcphNLt3pwG6TDif2A8iufYK5VUdMAef6dNmWwMzRn8atOrHpTKWsEKnkz30zoX2XwWLVp2Y6-FqrZxpfOQvzZ-7hfZSIWynFcifJrcOHWhezb1uVqTKMyc04uk9hmWbC5oRP8iSO4M2pWkFGDohYMzPnbGE38f72FwE9waMKLqubHE=",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9865519202&itemId=29550456949&vendorItemId=96456096127&traceid=V0-153-6039f7df1f824695&requestid=20261216002358759070606283&token=31850C%7CMIXED&pt=0&slot=9",
+"img": "https://ads-partners.coupang.com/image1/Gf5kAml2Lbd-KmrrGWi2iAJKkFbEyglufkaDIIP-ecWJzdKOKJi_1hC1CAStjG0lSt6ebU9kl9JijGGtz1g7viZ8VKNWVNeofbwhYhXffFrdW6E96nWArLrcLF3cG1Y6S_ytqMzMDG7Mgf4zF9s7gh15A4pJgGJP3u3LhA0nfLmANSAWdAN2cgFjqOVsFUwrnvzGMoKwJM3KVAJ_yn2Zszefz4d3tooK0iAhQ4_kcHots5d85zQpe7wSGmqLicCbn5zqEPT7MNHnMGFZHc9xwlVttevOjQ7ycJRlTSxHcrGPSkg-XYqHjSotLUVd0FAvKRh1u8a-lpXCqWTp-7sNMzXjEYPfhYM_oMuEEeg0PKAahGMoU86H3iFhF4xEPhC7KAWNmJIcDwk1rpx-NKhZqZHTfYlzzu4caA-Z8w0h1EAOqLeAdENAFRvv5vTKD4Gb5Y6e0X_UB8qH9hZ7yGVvEHvlQ401zng03EKyI3rIhUMeDcMUSAG1I-I3R_zmdCwP9FV4h17yIv80rvZ57puoQrFiGx7DQalXFkQ9j_ThKSxiNL4j",
 "rocket": false
 },
 {
@@ -820,17 +829,8 @@
 "price": 41900,
 "kg": 5.0,
 "per_kg": 8380,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9850235446&itemId=29505604007&vendorItemId=96412923266&traceid=V0-153-78e4f40470f4dff2&clickBeacon=241aaf80-f7a1-11f1-a753-38ae0ae74c0d%7E3&requestid=20261214183129179006700246&token=31850C%7CMIXED&pt=1&slot=2",
-"img": "https://ads-partners.coupang.com/image1/JeqWx7tnj8A62hP_JZ-jlGVBmRrPOUl1ALq52OJSMzy-LyIrc5QxORJY8DlLc9O0e1s47SyIk7mYMia6djzT50H_XfbMRY0mBFEGHX54uNtOADquHaYifTT-RC24fTLsEF8jwEstDAbTf0mVkgp5heQa72hBZIwC_ncUrDb5jvE4vjRu8pnRMgp7ZnEZhWFvn1lcSuoI6qsP0ua04981qDdtk53TlzO5xGFosTxZUprvQ5duRgP6H9Lz9-fgbQmiUF6SWrVjfXmoA7aj3qNac5mGjq2JXdXGULOlfuCeadAb2rxdZ8ak5F7rPt4701XyeDB5CdSQ3TXcmxfl517wypfa4l4NAJ68OB7bhoZ5n_VHSzjptyNUHpqm2cOm6kBHqJOj82qShy5EMaZy0vQTW4cFIWDD-Su8jBfPd0Mo72ccWO12LeNO-r6JqULeZUsxdzf2kg77qFLL1V2dZ_XVntwax41EQ0vH9KFGq_zN8DWpnp-JOGqhm_wDYuDH1cfPVlKqgKi_yA1ZQ2YnmnFhwzMFr67G6fbedw==",
-"rocket": false
-},
-{
-"name": "[맛없음반품] 새콤달콤한 한라봉 산지직송 선물용 가정용, 가정용포장, 한라봉 대과 5kg(15~22과), 1박스",
-"price": 56000,
-"kg": 5.0,
-"per_kg": 11200,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=7410604254&itemId=28221062341&vendorItemId=94507880679&traceid=V0-153-3dc55571076dff04&clickBeacon=241aaf80-f7a1-11f1-add0-cd53b2f9f34c%7E3&requestid=20261214183129179006700246&token=31850C%7CMIXED&pt=1&slot=3",
-"img": "https://ads-partners.coupang.com/image1/fxGHEKCJRY724OB4f213VMYJxMD6D3hqfyCkbWdvND1gYhvoMJ5w8OUAcgCh02QZNRYtTURIh1vWuyxacnfb4WLH7a9M6FPzr31qorC8kGla5QCsCL5-a9BpHFblPbI06pQuk5w-zQH9OIzXhG7ja-4ruah_MjlY6WaX_L4WRTnaDdl4uNxa4OETh5zhzAK-oszSuRzXpVwiSKhutCLU9ZKII5vZrpTiynYYlyCbnF8huw1OYd-ki6t2jCcIj46ZbwJCH-MueMVNVyQfEjIYkkVN9bhohAW4olioQ_B0YkXHdQu_TsfVQLB93QowpoZ6EiicR3peoReLsxj3qr8xAHSdMd6M_EyVxaIo7QSwVM7tJl8wFDAWlKVsRVdJTT17llxSDL5NJkhll9rLqEzkNTGzUI4f8FIMDvsfYOdm9iX26EcqM4OSLWgd4UbHm-uj0FSdI6XHfuqsXNEQarg1oZH4X6w4SCLIaF6O1bJUU4z_W9EFeGox86XFSO0_mPpa6-LNvceKa_qHaJuHZ-l8Zb6GsSbB4a9G",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9850235446&itemId=29505604007&vendorItemId=96412923266&traceid=V0-153-78e4f40470f4dff2&clickBeacon=8ca292c0-f89b-11f1-988b-56d4eeb27f32%7E3&requestid=20261216002358759070606283&token=31850C%7CMIXED&pt=1&slot=1",
+"img": "https://ads-partners.coupang.com/image1/ZsbtOrxUhIICAn9qZimlKL5pt9S5Jy10o66otNS2cvcTv-8IKnI4kLiymGbSyPbElz7o03WtNBSIFzi6bWNHyeNZPA5igmJVoBTJuMHr5uHrvZqwJ3EdKLpZNvGfMMpA5BRENCj2OGGegawFNu3_Ioy7C7ghwPLNq6eFAOmL6hPq2yRWlqjY57BcOFM7ylPlquIwSTNGq9drENwjdqfnDLtyQgE3DWWyJwMZPYS85ppLwFkZLHjmu-6Pdgk9dc7yBVIwhg_uod4OrvjL9W6XBeOz2E3dUU0ewlxojqEGEq5FoIG4dXdxdRICIK97zvUHP8T_bKJTT6Lyh4PghS8o75kIxMV_BGbI_fQdCDna6SuczN7iTi9tH6bZixMcQwNWNxgHdqgZanL0pxIYAhAZunaAJaWBhdW99QIVIGxdq4XiSrePnKAlq93EJojhSB7nfHm5YjaMYDxiAcLAgpJFlCVh5PGbx3RrR1Pd1B8gQqOh74Nh0aqpCi_ebd2HqfKnn8pFdiRti6ICF6nv-r0FPpPjNXxOfVApFA==",
 "rocket": false
 }
 ]
@@ -1224,7 +1224,7 @@
 ]
 },
 "천안배 7.5kg": {
-"ts": "2026-12-13",
+"ts": "2026-12-16",
 "fid": "bae",
 "label": "천안배",
 "kind": "r",
@@ -1234,25 +1234,25 @@
 "price": 43000,
 "kg": 5.0,
 "per_kg": 8600,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9275605574&itemId=27457677677&vendorItemId=94422986196&traceid=V0-153-e0914caf9ecb9f99&requestid=20261213180104365219927137&token=31850C%7CMIXED&pt=0&slot=6",
-"img": "https://ads-partners.coupang.com/image1/tTNGv14EGUwgu-rztbLPJHDujY1tH7C-pnvZnFj4PnqNhzvM-h6_COpJiZW9XjmGGj4ECcu8_40g1USrgKBitri9jsxklvjs5Mo6M6RPGO_ZzNd2qFHuo_a-l8tRZjD495A4qKm_DLjBKNiOMwHIQd7UIqZr3MLMDzpkYynHcPS5T3-tZVJVOqveeGrg9wj56GL3XC4vJ9bIxbKdu3TJmvEUbHb3gg57iJP-Vz_omPYY8FvikQFjemo0vh6jLIw5CHJ_ItMP8Gwy2uu6mahdzD_e6PoyqQUf8e5c35GRt9oC3aedIDypjPE051fjRtLCcQpSollXRFgbel0Tj74qxjYgMNxwg9git0A9107UFl3OdKPCtnLZeUWsDZ3VVxUgaxvC6ATcjrpK4pdz74aQ3zm0gkvKzDrknJwpZbjfDaCOFhv4Qd4c-IP0dPs1OBc2HeKD2J700igIoEFcnlZxu0YJkSo4Ygknj4fhd6IGJzS5LbN80nqxZD_kUmsqagogG19TeVmgnS5AQPmyeeDYR4xNMeH5Kr_DKuxUVbPWbJgytro=",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9275605574&itemId=27457677677&vendorItemId=94422986196&traceid=V0-153-e0914caf9ecb9f99&requestid=20261216002206436091605319&token=31850C%7CMIXED&pt=0&slot=6",
+"img": "https://ads-partners.coupang.com/image1/crrA0S9wFfMu3kDYcnCKOvqgFPSpSYw7A2gXyKbggqyrSZD4OMUcHxO2f-H_QFO-MgKYPFm8Pm67TgBkMkoKLol_Y8wvIZABOzJyt4Ifk4QvdppDrC22ibo-VkrXHS0OsqZ6s6_Wi1Zz1LO4snpowHK0lVFbuI2s8wZ448jbWcaKfoU4KRbny7upnMejFqbbn2EwVQDJ4H_8bQo_gz0vToWE0N3z6eXKQNRnxSynCxg-SilM_rHeBRtxDUVgXc1C9awP4TckmJclbnNGynfFzz-gCSIdARktTov8vHP_AmbIy5gOFtAog-1RjI8P4JUn1YLGvFqeHj8DfV6g__5kxsF3WtYy654Ud9_pSpUhfLdJJNdyfpo28ngaksU5NPC_XkzeExHJM6Px1eDcUwfeb3D0J038ctOrYWzfLNYFtiVzSyme6T1S4Xk9XYkrI7el7bsWqqzo0pNgQ-yaj2gJwNFuWV_wT7rjMPsNznEaFq7i2U-6X8n9po0E0kww3GDPzLOxc5NciMwVyznhEZnMYz_rrLhm-BLohfenS6RcpAJvJVU=",
 "rocket": false
 }
 ]
 },
 "유자 3kg": {
-"ts": "2026-12-13",
+"ts": "2026-12-16",
 "fid": "yuja",
 "label": "3kg",
 "kind": "w",
 "rows": [
 {
-"name": "[산지직송] 2026 고흥 햇유자 생과 향긋한 국산 생유자, 1박스, 3kg(못난이)",
-"price": 36900,
+"name": "2026 고흥 햇 유자, 1개, 3kg 못난이(무선별)",
+"price": 28000,
 "kg": 3.0,
-"per_kg": 12300,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9866143342&itemId=29553092311&vendorItemId=91407158788&traceid=V0-153-dd9127a30c62a00c&clickBeacon=bf02a530-f6d3-11f1-80f0-97dfdbaa4462%7E3&requestid=20261213180112753249087576&token=31850C%7CMIXED&pt=1&slot=3",
-"img": "https://ads-partners.coupang.com/image1/XoPKX5gB8AwWJuoWXvgkxdibLIuW2AE3S2KfMxQWEaC5a0AOBotP5IRr2ROVhqAR9DyzYhoazF49sojNIMh53rNwkiwA5-lhXiSeVExWTlCOG9mkwv9u31p2g4q3QqciyJ_X94V7HV2jL4FJry8Z87JvhGFeV5rJzWh4T-iDEZFbTNBPMb1vug4boC1NArX5bqRiouW3GZqpDKAt-cI1RW1vwQEk9IZ4W702XrPNM9IXqSNaoC9RsfkKsMQiqT7-ixPzCwH33qsOMigJIKj-8OAzrud-faUnDBcLYOofHvT7gNr1GZGzPdiuLpG2W9AJ5-5AsKK3nW4W5WQMtPtqvVRN8RWB8ghpvUwY-nC6_699Q2Dw0p-e1UUWjz-4dpQfbBX4Lg7ELdzDG5-jIFo1c0YsodCNDGJsbFWHmVdd-v1jBkufn_Gfo23Sq40-NPmKtUvHb1_nnC9IGYiFC0jZziGlts-n9CNWH3wTCaOeClE1eJWiXVYzywEeeUmngmhvD-1Dt-ApqqaXJO9lPzdx3fDMFstUISWT1Q==",
+"per_kg": 9333,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9782901946&itemId=29288511172&vendorItemId=83942146588&traceid=V0-153-27f2a5f0d10c6b88&clickBeacon=4ecc0990-f89b-11f1-b949-f8b2bf3248fe%7E3&requestid=20261216002214998110669741&token=31850C%7CMIXED&pt=1&slot=1",
+"img": "https://ads-partners.coupang.com/image1/MRt2Le_jV1cjHhR9MRHi8xY0E3GNCUhzpDWxRuzrW-2hjLm31AsSJ7omrpAJ96FWmLLtdym3OB_ihwswiGep3-s-4K64aG7mYrNLZdcvdnrHQmEnO8iT34NsO7ikZgApJjTjlIZxtKQz_52TuQD_fPSRtroyvD1zaNRjTJS_URugdA9ZG8eNu6z6VqsTyBM_Gdnn9Eyo6mWRYE5ZfYhTROgrIO0oVa4zDnkzkoAoivDk-QB-JjHxunrJPosALh-bHXZefS6l5fVPiA-h2k8_ORcRpl35RQR8YvEDoi7rdmsOQCPaiP9O2QryyNDQtxJ7ErlpWcYnAYUaEevCcMr94rvRctq1V-O_Xm95piAdsYCo_vuPcql2zPmt9Yej0K4_meNg4bfNoWZiZVzFF94kxglsuCQzi_XkDOzw5kSYWlG0ghN9qzY_m1gfRgG0rwetFEbu7KlY8d5PVZ71UGAqq9CPCtUHdgADHPXx9tW-wxICXNFqMWv4ZKjkDzm-8_oVYl1GUWZbGkHc3pv2bFexlbIZZ06Z9RTCcG_HOOfZNXdqMa9Sz3DkJV2iKAtrhrgyqylUYHWcfvXZp98=",
 "rocket": false
 },
 {
@@ -1260,43 +1260,25 @@
 "price": 38900,
 "kg": 3.0,
 "per_kg": 12967,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9858175463&itemId=29526608314&vendorItemId=96433096119&traceid=V0-153-bc5e36d334f238fa&requestid=20261213180112753249087576&token=31850C%7CMIXED&pt=0&slot=7",
-"img": "https://ads-partners.coupang.com/image1/-8-grQ1f7ez9DFJn-z3MVX_U6ISnSsg-U5qIohrBQuPPeGFWxM7P0mMqMvWNs8trJzBrM48xk_dAEgb8CJELCw2d0L2x1CzR9tKuNBeeWm-0dCU6U7cF_NxGLJLDDF78m2MGNROZ7ns9pY4S4hMzLawxU8RYjP4l4ZQU1LxtVBSqM6xCzlm2TmpLSk9NeuQlub7-cGdwJZfr5SN7HeShbCHdQ4xKDxR2nFhSEdWMiz2XSBGsGPLE2bIMczG9fQfdvKkG4WQS6bm0IIrthiZDmCNYG4GwgbBbDONA3OI8ApoO3zKALlXgiGE1KYdMZ_bcqkW3fUQgAI6lGoVEbY-cLiEhJ1aXCwCvVISDYoloWCwTSRAHS-5AD-j0-ASvJZ9CMp2OC-IdppmVj2TH9xRpCt1EiM-52W2vqAgd3v_RTXQSG_XGZstiGCkXn0zfNHsQ-h_qWhUdQC6b_vcM4LppBohUtGGYvLKiAHvBTfmCCaB0W3LHnV7_FIM0Qe54SxP3x-YGs1x4ZJvHH9hdDQOHSoGW-JXGLuY4y2EOpeZc2PjBOw==",
-"rocket": false
-},
-{
-"name": "산지직송 상큼한 제철과일 유자, 1박스, 3kg (못난이)",
-"price": 39900,
-"kg": 3.0,
-"per_kg": 13300,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9864453325&itemId=29546000927&vendorItemId=96451833040&traceid=V0-153-0f8d83332d77d5ec&clickBeacon=bf02a530-f6d3-11f1-8667-afef749abb12%7E3&requestid=20261213180112753249087576&token=31850C%7CMIXED&pt=1&slot=4",
-"img": "https://ads-partners.coupang.com/image1/AwNeNrj76IjtJxWvA8Tov3fWGFsCYbo5g9ZHR2GyiEEMZnemDNpzpkEoAPb-JgayZ1cLfQYFx-TpniYByc4M_Jzn1tYP4zxFam0hzjBcrrBlOQfUp1hOEeV7zBuBl0hW7CgdBMZ1ddDpdwd3KO0fbRV_nQRH9oP3UxW1iDSvngS_cdHupw1fd3yPisCLmm_K8Y9oAzWoXPN5oiajKUPqNns_ziuA1OmrivuilBH34vsBOB_Bq3yYYtTZHtNYe8JD3o5jKJvaF6zIv5ZnSnFi9L-kbgZgvX6KIENL7GR1OTWe_i8yvvjnmxFDaM8m2DHGTSeR7bTZsyIiHsu1AAxnyjwMH0aQieCmwGoiS4WlLuu0FxPpwDsnDXUB7DaNM9Xt5KDpT1KjY6q6T9PqVWKYaSz8pOOX15FJcxSGOY04UmhRYRGDzA2cXNnrfv73q1x7UN_M5R4IdBLsMDrAodiHd-FL-iOVNbmwqJTQIPDi9igK08cuf-DIh2Yqhvpfr-4YKTnikUexJYq3wY-SHZQTrrHoudw25bo=",
-"rocket": false
-},
-{
-"name": "[신지직송] 국내산 생과 고흥유자 햇유자 중과, 1박스, 3kg",
-"price": 44900,
-"kg": 3.0,
-"per_kg": 14967,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9824606177&itemId=29425688425&vendorItemId=96335610271&traceid=V0-153-35f02e0d2dd5a89c&clickBeacon=bf02a530-f6d3-11f1-9f27-ae8ba1427a4b%7E3&requestid=20261213180112753249087576&token=31850C%7CMIXED&pt=1&slot=5",
-"img": "https://ads-partners.coupang.com/image1/IwUSQ1-gldhsei0AI1Bo2tc9c_pffQgbZ-MUc9hskIxrd5kl7YNm0O4qAJn8C3LaUpWnL05CaMsrLeTN4KKKFOYxgYiuR5kvZTUO3CpwRQ_IfvlPMoogGeGsEmqTHsjRlk-mMqy1bFHrQ1DjyvwFPuVwoHsYwy8n-_dhjdZcvqLOIncYS0w9qQqW45v3ewN5v_qL8NOVg1Lb6YouuPgsE95P_DgfpRqwuxrDKRBLFvx7in6KwMIPGX35VpVATaJQ8w3r0UBD6LAJQzDaf1leH1_R8z38r0IQbzAYrDkibgVGqwSAEh9Yx7ziOPHz49WlhgoHo2FGTOXUQ3xq_S01sc4eBkuY4_nTa7gM4cmRt3nPKImP6aXKBYj5J9_q_YCrzWeklyi0udB35kyml_ABEGilEzILZdqW7w27aGjBN1gUXk-Qtty6VeAVXwJPx97vlOAoVXOBZe4CBTXUijWtkJF8sBHhu_LBEw2slVQBCbrqFNwTuJaIsRpmOZRF3vr9F8iDoGuOVjDRr2BHoZtcxIc0-QDTVbc=",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9858175463&itemId=29526608314&vendorItemId=96433096119&traceid=V0-153-bc5e36d334f238fa&requestid=20261216002214998110669741&token=31850C%7CMIXED&pt=0&slot=7",
+"img": "https://ads-partners.coupang.com/image1/kAewZikyqmtJb_glkOkXPo6QR0lgKVtAlxryHsqVdt7wCV7m1pruRPLftNNbQimRS-4bJ2beuu7Uz1KBnzM_t10XAXiuz7THfsHznx_ZpV76d5SU1gw3p8kYpWvToLLbuopyJ7c53xVct_eb_zbPEi4Ezs7gSctSAJ1MM8Ck1eqLW34LRwgcGz1Xe_yAZ-mh_wVwBQbRJ8RWWoqvk1zfghoiNVCCXIqsfUc1jEJeIqOO7PdAtvevQx_vWbeexvS6MCzAXmCDjMhKOULOkv_mS0-PwU0JbjUcpjQlUosRFclNEsQAM6vVb0R7asfcw6-a75TS7UDd659h1m4uPveUcS-h-uNHqosOtWJWeMOWUh0MfXHOp93X20ifyJI_xIOMgHENcbi-i1nQc_5PiP-oxD9vaJ7WIQLnB2LJMQhtLZcQbn4ST3ZPGmuJ4ZNcz0OSukqjV8nwqPDAVA64uWDnWNBDvT0RGUXDQ78D6LxrQB8D-S0qfQjSfesl9nJsLiJ-yWxb5kUHZ3evgtbnZOAumEXfrcjfN8xb8-esCbjaow4vVVY=",
 "rocket": false
 }
 ]
 },
 "유자 1kg": {
-"ts": "2026-12-13",
+"ts": "2026-12-16",
 "fid": "yuja",
 "label": "1kg",
 "kind": "w",
 "rows": [
 {
-"name": "아빠랑 과육 그대로 갈아만든 고흥 유자 1kg",
-"price": 9900,
+"name": "(고흥식품) 화학 첨가물이 없는 100% 통 유자차, 1kg, 1개입, 1개",
+"price": 12780,
 "kg": 1.0,
-"per_kg": 9900,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=7665162360&itemId=20431720419&vendorItemId=93710624396&traceid=V0-153-c9c64452c6b9ecec&requestid=20261213180121315053905689&token=31850C%7CMIXED&pt=0&slot=9",
-"img": "https://ads-partners.coupang.com/image1/3EwxYUHIVSxnJXE23EECpZlfEKtoG38eHddytJ13ywkn0PEVEPVUwPU9mk78_ejJTMVL_uEa0Kd4nrLOtrbBJs5v1pnolNshqzP02sfJO_ZUYNh4PwRothz1CMC7xmMMkoa6iKyDF05awGXE_PHBL6s0tBr-0Y3zG290jECR-6cp4PxTKJE7RBKOSvpjAIe6yT_qE1ooZqPiD753k-Ny6og6qj8GdJHsb1pb9IpYuL_zJ996G13dZ5j2ypdKvE4AMVLfadw_ZbUN4ewEOxZTjlGzD7O-tsWKne7p-Eo4ggsCcI0PMesSwjCbGC5NJpoccFNgFMUVxFYvQbwU7uDilm6jrdoluQzvwD6Fa12qRPbL-QDLuM8dVGQNRbCjw7E6zqnAVpLNPl6ZGlFWRyQ-y_Ub1y7Pg80hXWBWBh4klL4WcVfH0RZbzTHJLrdJffOZdYESkDz8lI-YkqH7OI4-Ak5K3g0j8k2hJtbp4RBv8riUFd7sQLzyFrcvrQQdljk8hkY_f5MQkU6FAAEjeAs8-T2slLYVM7t7BG7_GGYBsud6FWSj8k6q3y-IZoaUGPZ3GJhPnWhn1oFnYYiz7LgbsDmvbles5w==",
+"per_kg": 12780,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=345075023&itemId=1095942656&vendorItemId=91733484551&traceid=V0-153-b076edd0ee48a0fe&clickBeacon=53dbf760-f89b-11f1-b666-07a6f6488101%7E3&requestid=20261216002223517088586294&token=31850C%7CMIXED&pt=1&slot=6",
+"img": "https://ads-partners.coupang.com/image1/G8Bclp4bWuC2fA1AGxkgG-A92StEv6yO86XnPz9jMuz2u2vrJOOt6uGCmV_Wi4_v-qZ2dmr51PeMCs1qKHpAkVKJyDeZd9oh-SI7S889ulxjJ9rc66zx9TaEeDzs3ryLrYforxosgN6JAm6fr6wftT06sSvSSvg8S3g1lo3-O-oVX7b3MAOP4H_2zD5F-WpbOrStsZSnJu_oUUGCrUOpjWr60mIoMrXnnXhXkyEzxNOvEVSE6PFUrJTBKIlY3TkdRynnCDe_d2XH6SPpoblovyYLbiKG1JYPDUC7fsDPlNsTfH0Sb0mDtU8zGDzm66Bbjr34-iuCTSso8HQw-eHIbUHyR2Z7lTDAZ0dIUAd4NfI6INeVpu91vINHBsBK1ParE8ew8MGz63jy7CN4GwVA_phMvRD-g1Y7DqKQx6cPjFzXj6_CKH0Kt-Oyka2e0b2lFCNglFmPZrboKqa3OFcVwofdm3J51gakdn9O0FpEf1Bzw8Wc5lJc0EgsuefVKfPHE1Gch0BJu-6IFNVvYVpZdquXhQqg_NY=",
 "rocket": true
 },
 {
@@ -1304,43 +1286,52 @@
 "price": 19800,
 "kg": 1.0,
 "per_kg": 19800,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9864453325&itemId=29546000928&vendorItemId=96451833041&traceid=V0-153-0f8d83332d77d5ec&clickBeacon=c42382f0-f6d3-11f1-b9bc-f685d28efd50%7E3&requestid=20261213180121315053905689&token=31850C%7CMIXED&pt=1&slot=3",
-"img": "https://ads-partners.coupang.com/image1/VmArKjvbzjmXIs-cVsQax878sKcCSG0SHTk9Ofgd6GHq2HjZcs_qmCUCJzJa9FpeFN6tL-18sxMwwESoAWUTLLoWmfk5Xpzor1JSwPOdL2zFovCLtQM_M3eAMT09Qs4qVWrvSGQ0WH837gCUcH0mzArclVd8LC-GzOc9TziwKCm0-EpQpRdZFr3BsdeDeG8QNogSVUMtsdfHSzRhAYOJOUc-6p_n1_dNRMFtPurEzk7oiHtCBTNEVrpM7F7j2D3bvOboqRVTVcWQkLFS6NJC5P2DTkcOnNJibH0tOFui_A5BZRZFeRGmTCDqYb7oKbGF5PCx1S6l5rIYpv9OHhGebgq5aK6ocuFPnZdWvZ3DYM9MeIjQkq2cvgMLj_oT3BYUIxkKBlY-Tzd5zU3i2VNSRc0_HM0UPapQscqwW3RWoKUUMJfpGKIdijDiStty6k6DKKtqYhiGXFEokum7LksIWPuQUh-NO-FRRDhe9UOYzyGhpnFYg8RGQAPssgsVC7ol3w1JPOW0W3pv0EHOtXrpUoXswZ446arS",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9864453325&itemId=29546000928&vendorItemId=96451833041&traceid=V0-153-0f8d83332d77d5ec&clickBeacon=53dbf760-f89b-11f1-9799-0577226de22b%7E3&requestid=20261216002223517088586294&token=31850C%7CMIXED&pt=1&slot=3",
+"img": "https://ads-partners.coupang.com/image1/Ed22zL2o6WSiCbt_ER9X4QdzyWwxjE3BUF3klB00UiZnXMcSzT0NHoKRlfCEWpg79GGsMk02UmnLITuJqDB69UmT2wnChwy2A1L7EhrAjHwuQFgoGVcdBnCj0llZxjoaQ9urzLHoUGh0G6F9SBU2fY_0CoKQ2rMxzLzHfQDv7uK6KsNHWjEuAMECmfDmdr42bKqHkY5LFLzwUCZOIuDMY1OYfAl4EAnllMzpXFsjoVJRRaFtRb0CWgoeXgPZiRjtyp6Rl93iIvpmSA2pq70G-6KcaT062xY96-5VKSGuUml48WuJdpj8JZUCENs9A4d8FhxZQFF-tWTiHPfSfMVFIvzaZ6SoAFvHiOSWU8gayGn6CBFv9KrJQu-xzuhdp3i7VgB2dMmJU2Sug-PMJa9kOY8kI6ep8dEy4YOZVlGvH_xl5s5lKniYNmuaFC74DnA5-pJx2jiruK89QwjfLuWMzPpw7PlopUFlSK-Vtls2xPSde1xiI8Z_YYmudbe3-tW3ZxaBgJM60Sj-2td-TLBLTfO_76fdNaOG",
 "rocket": false
 }
 ]
 },
 "고흥 유자 3kg": {
-"ts": "2026-12-13",
+"ts": "2026-12-16",
 "fid": "yuja",
 "label": "고흥 유자",
 "kind": "r",
 "rows": [
 {
+"name": "2026 고흥 햇 유자, 1개, 3kg 못난이(무선별)",
+"price": 28000,
+"kg": 3.0,
+"per_kg": 9333,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9782901946&itemId=29288511172&vendorItemId=83942146588&traceid=V0-153-27f2a5f0d10c6b88&clickBeacon=58fe5bc0-f89b-11f1-98dc-b5cc82719d27%7E3&requestid=20261216002232120137376351&token=31850C%7CMIXED&pt=1&slot=1",
+"img": "https://ads-partners.coupang.com/image1/L2J8Yf9xMV2JxDO3L8bc9DxFe6SIv9uHHirgkWi7cwqxpRj-P8e0qJwFjIWLYa8vSZx_BDZm3GX45ntIVSXgjc8lx7tF4YWJxTpIa_YXK6QZkcuREab-T_6mM6cqolHRbEEKnY3wbWob7DqeLzS9TTQdgMc8AeLI_ucMhaocQ58OcKSRJT7o2h-sTciu_aOIkRCrsxALBe3Q0R0Bk4Os7BahSh-7To6SB8r2vDM4kDgwYBcjuZ632vmWkiCjGYoQitU4f6ivQTW9GoOVci_KC6MY1CfS6eB6CKm5hYYPvOgbG_j26BF_pboCK9Gu9BaFr2avoHExhu7UzJhUpvLk8rwpL-LoTwSWP2Dp71BUXf4hnMXWbjzFCJZTiAQI49SNEzOLb_Tv21RvS5nn11KstbryZ9-i6w3A_wdFIJI807-wOQTsqN_n-NbIugCfCzoquczK3O4fob3prAgw54oi6PrQZUMzU2gVaG4it0IH3E1CoQyVMgw0-57_mtnDbGherwTi3psYx1WXfd6b55dhGqlxQFXTD0guTZua1ksvSaTUerK5CFv6xj7yySKBxeXJoU5RgUaD1tNzYXg=",
+"rocket": false
+},
+{
+"name": "2026 고흥 햇 유자, 1개, 5kg 못난이(무선별)",
+"price": 48000,
+"kg": 5.0,
+"per_kg": 9600,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9782901946&itemId=29288511167&vendorItemId=83942146612&traceid=V0-153-27f2a5f0d10c6b88&clickBeacon=58fe5bc0-f89b-11f1-bb05-d399ce8d3051%7E3&requestid=20261216002232120137376351&token=31850C%7CMIXED&pt=1&slot=2",
+"img": "https://ads-partners.coupang.com/image1/RIHHpOUkYA2kaeRZREum5TtDT_085WG3Wea7xPhwZB-2m3n_DmOIWD3dWpoxdJgRrg_Ndh8lsh-1stmyEvKFRlY1TecpODk6hgvk1iVy_DSukUlRco8RtscgzJ72TCGqpIgf7kp9qPyZW43gjSFS_iAC8MFXquYXIy8vI7AOM3A4RKetoSdiw3D7tmSuONconiJJ7gtSKxKi5MgpSZgBtLAFIWgjkBAcgawtYKVN1Qx0Y8aFeS5Ec1pqf02UOYEGSnWp7CV0ovOX4VdkpPb3fM14Uz_YxIoq7xXScib5jRvUoKm3238Co7fs5mLDzzWWFavMfIY2uGjo5j7tNDEVtYFaEurIghTSABg0V61EeQG95h8wW22J2k4HqCgO79FvzroDz56qLm-ESOqJ3S0ej1OCXNpqpcUAATumOkblJ_6yKQxBzXH1XX1FGPSAShSSdaO2FHxcJW5R3AObMMXKYFpjZGKuKdQSUOgVo_284dPjPSWhEzFe40r72qEjap8S_uW-WUzbmRWavTKMuAUNLjqz316NOLaWo3BFaUWmcobTjbCQRskUwwUv2ceQDSMtix9n4eGlMTAYtYYl",
+"rocket": false
+},
+{
+"name": "26년산 고흥 햇 유자 중소과 가성비유자 무선별 흠과, 1박스, 가성비 유자2kg",
+"price": 21900,
+"kg": 2.0,
+"per_kg": 10950,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9849060297&itemId=29502120234&vendorItemId=96409561794&traceid=V0-153-a644e8f15f7847a5&clickBeacon=58fe82d0-f89b-11f1-bffc-f3a7ef72d30c%7E3&requestid=20261216002232120137376351&token=31850C%7CMIXED&pt=1&slot=3",
+"img": "https://ads-partners.coupang.com/image1/FJlfbsfZZGIGXNrbFPfdLzgGHqZWLRufKs-CnyvtMhonl56eDk0LgzR9vFs1RCZvIcSdQFH5T9tvCeYX6aS7nfY0i3Y_UUfOsyThE1M0tWKbDFj-a8ytYy67v4hG3OrLE9XQG8i9sHyIMjtGbWTCLC0FUKviLq2Ewrh9IQRFf_1rkHh48joDltRRUjfDW3QgXd0s7XfuA6q6gXVC6lLViZ60b-dWdTUt1_6ABPBNI2Th7CnuX7DfVpyGwIYbO0Es397ID3SRV0htdjRJu60ctlSnKZ-P8bxP96H-kX7Y7PXGM1NsBQ_indpMHMZcpz3e5IA0vRZy9Uo3SEPo25GW6vrLA8kLQWyp1odXB6JA93nlr8efhCBPyq8X5Tvp5swqCYhSczUlkCT2poE-42i5zMQmqmPXug7dYh-1ONPuq8x8O78vNWxaZVMho911pJx9pqj6qaKSKX89qp8ON5lTTnna3iNvb9o4o4epj-vTIfEM8idSivhARJCJjK8x6qe5yYjnQqbo9Um0WtYP7XeMcbBTIWohNIb1gw==",
+"rocket": false
+},
+{
 "name": "[산지직송] 2026 고흥 햇유자 생과 향긋한 국산 생유자, 1박스, 3kg(못난이)",
 "price": 36900,
 "kg": 3.0,
 "per_kg": 12300,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9866143342&itemId=29553092311&vendorItemId=91407158788&traceid=V0-153-dd9127a30c62a00c&clickBeacon=c9220ba0-f6d3-11f1-9496-ed80994d09ba%7E3&requestid=20261213180129731192228817&token=31850C%7CMIXED&pt=1&slot=4",
-"img": "https://ads-partners.coupang.com/image1/5vcbaqMmEL-BeDc25oHtmEaL4CdguOMdVp8-2012F4cl-KhzNwDkk8WydfE6EpJrJ7UzXaS7HEfI2iLKCnfl8sSbqI6wUphs-daFQsJcJVrwtNa0f38Tl81YCG_Dzpj9W-PINrVHXvZW7JKLVUL0lNQUV68itav_O_g-nhdoQ1X_zhyYusO7nCDA6zrv-VS3lMX90nQgvNv02OvBPsjAXN0bgg8Top5ecotq9H3X9NlSuYpRyzkpeSzxtSZ9aKbnaokIThVVzuvLjrmTa036RBF6XWlF_HRHGWlHiPTJjBLCvHYQE37oxzOGUUCEnqUkvGLv2er4b4ywiv7YTnnZIpo3LrBUd_Myq_Tal7ktRIahZ-JdXn7LSqOr7Du5wXdsknmX4Al6FCTME2pyHy7IteFMyRt2Fve6cTaPS89xwILdcEbtDtIV4qebLjPtCEWIPhbsyhHm49WG9Ly0PMIA_Xb9OIXBDUk0CwNBWigtcWpY-j8sRk97bK1jLoQi9kLzO1Mmh1u0tqDQ32Fp8FFtYVV7R5Rpvw3b",
-"rocket": false
-},
-{
-"name": "[산지직송] 2026 고흥 햇유자 생과 향긋한 국산 생유자, 1박스, 3kg(중과)",
-"price": 41900,
-"kg": 3.0,
-"per_kg": 13967,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9866143342&itemId=29553092300&vendorItemId=91407158786&traceid=V0-153-dd9127a30c62a00c&clickBeacon=c9220ba0-f6d3-11f1-8e6d-b5c6d7121c2d%7E3&requestid=20261213180129731192228817&token=31850C%7CMIXED&pt=1&slot=3",
-"img": "https://ads-partners.coupang.com/image1/mNq1wVk3uoZIjmjLmIJZHYV3L1S9rk5THR40O5s2zHAkWYT4uh0ae6x5KMk1j1UsJGuzymRuwEkksb6ncp08qL_z5uf3dt-f-oWN_5pCF9milWQ7udHQUfEcuVA2DzgczjVXpOWHJpkxSPMHaKn_dKDqIqsIPaYoThn11rfGWcG963rWa4vWy1P6hM66Jur51mMnlFMrp1RoRP4tf0H1WR3jZF_ZTr79T2c8ltQqW_zpHAYVQGjgjPKq71i9wAyyG-2rMvYEWQQGaHmhBTQNavbJkzZT3Lv4kPJUGJvZP_nnns9NP59V1CCKV72XTWNXE6wg5KjE761VEHlhc69qk7WJYUcHSzTWL5fATprjjgzat8s1_oCi2Z1Ie_mUFYLfyQfsgRlW3H9qSlYE5hQOCaaVFpijVeqnWG2JLyaJDGYOHd8zDLmUxeqLRET7628n_5NsezWeU3JU7T9R2u6Uai1okGHWV_kkvEAjsZWQINwQExn5ScndzedBXsQK12rgOEA7Vplwx2EByevkgQf3OhadlaS62Toipg==",
-"rocket": false
-},
-{
-"name": "[산지직송] 고흥 햇유자 생과, 새콤달콤 고흥유자, 1박스, 중과 10KG(80~90과)",
-"price": 160000,
-"kg": 10.0,
-"per_kg": 16000,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9192453465&itemId=27128329665&vendorItemId=94096334758&traceid=V0-153-fc5b58460e219322&clickBeacon=c9220ba0-f6d3-11f1-bc37-293ffc041770%7E3&requestid=20261213180129731192228817&token=31850C%7CMIXED&pt=1&slot=2",
-"img": "https://ads-partners.coupang.com/image1/POFegzOAOzOw_Y9xPBjg3T_Pqpt0gIf2j1RDsoEQDia3DLUGdJPRNga3Z_ybxM2ClsW484U-5qHrDvvFP3S55f0PNt5uNAgON_PiMzk4PfwsmzKYZ0mv0H7RvJwtlA1DgB0doUwlzSxdoGgsdir-JUCW2dgz-Cp_DVCzo4hYJ2j5-aEQsCVtUf7cjxK4x8JuJuFTSg-XAyelL-sUzuGY9DoCt48LQGI8XUVeLLwpNBDtHRttEpvzVMMEZEstqDK-b88vsUQAhqsqFPzv6FPMGEvqPVX2O2zyYkNQNg6Dd7s5FIvFg6vniiQT4cxbL94BsvWujNvxIWvW4HnWf8AgTXWwUsh02T3PQEJcoBhbncZHovfyHfwD-oP_pL9HXr_BlgBXKDzbsav9OUmh3pVZ_uHZEba6w9lb-QkRzLAI3xmjZ0Gkr1Vl6mDvvMfi1d-xJJx5WBiFtHT9Vzm5xzs7GhknS6pNGWs3FqdkewV2KH2EOrntldBI_SpjCGHkzbONH6cFpd4iAGzkiEMig6JIc2GKFR0hlFvl9YZ8s694FplNVxmgzu7_ePELAFVJ-E2Iy-TQTONQ5Xr5cg==",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9866143342&itemId=29553092311&vendorItemId=91407158788&traceid=V0-153-dd9127a30c62a00c&clickBeacon=58fe82d0-f89b-11f1-b388-338bc856911e%7E3&requestid=20261216002232120137376351&token=31850C%7CMIXED&pt=1&slot=4",
+"img": "https://ads-partners.coupang.com/image1/MRr9FIqx8YitoePBMZ0ek388F8rKHO7ldeuBwM4gkY6g8N1enyDw80kH7IHmoseEHcjxHZZlgSIHUpAZwT8t6nVyD_6Xds0waZ7dpPOR0NNSggp_bR_Bq8tMdvgrcVW9RglmSTE8jSSaukywtfJ6ALti_Nzu3zw-mk5vcaPOMqCMcOtyQYISrB04MgbgKhxj-Ed-VqGAeeFjtvTsQha3YvCP5Aos2B7rgy4sLaYKpV2JXtRQ_C_789V0RMqBsYh9zkuToNqbj539d8vtFOqwqbiqvCRgrdA-cUvX0U3rRmSD6dmgNSb3nfzpGwTE5JA3Zr9UhW_COLQQtHSJQkOdtkPyCPlDdysd32qWktxv0-bCGIKgH5jaMCWcT60MLGm042_hvZvv5DZOyNKaKA1uGVhwbFnxq1dEk2cI-bdL1kS_we1xglyqdVF8T0Rzsabt7mXX5FcKF4cVwt3DUfPs1KkdWPVkEh2c4ARnFV1zkgnEgPdkgsrfukrqWBCNAZdgyiUJl1JCWBPeCILCMFU0j2_WBMTUTbM=",
 "rocket": false
 },
 {
@@ -1348,32 +1339,23 @@
 "price": 33600,
 "kg": 2.0,
 "per_kg": 16800,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9822090576&itemId=29418236292&vendorItemId=96328394766&traceid=V0-153-8bc215345704523e&clickBeacon=c9220ba0-f6d3-11f1-8f5f-259b186e7edd%7E3&requestid=20261213180129731192228817&token=31850C%7CMIXED&pt=1&slot=5",
-"img": "https://ads-partners.coupang.com/image1/_QoDVxnsrYA4D5x8_YjHcAO_JK7upO4f5ia175Ve9LgGgorNbrWxvOjn0Lf_Vs4zIlbyB257MbjLIC252FTASrDYseGqx2GFA9M0N-SDFeN9GYdaJEP_PIJaRFFlAqVPKv-9n5Ig1ifvNope-bWn-wVhhxfARk9Okp3yZusAqYCaD6g3wuyIt7dnAkKZ7JU7QvWl6HMOs_O1LtP4OSMgh_8xWl6sOA1YwBYTgS7gK3guo7KeOgoXGEz7Jzs4Stm6Uv2gufTuZU5rzCMp4P4bpflqgywj9EKnqL1vXwTtkjvI9qcwFQdvK1E2oj78z_Ak1nzd-jOh5-wKJvRiC2GNcRjHcoXNQPxMa1lm7sRHoQkdDecvXtUSxycQDG3QC7TBhj7OjwLFT27Ai8Ga808q0zURXXBavaCAk2TQyGOv7YCYFst77ZHDPiZpV-YEXR30eB4Q_XpOO46dbVAlMKj9rUdSSQeuA87gdPWenx6QxHGsoOUpBROfbGCiwf_1RzfC8BONi6j_XI522WXzrc9_1fjpOOYFwbs=",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9822090576&itemId=29418236292&vendorItemId=96328394766&traceid=V0-153-8bc215345704523e&clickBeacon=58fe82d0-f89b-11f1-badb-e132bc31f96a%7E3&requestid=20261216002232120137376351&token=31850C%7CMIXED&pt=1&slot=5",
+"img": "https://ads-partners.coupang.com/image1/7xyV6gKixXqRn9Xt73sy5QYNXGsILQjfmMhhedZnw7eB2s2VmwihP03QtUueyByEoeUeQ5iqWQWj5w6CSazsl3EKc1as9qgUCVcvmY-5NFivpfBxErUyml7USN4DGAmbIBnMU2eY6RFmzsLpmIMsmohC91gaq2tFSOelB4KERlkMQXE3UFnaCPvNndzpeSKNYMmcjJNP-qyK0sTXc3pTBPWtI_RF_2-0Vy0o5FLTqWwh6ggR8o8bcd7VrBmLF4zTvkfTtnR54zOdc76psRsiuWPmLzGl-wpTOzAvbS7EOJ7jM0lbhAxdnUmuBOwsfCJZqoW_qkwRT9lsWunNCsFGiq3_YRedzkWgQF9Ylqx1d4Xuqnzfqibd9Rq8h9iuVwBCKwPG-vHM8Yv4ZJpuZGq3bo5Z-hn6P42oeSQIlC6pZJwxXZ9y3vkSGzUW51EndJoieDqZu490NtXDHtZB7FbDY1z7jy3NAxctnUeuBgz7LqDeXKMNYA-B9S7U7kFfciEU15xb-V3ZiuvI1IpWdTxxqJGHMIA9rQXD1w==",
 "rocket": false
 },
 {
-"name": "[산지직송] 고흥 햇유자 생과, 새콤달콤 고흥유자, 1박스, 대과 10KG(60~70과)",
-"price": 175000,
-"kg": 10.0,
-"per_kg": 17500,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9192453465&itemId=27128329662&vendorItemId=94096334759&traceid=V0-153-fc5b58460e219322&clickBeacon=c9220ba0-f6d3-11f1-baff-901eddb34742%7E3&requestid=20261213180129731192228817&token=31850C%7CMIXED&pt=1&slot=1",
-"img": "https://ads-partners.coupang.com/image1/UYHokYbFUtk-GwbMUVo2E8ikxukxI8skHLNC3Mpbyy6DJ_T4uzvX_dgG0-HsMr0HXhCIfk99zVcGXmA2SxW_MXOBuiS5XTKK07ctI2s7-ZYjlBUqeXh93gViho8Q9VVgPw9XuPRAM_8kzeXvVB-iQK3FKmzNcpuuF36zo3I9m3K6YeMG3bN5Pj-mBl1Ov7_HuiLFgQGwxR6Wm6fy-OnSQbrpJ8jLOykX9HyC9nkeDZAsaSMyRWZHPd7cm3G2ujsmchKVvCl_gSFJJmrZAPvDyEYhZW7DHc4JfMnpj9yEoEEovaFy91242-jLFoO43W0Z94Wyjj92akTNe0Mg4XG3ZqVAQT_bJMSXXSLMS1NpXsAKJ0XSXsUCIf11DkiLOcnW-p9V-CtwJV-YOCQzYDtyEGi-ft7r9hdevKHICu62cbT5KL5m1LrFSmPVGBGrr7QdaE9hyTmNh67-66_m8XCzxCrjTbYRhw2-AV4ATG4zeU8CxC3J5pZdyO9CsYXPclLWCrow5tGCGgXgCqNA9QBvFz3ms3e6Xvf548xP7_dnZhniTx5meL6RfUOziaimZMMjpHxpaWoyomo0tw==",
-"rocket": false
-},
-{
-"name": "2026 고흥 햇 유자",
-"price": 26120,
+"name": "[산지직송] 향기가득 과즙가득 고흥유자 특품",
+"price": 36700,
 "kg": null,
 "per_kg": null,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9782901946&itemId=29288511172&vendorItemId=83942146588&traceid=V0-153-27f2a5f0d10c6b88&requestid=20261213180129731192228817&token=31850C%7CMIXED&pt=0&slot=6",
-"img": "https://ads-partners.coupang.com/image1/EgpH1I-8MzNEp6mUErNf9Jg04lDhTKlkYL4J6W6eRVNne3vvQ5U6cY-M0EYLrEOLUECNIqjWM5iKdA2X5GmgzudnfcGhW93ecrl3uDtO9USqsqcGWMTX6VCdsFsBVabYcKSrMYT-BeYyher3wP5k5tJ38Esa7M4Wvneh9-SLwtMdvG6D3bNl6AnrDV4ZNDgxq6BxU_SQVeik_q_DcaY50bGF-NZU_nCWrbEZElgj7pU6-jCFRAdHSZRusA6rfzGlMOg9S4uAEPwlj47L2j_4tehJZpYNtPtBKsc1XIeuu5F-WTxpONget8Et-EiPqS4l_Edrd_eM1bweudLblBRpC0pfpvdh2_N7pKJoArmUEOsf6lga0oRhC-Y3fhe73F_trQwVOGO-5pEqRYbqN65xK99g_XWWQk9SqKx8tKfge5pU_VYhjGthd2RTHz30U5wOax75SRRX0dF8bJCLS_whYkRLo-mbsbtCPMKhflf--GXGePUjqV_7VGcqu067pzVcYGVUIpU1l46G7ubRXTooU2ipSKPaa12JQZtSwmM11zmSLd9s22jJkpi-ewVPL00hk_bTfX7EzF0BrquncJAMLt-Wlf1v",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9842050115&itemId=29481173743&vendorItemId=96389322885&traceid=V0-153-11ee9c3017ac2b27&requestid=20261216002232120137376351&token=31850C%7CMIXED&pt=0&slot=6",
+"img": "https://ads-partners.coupang.com/image1/-kSHxIQH7Kaqz0hg-gDqYeU8Wi_0yIyIVoBjhdZKVp_cYMbl9l1K9Fi46oDxoyuKbtU41zeeDzOmeER8IuLGveTXFfVjkJjFlUWC6D8h05zgYCXLu2txqrGi83JUFelY-gOahkcCadw1YPwnfhEHRdsaEMoc90nSV9pEsCtNvZgLn5mjtQeOwxH1UCYAxraEAxce4HlZoBVHAbRK0ZvUeqpXCBmjBkcsOmGFvDdYVcwm4G32QuXrCq1VqWYcz-1FDlOjc11oRp5OCbsufjF8Zl_Deg-dqYCN9nw8cYZmo_Rbhw8lbEq371z1nQKd4Dl0n3HEsC62V7No0q3V2XfuFf4cIx1rSdAoAPsv6SK1Pp9fHtxUaRB6sEMkkh1ZGP1zFrHM_Hv8GjqJYW8lc3XiFoBV_1F-uIc75mT7ZzJuvWeYEm2zdkFrFcei-0izGfbSZB0yjHtyN9Dyp5iVnpVgZnk298pStoiVo9Cmd0kGSx85POjbXULGKXOYaSKTGuauXVTjuDsPeo5zSRHWtWK7Jc_NR76TOlRc8_ny4gg7iue0OAI=",
 "rocket": false
 }
 ]
 },
 "천혜향 3kg": {
-"ts": "2026-12-13",
+"ts": "2026-12-16",
 "fid": "cheonhyehyang",
 "label": "3kg",
 "kind": "w",
@@ -1383,76 +1365,94 @@
 "price": 30000,
 "kg": 3.0,
 "per_kg": 10000,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9275607629&itemId=27457681653&vendorItemId=94422989968&traceid=V0-153-98f684a3f1cc3707&requestid=20261213180138241226126085&token=31850C%7CMIXED&pt=0&slot=9",
-"img": "https://ads-partners.coupang.com/image1/wFNGt83AVC1Gwa28wGPtMKRxtP6WoaERCO7_wJR5Rj4NN9MjBUSmAYJMgmdiJNmYSvVtSyB15i8cStm3_pJzdOAtKpxrecH53GNgBtlhuzrFDBdx7Bhqj1ipUSWTXSkVyfUGv5LbzSOzFjwBKz1mj3E5JN0ry_OzY06YwG9_ha9z94YkI0WouYedcjnNRlL1Bi11_A1cGDVassb1NwefSJ75sQ_Kdd1Kw1qqhdVEB6qtXwRVTR8kzzhXXGLT3-qYfsZLEKhEoQz_7ciBEFL365HcyL8FPQWw6CNiEozKscwi_IqKC5E0_q7m9SdoicAzYyz7H1LR_rCJZDbB2ozRKRBAzJbio8hhMchX2keyYJsU3dEFAhxI4b9LVw-YH7KfTq15JIZlcwNnCG5FEBXYYnSQY3UgScmnRDPGHdmhfITOrCc8ELHnrHMdEhyCc0T8YW_ZYOTbvTBnPnGOGBkeXezsdXgLLx-HkQ-z6QEuNt5nVbkqduF0bgrS7ogmOARFlvlymmsXfB_zv9o3Bd-XfdmW6jEAvVoFhtU7guTOXPZ6rQ==",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9275607629&itemId=27457681653&vendorItemId=94422989968&traceid=V0-153-98f684a3f1cc3707&requestid=20261216002240706253127691&token=31850C%7CMIXED&pt=0&slot=7",
+"img": "https://ads-partners.coupang.com/image1/iOS07Jf7txUD03ZUiLoAEourS9Ooobj_Ge9pHppZx0nX3fpDXrlo056R7UmQwwGNJWdsg4IA5WC5889xoBRee_A-uoxunUyppnTNqhgvFzv9eHi8A_1NUjDMJidimX7rmgeYM8IAIIVC847kl63hn6mYYsI4Y2_quugBzlBRHo1boakkV5vIyFOljfMm8T5qrhx62H0o6op62IGQWIjkMOfDN_ICPeyVLLV5lg0G1Dja1HgmCwUXUnGOSdtJ2SueW8iUTX9Kun2S-wyQJH-jqah7ul9p0zSi3wOIQ907je0MFsKUAWN5cJYzU4FpKE0j4nmqZ-4wqqe_hsbWfLbQbK7DhZOIRQzmPkAKt5wdcMVEiAU6QKFqClg6VmVkP5IT6YJnlH0kmTcSk97W5vrpExU8-_TjuECYLti1SreyS7mdQdBI3LY92k3XrlGaV9qLpUK8cEv76k-YAeI_psPlIxSXeooFYwgf9qF3IWvCozQQTOjq9RX9w0Ss6sF4xjlYZZhcvT4tfMDH400eyygitoOjjBJ9oOGjHFFkTez_JNgoEhc=",
 "rocket": false
 }
 ]
 },
 "천혜향 5kg": {
-"ts": "2026-12-13",
+"ts": "2026-12-16",
 "fid": "cheonhyehyang",
 "label": "5kg",
 "kind": "w",
 "rows": []
 },
 "레드향 3kg": {
-"ts": "2026-12-13",
+"ts": "2026-12-16",
 "fid": "redhyang",
 "label": "3kg",
 "kind": "w",
 "rows": [
 {
-"name": "[출시특가] 프리미엄 감귤 제주 레드향 3kg",
-"price": 23130,
+"name": "[첫출하 특가] 못난이부터 특대과까지 한곳에! 제주 레드향 가정용 정품 산지직송 2kg 3kg 5kg, 1박스, 3kg 실속 못난이 (혼합과)",
+"price": 23900,
 "kg": 3.0,
-"per_kg": 7710,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9839920768&itemId=29474285727&vendorItemId=96382724702&traceid=V0-153-e89dae884480ce7d&requestid=20261213180155383169405503&token=31850C%7CMIXED&pt=0&slot=8",
-"img": "https://ads-partners.coupang.com/image1/VmpRqHr39e0zO_NjVrPgjv75-_FTv6oycwxXpi770fl4kszhsHN5nDTRnsSnRVA6CgH7mqEGGpcVF-Gs9tRMfWl7abzEECMmL-7woc1JyzMht6sc0xMsVpcOUQYKe2lcYPlo-vkl4C5ZcU731PJNtqff5Gm1Sh8I3TSuqtoVbD8V6qLE4KY5-sgYazMncaieo_w8qVX1TlqkFvZKyVRPJM791M8Fq1cs_DzPqTrHlKGBOjEUvVF5AqAEvQRGhV8wN1K6djVMq_PClpvPBl5m6NjpKlzXaTL9zRxn4QTr1C4kBAXiNFaCuGawRpkN47nVF0VVXTkLxmTBq5Y9SOw8CSaGS01Su2Z4FXD0UORZUKuUi4ILzusif73l_EECqFeglqTFm6gVkvhCzKNgK8Lgw_w5MaI0VabnmQ889Mf2zG_1Sx-ehodDf0Kt6w7eQe7tjuxZYuDKYGrIpfZHc_YxOlf1tGxqUCx15CEHr1XBOQz_dLHcB2GZ0J1zFhplWrUT4prhx-57Kcmzv5R1_2E9kMxDkYPFx74P-ab9xpI5fIfaIss=",
+"per_kg": 7967,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9849394452&itemId=29502988744&vendorItemId=96410383728&traceid=V0-153-a7b4c2ebeae276ec&clickBeacon=68a8fa80-f89b-11f1-aca2-4a86dcabc4b7%7E3&requestid=20261216002258414085049799&token=31850C%7CMIXED&pt=1&slot=1",
+"img": "https://ads-partners.coupang.com/image1/NJJScSd-ucw42YFsNOQ25QIJjs61B3igHF6HRZBgKKIaDP0TYhVr-8TGrTZBYbQNEmM3aqRB8e_pSZgvZCH8Bc9qDohuc_koye4R498TBM9w3lv38gK3MZKdjyv_TjBoYD1D-GJylXeG4EWRiMwfj-prCAPgYsEpdyVEzFbyrjYzTFGSez-6H1FFZoGlx4npRKXxekOYdDBa5jAen9fhvu_jxfki-WWLzF0vEqBpS93k-MacVN9l_zcRC_Ye_NV1WmLc5PhbeUM9pVsh1TmWL4qkHPOuP6opTfJg4hh8scISZHGtf4ERyHRFqYD1_MH_iERXWom2M-EVl077ITyWRXGbr9KOzkmBDg7fG6vqyDLvT3IJPiJkONRaGl91UkWeV-HOdX1xen15izhQQGjmehLI0vF9KpjazLHt_RAwruEcel2PkAnUNeMovcvkWKBRJ7qV83sVlq0esAEA6-38TkIoluOfCUhSpmEfEzDzmmyieA9Epq7wu3TCRz93Jjgw0lIpKZ0ftolTwdrGEWNyKEV2Cv8HOKx0-g==",
 "rocket": false
 },
 {
-"name": "[고품질] 핵꿀맛 산지선별 제주 레드향, 1박스, 3kg",
-"price": 27000,
+"name": "당도선별 제주도 레드향 산지직송, 1개, 3kg(소과 15~20과)",
+"price": 25900,
 "kg": 3.0,
-"per_kg": 9000,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9866409818&itemId=29554077099&vendorItemId=96459549285&traceid=V0-153-48f29a89a5a5d460&clickBeacon=d86a3f10-f6d3-11f1-81d2-b8534c692c3c%7E3&requestid=20261213180155383169405503&token=31850C%7CMIXED&pt=1&slot=5",
-"img": "https://ads-partners.coupang.com/image1/aaSkMdWdtcuovPgzaa6k08gLRMJCiEjAtnqYJuH3913orTAskyd8682PXmtLAF0gdqzOgMGg33SrKf3ODOc9HzoH5uOgBGj8mLi6M1KfLZShBlLYTkvpXn4n2j_tH5ny_BLNPpzZ7qk_AFEEPE3MH8SpPa-KtmOogRxHuI-NIKXlaCBJnqnP6VZtsjQuhRcjdz_aempi7RLicqW8plGTxjjlfYmJNLttcd62yQffjr0LrWvci4Rbstt8vX2dutUN2j0kKSJLPdRRDxXz1-p1n7YKooTcocAiOc-gS6kEkGEBBekh9xiG9crUO2i39r3me_FINqyMVTrdhGXoRafNFAqw_c4H0vQU9X8YX2SF3yVAHa5WklPf9GPhYmDfXVe4-7WmPsIwcQIX61n3vqCVvSuos68wVMjXya-bCvx031lxjG0fEdLBAk1RCs5YDQQMZYD6Ro7hdj1BGB0SVN8b2AbJKesGcKJO7T8okWrAB0dluzdCOYXccj1exZ6rEVRmu6lUGi9XHI1wz3mBOJh_cr5EYnrRC027gw==",
+"per_kg": 8633,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=8634532791&itemId=25043835048&vendorItemId=92048404641&traceid=V0-153-be1da64021692166&clickBeacon=68a8fa80-f89b-11f1-91c0-fdd6f42a5009%7E3&requestid=20261216002258414085049799&token=31850C%7CMIXED&pt=1&slot=4",
+"img": "https://ads-partners.coupang.com/image1/aBeBeD2xuR79-PHAaPYnsV1J97KQJRoFHWbXbYtkHm2GOcl75i-RXnwXrsy9KyZX6eKQiyyfrmvqrrDQvyhKbWAAJlh-hHp76xNN7VuSK7_6ArhkIpDLAdT-vGWaK4jnM3E1nMUBxOviuwRRoVOT5xUggphhGO1xoxjDEKUsQ6AaiqJMtgnTIcJ-TRNKA1sjmiawHS_ELMHCXeXdnbvZfPcka0ScMhDdWR9dt4AhZVnagcu8UVTnb4jSxAPoNqDY9LlrpWfRnR0J0tcf-ZA4NK1Uf1Io0TFDWw5jEBwmI5q6vIgjRmPLzB8jltwutumOy43_19ts_yAzE6HTfA5_gOKiRvIeDsmdUSZY31TCfv9XndlK4QMzR1hDJhddJV_rz7EKWqkgcQuheW6do39Z8Bl0x48_Z-XZqxBaojvc-dRNsbAsh_CJCngSYXdOLydN6nNKMj8RquRKFyuTPbDyfP-w54tVSHPbj11WGzLv3knOUDFNeE11a2f1A8teNclYNxklHY7hTF4L-uyOMcu2Z2cJtu44SdDp7A==",
 "rocket": false
 },
 {
-"name": "[26년첫출하] 제주직송 제철 제주 레드향, 1박스, 3kg 가정용 (강력추천)",
-"price": 29300,
+"name": "[제주산지직송] 2026 제주 레드향 2kg 3kg 5kg 중과 대과 가정용 선물세트, 1박스, 3kg(대과)",
+"price": 30900,
 "kg": 3.0,
-"per_kg": 9767,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9831456686&itemId=29447301782&vendorItemId=96356617546&traceid=V0-153-898c89114b27e02c&clickBeacon=d86a3f10-f6d3-11f1-9059-75e5eff18d38%7E3&requestid=20261213180155383169405503&token=31850C%7CMIXED&pt=1&slot=1",
-"img": "https://ads-partners.coupang.com/image1/TuYRlbTchFZKGJdGTmKjA-6WBNKYBerBHNyRFqL8AfKv0P80zktoW8FuRcEAhcLmQq3N_l3jnQPS00aWsbs1tUSSTKArhFNIIF5oa_nCXlxeNkGRxQVQFws5hVM83f79WFgesvvebOrrsMT2Oqq4Yoi7qvwytsnlbtJkz2AcIgic971jx2ITCNN1HuWJtlIX3tATpaCromFjC0DALLM6cbeqW03ve6rElMupBA1k1tuFr-Y2ZaO2dyPUe6dZKL7Hfv7e4q56gA_lewrZ3Tr7nVNn53Zo6_Ri2nSillafPNRpU5BiK8_82bNSx_OrZx7eX62o8NO_v7AoG855W10i48xWNHtwDrAiCIrEaEbPId49TWOsP_EsUqHBKvXstehv60m_NXTRPQtX_e-BXQV_3VUO045eMPWtsDNsSyh3rJm0SvHdyiEFJONVWnocl_vFxoLlWuTIaEEqCQ0Z9uPga11oRaRkT2k5kUbR2n88q2XN3POY2qT0ejqXtwrxGWBburKfXuQdkjyhSp15uUjqauUMdSquIF0=",
+"per_kg": 10300,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9871106804&itemId=29570517991&vendorItemId=96475211452&traceid=V0-153-c79a433f7925194d&clickBeacon=68a8fa80-f89b-11f1-a986-2ea4ce898b10%7E3&requestid=20261216002258414085049799&token=31850C%7CMIXED&pt=1&slot=2",
+"img": "https://ads-partners.coupang.com/image1/I5spOAFxVZH85nTII4JBrVFxh0_uoZIET3-0CVNTUF-qEQDyrCRH2PP127novLYfYdxB_9lTh5kTbV2t9nr1KtFUz11rUmJ8iJAJFdS7Upb1yvMpp9i_ClHdYeyIJzsY1i5VOtPPpdd6ksC-o01zR2kqy-2VXRYPr4WkNcjcauPY4fJtn54Z6Jyhofzv1YhQCyfe-zYmlG-IXTvOVZNEBe39iW5lxVvGshjH28ghV25W3et-bczUL5Xrbc9nJn1sSM-EUCKrextzejuvkSXtFe3vtwEdAJepT9zi16v6M9uLsVqqe-WHEeYl2smtZxKNSomvrnhQzYGG18NioZuwUbuY4KN0M5RPpsqok3k7s0xDd_8qWNsDXLOuYgulanmi4bFzSGWyfW_fRNwqMUK-n9Ze2jAO0OOnb4P2UCu00Vwd934OKqZTq8KK5Q6M8n_Z8XbFZpcoXhI83dVZgNmvdFwWLXXEcE7ewoAXbZjouxZYtowk5p0j9-DtXI0VWxk6Ic1HhPAcO-Wi1Lkeenue6Zlo-SD9UHg=",
+"rocket": false
+},
+{
+"name": "[하루50박스한정] 산지직송 고당도 제철 제주레드향, 1박스, 3kg(대과)",
+"price": 34900,
+"kg": 3.0,
+"per_kg": 11633,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9864458753&itemId=29546019201&vendorItemId=96451849508&traceid=V0-153-808247e27fcb9959&clickBeacon=68a8fa80-f89b-11f1-9d4c-321c60c1c63a%7E3&requestid=20261216002258414085049799&token=31850C%7CMIXED&pt=1&slot=3",
+"img": "https://ads-partners.coupang.com/image1/kvKvi8dZaB5KbVv5ko_BSodqvCxnCCUAREQoKjcgQU9ips9-olb-U_Z_tWvFIYVFPL96zELzE5LUlU0aM19fqWRfasuojfGi3UKTkyOSREoVETwZNMDNOkh182135S1MUiwIgxDUrFZrt7dKIKrTF9s1IGEvBSzTD5XqtTUwF7NlHMtAmxfhKpofQi1dIkfzpPnpnKzrSEMsD09mLjQvnRsv2Y4N604Uu3eVzcuL058Gfzh1dgGJh5t_V49DBItUVLOeO6_lPcfAw46jDObIZIQmx078A30iAGDbfAFTxrPfGUzdhbeZrYtFmizF17r0_UtJxyjD4zQJJLbyhk0hzMcSPhofwc6FfXpfsCU_tyCOu23N6h5vwvcdNzGSJRQqEwLPPSqNXJ1M2CFkxCuX0vQ7D9pzhk1Aj_jNErRAHEo4GWn6nHNXY6Q8AlO54w6K_9ZolVcW1hCpl8iY0-G_ZktYd9R379YkjDGRsCW1fFr2-yPeqAmEvVkto--3Wbo_SqAqc-lf2WCEecLO5smwTtO4nJc43GLngOEpcYreQFo=",
 "rocket": false
 }
 ]
 },
 "레드향 5kg": {
-"ts": "2026-12-13",
+"ts": "2026-12-16",
 "fid": "redhyang",
 "label": "5kg",
 "kind": "w",
 "rows": [
 {
+"name": "당도선별 제주도 레드향 산지직송, 1개, 5kg(소과 24~35과)",
+"price": 36900,
+"kg": 5.0,
+"per_kg": 7380,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=8634532791&itemId=25043835064&vendorItemId=92048404773&traceid=V0-153-be1da64021692166&clickBeacon=6dd37530-f89b-11f1-b828-ffe646bbd265%7E3&requestid=20261216002307044302020369&token=31850C%7CMIXED&pt=1&slot=2",
+"img": "https://ads-partners.coupang.com/image1/in3HZAAEORcxRMdnimT_ht8zUWsVOSLENx5iRdxBaBeb600sCMIrk_dmTGtnPkmyrUtlKQYA_5naQO7gWGNWGfriuLebt2wF-erhUOJkzcnZTJ-9GJNkvf20zllPR9BD5ayNGhlxsaASHtupDFt6Y6iASsK0aow9y304uvZQxaluegZXWeLqknSwxmIRHC8OIWaprShgjbzvioHOhnbyDMtNZi7Co5ieNLaN1-kVWNQCWi1foxcuvrtGcHO0bIIL0UAcb515vUYulWxUyrR2Ryz5a4L0prz1SdYmocP0K6FcgFPvHSR80cSZ3HDIETrDzamsNBwj09B-rQX3cVaYDOoQEGzS83Us7VZmMGhdq0iV2GXQn0cmJD38SUxd9EJrTZR0aUT-Z7GyAIzKfqBRj7fH_Xo6KuM171mWVAhETWSBP7vCOmJ5PtN9h_tY97rUmJ0zbpKBVW0zYhEnKG0ulPMfZi7cAzAuLrgInKJRh7rnwpA-bR4ELjHGkXRzgDe2pj83gCDrmpBBFV_FiVf-0UaDpAVamDcwKw==",
+"rocket": false
+},
+{
+"name": "[과즙팡팡] 제주 레드향 산지직송 겨울 제철과일 가정용, 1박스, 5kg (소과)",
+"price": 40400,
+"kg": 5.0,
+"per_kg": 8080,
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9842576818&itemId=29482729688&vendorItemId=96390821072&traceid=V0-153-8a1b76c1667970dd&clickBeacon=6dd37530-f89b-11f1-87de-86b5422b85c3%7E3&requestid=20261216002307044302020369&token=31850C%7CMIXED&pt=1&slot=4",
+"img": "https://ads-partners.coupang.com/image1/on0TBpxcvfgObttgoiD-0txd3r_Lg09ziqSG5udmx6ikysSHc6pMN1SKBpswAADiztoUqaj5RGIUD_JuVdgSwWdY3hdv0YWUmQq0wQlfd3Bop8QKWfTumumsuY1AA_4OkHhBhbOKa7LD5Pk1hgKMLeIO1_d9A40VvgkmU5pJaIfVpOgZ68OizZtMJwJ4fyZIN9KwCKLXR0bF-7Ei-i0e8vDGOmCDXiQKKST7Lv59WlNtmoypkGQG4qFEOwVZYi911oykFrJ1T-iYopJ5mR9zdOBzrWlGXUf1OkeJAU_JigrW4jzrqw3J4bp-7XtbU7R4IVQfoAZra5s2lnvden8E-c4XCEerDOR7fx2sOqsdz5TCfhhB_nTmh6ri99jlV_e_jSbk585CdXJ4cLq164dduNgsy6ZJZCz7K0ehyYHyj_JtU2KMFVr76Htc_SmWIgC0ud9Tdp2Cv8trfldXhgCfcz4Bx2wnh1hXtoHpsFmKef3oUs1Umu3yQoz_xelA4FJmzwXYAwyUABgBhcpdNk1ctw9M4BdZWGCuBw==",
+"rocket": false
+},
+{
 "name": "겨울 첫출하 제주도 하우스 레드향 가정용 우리 가족 간식 고당도 당도선별 2kg 3kg 5kg, 1박스, 5kg",
 "price": 45000,
 "kg": 5.0,
 "per_kg": 9000,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9852882176&itemId=29512527476&vendorItemId=96419556138&traceid=V0-153-37e130c57673732d&clickBeacon=dd9a8620-f6d3-11f1-bbec-2182fce1453c%7E3&requestid=20261213180204107107649214&token=31850C%7CMIXED&pt=1&slot=3",
-"img": "https://ads-partners.coupang.com/image1/WtxvlS6OPjQ7dPAwWgg1MGx9YY3vncOfhjvV80fE1mGIrTnTutOY-Ddz-naRc5bwSSEFk_ouVjVRbqNHHmGuUfnMSb3RnuCb0F_WkEKt-Lx7Nar8p_L-kIV2NMeax_0RKSwp-JJF5alWgQdHcDzndlWbjNUAxslRckJQJ7EZoxaaAtIuT8rYepJ2q0PYks9tIyQoKfGfsdkZjga7Lg7tDAaVEOIsg9m61Ao7NcBz2fWojLR9s7mykR4pUn_6gT5vyAl8z3o77GcVKq7pop6Y5V5khTEj6mB2sqycxtcCbg_KqrTPQhquj00KFiXFsplSn9KxaZZHlcx5p-DWroAE2CiaupxmHf3-QFAGM5gW0L8D4QocX0wKmuGWxSxowm9HhIud87BCLqtzcXD9h03H0OK0fzzShTVg4GdZvC_tYZwBJ93_oyFKK956dfyJnmWFypKdRyCdEKIVtHEIRpvD_WLRIymweK1nPwu5KQC7oLnkyS3OWQ6rQk_6MA5bQX3nahYU8pb_tb6rfL0YSDg9p0H4Ljf5kQE5",
-"rocket": false
-},
-{
-"name": "[26년첫출하] 제주직송 제철 제주 레드향, 1박스, 5kg 가정용 (추천)",
-"price": 46700,
-"kg": 5.0,
-"per_kg": 9340,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9831456686&itemId=29447301778&vendorItemId=96356617547&traceid=V0-153-898c89114b27e02c&clickBeacon=dd9a8620-f6d3-11f1-8e61-a9c22e89e892%7E3&requestid=20261213180204107107649214&token=31850C%7CMIXED&pt=1&slot=2",
-"img": "https://ads-partners.coupang.com/image1/TRmP_0uBNlGa8OWCTS7r0aRR6wB0EDZlSAWxsaxOVgiAWEXMIc6dGphVRq_MN77UDP_mNP0cYleiDpo5mnPWmsKgdKvbhMM3kytxZx2G4ypXzFHv6t5q9ttJATErzyInW-dRuvKNHPqUe8Qxe4h8ijbzOOqc683JQyQIdfEUPgfWT-KFB-hRrJL3CaxjbJlWZ2FolVH-sGd2mys8U0hCBFIiHo1VCrCbSKtEn8rd_jtR0BMpwFfEGrKF-ymaJsZICNYRo8xWLj57mEvllqBcXigKPsyiKt9B78sMX_SnLlKGWnhkR8cieDPZVda47vtnYR5qoIRXK2H_c6CjEQ3e7w9X-KSfVZARcg3drPmXXYps2mKE3bkOtQ0kX-tOHPPCWPDw8j-g02dhr8L-HGDsHcAHr8TqaYx_vNOqSNI1farOWxJosYhmPY2zoRS6aKi6X74VpZ3QRWLMEAlyJXgBw3NAJuf1a5Zs4y1ZBqnEbzsjkSPNAou5nd_GiVe09s3JX0wvmETeopS4SZbKAlFnAwe2Wokp9wAq",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9852882176&itemId=29512527476&vendorItemId=96419556138&traceid=V0-153-37e130c57673732d&clickBeacon=6dd37530-f89b-11f1-87d3-603828987945%7E3&requestid=20261216002307044302020369&token=31850C%7CMIXED&pt=1&slot=5",
+"img": "https://ads-partners.coupang.com/image1/bdT4ubF5LOYDcZVHba4MT5zrlLi0BKFWYvDjj8EZN8uCcNJBwPwm30QkodD8qNRjIZ2lWPFRwdtKK-3_WEqt3LqpPPh-lXVj1T6dpaCbfn0s7Kl9e9PZeLSDz__km_5ZKUYxi2GZCHsQLYshQOv4C630yZCcRp-l5KNt5WCatv6EpUchYH8812WzU8PmtvvD3D55EFiKeT8bFP-a3-ER21mDEaCFBOFE9k8QZePdRGSsbgYzqbUtdTutSjQ-8w-wD6mGKCaDdr5HnxIWoczRerZnQE_D3BR-imOI2gJvjZ-SJLYKmEIQJh08XAcq1E3U8gZdZgCBfPCn6CqdzNiFqIvnALfVrUq86twDN1tuHFRPGbRGTLkrsuTFo6bflfM4hjKG-NLWrS7aXBl5KHnHc2RdW_brhNmYzowZ7p_1xcAd_u1g8Fa5jO9C0bzPTa6KfUxic7dNjvt1hZt4WaqesMlCU_dvoKTO5CuEhNuJLSP3I-_tUOgaJG1rfokN0U-gEDVYoY8Tnz9TIeAqXjSzwh73e3aaM5ic",
 "rocket": false
 },
 {
@@ -1460,8 +1460,8 @@
 "price": 48000,
 "kg": 5.0,
 "per_kg": 9600,
-"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9841117578&itemId=29478454387&vendorItemId=96386593673&traceid=V0-153-e1c1b1273f7deb7d&clickBeacon=dd9a8620-f6d3-11f1-9761-88adc6d32606%7E3&requestid=20261213180204107107649214&token=31850C%7CMIXED&pt=1&slot=1",
-"img": "https://ads-partners.coupang.com/image1/VHzYOJMXeyxNwjxhVJiVJgoFIQDR4Y3D-7vim4lkyRvAlMWUVG2wSd2dVbUGOgjaGlHacDfxhbivnULE_t1o1S9o0W-c8Du76DkWR9L1rLOev-iE-sIyg6d1v8iQiTMM-2YrlUuve6KahnvJUtqPmFwhsbz9S3uTNARu79063wxlFhlPD-hQd6OlCwhyuJVf6KKpXhc5HpVO41-UxJ-4RJsSJrf0-Kho0th5wEkDZnosLFYC8eSV7uBWUpD18MQ-W_TpS7g_knVS9Oz5NHb5qiP8zPZ0yWwlRgHCQ0FD3zOrSSxuA3qb--J7r3v-svzYIUlSbZKeXBaXvaEpbXVMpLBSDMKBnGUBjLHxXfu_eNB-hYEI2YH24mqvZ7XNJ-j3nN6TOTDPsR8mCQmmjJ-OwPTx6Yd9-pLmAHVjW93DUkmaE8B3NPfy6FDnQDyHmZs_H-y4u_vpg8EG_Kj37wr4OfuOLRAaL6rjJv87LgbCagBYOaf0wvAEYqQC51E7Q-mR8LXIK9xV65ZnWxpy7-iaAG0NmL6GXFI=",
+"url": "https://link.coupang.com/re/AFFSDP?lptag=AF2390412&pageKey=9841117578&itemId=29478454387&vendorItemId=96386593673&traceid=V0-153-e1c1b1273f7deb7d&clickBeacon=6dd37530-f89b-11f1-89c8-86b022499bb9%7E3&requestid=20261216002307044302020369&token=31850C%7CMIXED&pt=1&slot=1",
+"img": "https://ads-partners.coupang.com/image1/9Ec_vTeB2CPE8oPi9Es3p1vgaW2M5U8yX8ERzlBsMB6OivKcy8427LWKZCeuIbkj84E65w30epxg39n6vVlt0gFQkuASKsqW56ld3isKa3E6S5RDEbAM8mPiOpnPYmrCviY5jPfnb8ZUiJwBhILvOH94bYX5aQ0QifVo0o5prNVlokivJil8jbvGJEd00GHhTbsU8M1yBRmouxXgWnUswLVnfz_Bar95f3DXsA5_ycWDH-fgmdu6WIL5vpIRPzOnqnZfZcsStVATwhu4T7JqmQ1xWJcvZMKFdo_eXLzJY11xaUqnI6EgUP48Hn48nlH25UZESUV_nNpgF1NssISdIlxUDJ82RMyJCa80YIgs6MzkmBe3UA3DPxzRWynKnIR4A2nIATK4PPwGv6k-qKs5Iz4Ju_Drd0l8Yu6YNlmb3hdmqdhmRoPJWS1BybFrxbYc0ugAWP-bvBqQHFbpucDrOheHLyQnoze7UqDvsik9qj4qMgGiiQwJhe8smvgsdwaErmCpDctanfwlSB6dkIp-Sw7_6j36Q6w=",
 "rocket": false
 }
 ]
