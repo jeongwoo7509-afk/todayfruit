@@ -1,11 +1,11 @@
 {
- "run": "2026-12-18 09:19",
- "log": [
-  "2026-12-17 54",
-  "2026-12-13 0"
+ "run": "2026-12-19 09:17",
+ "log": [],
+ "errors": [
+  "2026-12-18 RuntimeError 2026-12-18 p1 실패: TimeoutError The read operation timed out",
+  "2026-12-13 RuntimeError 2026-12-13 p1 실패: TimeoutError The read operation timed out"
  ],
- "errors": [],
- "categories_seen": 124,
+ "categories_seen": 0,
  "key": {
   "pieces": 1,
   "cands": 1,
