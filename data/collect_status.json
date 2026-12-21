@@ -1,10 +1,10 @@
 {
- "run": "2026-12-20 08:55",
+ "run": "2026-12-21 09:26",
  "log": [],
  "errors": [
+  "2026-12-20 RuntimeError 2026-12-20 p1 실패: TimeoutError The read operation timed out",
   "2026-12-19 RuntimeError 2026-12-19 p1 실패: TimeoutError The read operation timed out",
-  "2026-12-18 RuntimeError 2026-12-18 p1 실패: TimeoutError The read operation timed out",
-  "2026-12-13 RuntimeError 2026-12-13 p1 실패: TimeoutError The read operation timed out"
+  "2026-12-18 RuntimeError 2026-12-18 p1 실패: TimeoutError The read operation timed out"
  ],
  "categories_seen": 0,
  "key": {
