@@ -1,5 +1,5 @@
 {
- "run": "2026-12-22 11:36",
+ "run": "2026-12-23 10:09",
  "ok": [
   {
    "q": "못난이 사과",
@@ -14,17 +14,17 @@
   {
    "q": "귤 5kg",
    "found": 10,
-   "kept": 0
+   "kept": 5
   },
   {
    "q": "딸기 1kg",
    "found": 10,
-   "kept": 2
+   "kept": 3
   },
   {
    "q": "딸기 2kg",
    "found": 10,
-   "kept": 2
+   "kept": 3
   },
   {
    "q": "청송사과 5kg",
@@ -32,74 +32,74 @@
    "kept": 9
   },
   {
-   "q": "서귀포 감귤 10kg",
+   "q": "금귤 1kg",
    "found": 10,
-   "kept": 8
+   "kept": 0
   },
   {
-   "q": "효돈 감귤 5kg",
+   "q": "금귤 2kg",
    "found": 10,
-   "kept": 6
+   "kept": 0
   },
   {
-   "q": "논산 딸기 1kg",
+   "q": "토마토 5kg",
    "found": 10,
-   "kept": 9
+   "kept": 5
   },
   {
-   "q": "담양 딸기 1kg",
+   "q": "토마토 2kg",
+   "found": 10,
+   "kept": 3
+  },
+  {
+   "q": "대저 토마토 2.5kg",
+   "found": 10,
+   "kept": 5
+  },
+  {
+   "q": "천안배 7.5kg",
+   "found": 6,
+   "kept": 1
+  },
+  {
+   "q": "유자 3kg",
    "found": 10,
    "kept": 2
   },
   {
-   "q": "산청 딸기 1kg",
+   "q": "유자 1kg",
    "found": 10,
-   "kept": 7
+   "kept": 2
   },
   {
-   "q": "한라봉 5kg",
+   "q": "고흥 유자 3kg",
    "found": 10,
-   "kept": 3
+   "kept": 9
   },
   {
-   "q": "한라봉 3kg",
+   "q": "천혜향 3kg",
    "found": 10,
-   "kept": 5
+   "kept": 2
   },
   {
-   "q": "사과 10kg",
+   "q": "천혜향 5kg",
    "found": 10,
-   "kept": 5
+   "kept": 1
   },
   {
-   "q": "사과 5kg",
+   "q": "레드향 3kg",
    "found": 10,
-   "kept": 5
+   "kept": 2
   },
   {
-   "q": "영주사과 5kg",
+   "q": "레드향 5kg",
    "found": 10,
-   "kept": 6
+   "kept": 2
   },
   {
-   "q": "충주사과 5kg",
+   "q": "타이벡 감귤 5kg",
    "found": 10,
-   "kept": 5
-  },
-  {
-   "q": "배 7.5kg",
-   "found": 10,
-   "kept": 3
-  },
-  {
-   "q": "배 5kg",
-   "found": 10,
-   "kept": 5
-  },
-  {
-   "q": "나주배 7.5kg",
-   "found": 10,
-   "kept": 10
+   "kept": 4
   }
  ],
  "errors": [],
@@ -110,5 +110,5 @@
   "found_secret": true
  },
  "calls": 20,
- "waiting": 13
+ "waiting": 25
 }
