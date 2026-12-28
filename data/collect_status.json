@@ -1,12 +1,12 @@
 {
- "run": "2026-12-27 09:35",
- "log": [],
- "errors": [
-  "2026-12-26 RuntimeError 2026-12-26 p1 실패: URLError <urlopen error timed out>",
-  "2026-12-20 RuntimeError 2026-12-20 p1 실패: URLError <urlopen error timed out>",
-  "2026-12-19 RuntimeError 2026-12-19 p1 실패: URLError <urlopen error timed out>"
+ "run": "2026-12-28 09:47",
+ "log": [
+  "2026-12-27 0",
+  "2026-12-26 44",
+  "과거 2026-12-19 0"
  ],
- "categories_seen": 0,
+ "errors": [],
+ "categories_seen": 115,
  "key": {
   "pieces": 1,
   "cands": 1,
