@@ -1,7 +1,8 @@
 {
- "run": "2026-12-30 10:54",
+ "run": "2026-12-31 10:42",
  "log": [],
  "errors": [
+  "2026-12-30 RuntimeError 2026-12-30 p1 실패: URLError <urlopen error timed out>",
   "2026-12-29 RuntimeError 2026-12-29 p1 실패: URLError <urlopen error timed out>",
   "2026-12-27 RuntimeError 2026-12-27 p1 실패: URLError <urlopen error timed out>"
  ],
